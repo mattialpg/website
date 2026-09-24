@@ -1,0 +1,195 @@
+.animated-arrow {
+  display: block;
+  width: 56px;
+  height: 77px;
+  overflow: hidden;
+}
+
+.animated-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.arrow-shaft,
+.arrow-head {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.arrow-motion {
+  animation: arrow-travel 2.5167s linear infinite;
+  will-change: transform;
+}
+
+.arrow-head {
+  transform-box: view-box;
+  transform-origin: 28px 12px;
+  animation: arrow-head 2.5167s linear infinite;
+  will-change: transform;
+}
+
+@keyframes arrow-travel {
+  0%,
+  1.325% {
+    transform: translateY(0);
+  }
+
+  1.987% { transform: translateY(-1px); }
+  2.649% { transform: translateY(-2px); }
+  3.311% { transform: translateY(-5px); }
+  3.974% { transform: translateY(-7px); }
+  4.636% { transform: translateY(-9px); }
+  5.298% { transform: translateY(-15px); }
+  5.960% { transform: translateY(-19px); }
+  6.623% { transform: translateY(-23px); }
+  7.285% { transform: translateY(-28px); }
+  7.947% { transform: translateY(-33px); }
+  8.609% { transform: translateY(-39px); }
+  9.272% { transform: translateY(-44px); }
+  9.934% { transform: translateY(-49px); }
+  10.596% { transform: translateY(-55px); }
+  11.258% { transform: translateY(-62px); }
+
+  11.259%,
+  15.232% {
+    transform: translateY(72px);
+  }
+
+  15.894% { transform: translateY(64px); }
+  16.556% { transform: translateY(55px); }
+  17.219% { transform: translateY(43px); }
+  17.881% { transform: translateY(31px); }
+  18.543% { transform: translateY(18px); }
+  19.205% { transform: translateY(7px); }
+  19.868% { transform: translateY(-3px); }
+  20.530% { transform: translateY(-9px); }
+  21.192% { transform: translateY(-12px); }
+  21.854% { transform: translateY(-13px); }
+  22.517% { transform: translateY(-14px); }
+  23.179% { transform: translateY(-16px); }
+  23.841% { transform: translateY(-15px); }
+  24.503% { transform: translateY(-13px); }
+  25.166% { transform: translateY(-11px); }
+  25.828% { transform: translateY(-9px); }
+  26.490% { transform: translateY(-6px); }
+  27.152% { transform: translateY(-4px); }
+  27.815% { transform: translateY(0); }
+  28.477% { transform: translateY(1px); }
+
+  29.139%,
+  29.801% {
+    transform: translateY(3px);
+  }
+
+  30.464% { transform: translateY(4px); }
+
+  31.126%,
+  33.775% {
+    transform: translateY(5px);
+  }
+
+  34.437%,
+  35.099% {
+    transform: translateY(4px);
+  }
+
+  35.762%,
+  36.424% {
+    transform: translateY(3px);
+  }
+
+  37.086%,
+  38.411% {
+    transform: translateY(2px);
+  }
+
+  39.073%,
+  40.397% {
+    transform: translateY(1px);
+  }
+
+  41.060%,
+  43.709% {
+    transform: translateY(0);
+  }
+
+  44.371%,
+  52.318% {
+    transform: translateY(-1px);
+  }
+
+  52.980%,
+  60.265%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes arrow-head {
+  0%,
+  1.325% {
+    transform: scaleX(1);
+  }
+
+  1.987% { transform: scaleX(0.97); }
+  2.649% { transform: scaleX(0.92); }
+  3.311% { transform: scaleX(0.86); }
+  3.974% { transform: scaleX(0.75); }
+  4.636% { transform: scaleX(0.64); }
+  5.298% { transform: scaleX(0.53); }
+  5.960% { transform: scaleX(0.39); }
+
+  7.285%,
+  20.530% {
+    transform: scaleX(0.001);
+  }
+
+  21.192% { transform: scaleX(0.03); }
+  21.854% { transform: scaleX(0.08); }
+  22.517% { transform: scaleX(0.19); }
+  23.179% { transform: scaleX(0.39); }
+  23.841% { transform: scaleX(0.53); }
+  24.503% { transform: scaleX(0.72); }
+  25.166% { transform: scaleX(0.89); }
+  25.828% { transform: scaleX(1.03); }
+  26.490% { transform: scaleX(1.06); }
+  27.152% { transform: scaleX(1.08); }
+
+  27.815%,
+  28.477% {
+    transform: scaleX(1.14);
+  }
+
+  29.139%,
+  31.788% {
+    transform: scaleX(1.17);
+  }
+
+  32.450%,
+  33.775% {
+    transform: scaleX(1.14);
+  }
+
+  35.762% { transform: scaleX(1.08); }
+  39.735% { transform: scaleX(1.03); }
+  41.060% { transform: scaleX(1); }
+  44.371% { transform: scaleX(0.98); }
+
+  48.344%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-motion,
+  .arrow-head {
+    animation: none;
+  }
+}

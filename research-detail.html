@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research | NovaMolecules</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@200..800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="research-detail-page">
+  <main class="research-detail-page-shell">
+    <a class="research-detail-page-back" href="index.html#expertise">← Back to expertise</a>
+    <p class="research-detail-page-kicker">Research</p>
+    <h1 class="research-detail-page-title title"></h1>
+    <p class="research-detail-page-summary subtitle"></p>
+
+    <div class="research-detail-page-grid">
+      <section class="research-detail-page-focus" aria-labelledby="focus-title">
+        <h2 id="focus-title">Focus areas</h2>
+        <ul></ul>
+      </section>
+      <figure class="research-detail-page-media">
+        <img alt="" />
+      </figure>
+    </div>
+  </main>
+
+  <script>
+    const researchTopics = {
+      "drug-discovery": {
+        title: "Drug discovery",
+        summary: "Accelerating the design and optimisation of new therapeutics with data-driven insight.",
+        points: [
+          "Computer-aided drug design",
+          "Virtual screening and optimisation",
+          "Molecular dynamics and FEP calculations",
+          "AI-assisted molecular design"
+        ],
+        image: "pictures/appl-01.png",
+        alt: "Molecular structure for drug discovery"
+      },
+      "multi-omics": {
+        title: "Multi-omics & bioinformatics",
+        summary: "Integrating and analysing multi-omics data to uncover biological insight.",
+        points: [
+          "Multi-omics integration",
+          "Comparative genomics",
+          "Sequence and structural bioinformatics",
+          "Pathway and network analysis"
+        ],
+        image: "pictures/appl-02.png",
+        alt: "Multi-omics data layers"
+      },
+      "chemical-safety": {
+        title: "Chemical and environmental safety",
+        summary: "Predicting and understanding chemical safety for a healthier, more sustainable future.",
+        points: [
+          "Toxicity and ADMET prediction",
+          "Human and environmental hazards",
+          "Ecotoxicology and product safety",
+          "Mechanistic and SSbD assessment"
+        ],
+        image: "pictures/appl-03.png",
+        alt: "Molecular safety model"
+      },
+      "advanced-materials": {
+        title: "Molecular and advanced materials",
+        summary: "Designing and understanding novel materials through molecular modelling and simulation.",
+        points: [
+          "Molecular simulation",
+          "Structure-property relationships",
+          "Functional materials modelling",
+          "Sustainable materials design"
+        ],
+        image: "pictures/appl-04.png",
+        alt: "Molecular materials model"
+      }
+    };
+
+    const key = new URLSearchParams(window.location.search).get("topic");
+    const topic = researchTopics[key] || researchTopics["drug-discovery"];
+    document.title = `${topic.title} | NovaMolecules`;
+    document.querySelector(".research-detail-page-title").textContent = topic.title;
+    document.querySelector(".research-detail-page-summary").textContent = topic.summary;
+    document.querySelector(".research-detail-page-focus ul").innerHTML = topic.points
+      .map((point) => `<li>${point}</li>`)
+      .join("");
+    const image = document.querySelector(".research-detail-page-media img");
+    image.src = topic.image;
+    image.alt = topic.alt;
+  </script>
+</body>
+</html>
