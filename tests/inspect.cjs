@@ -15,15 +15,15 @@ const path = require('node:path');
       await page.emulateMedia({ reducedMotion: motion });
       await scroll(page, 0);
       await page.waitForTimeout(1200);
-      for (const id of ['home','expertise','research','innovation','projects','footer']) {
+      for (const id of ['home','expertise','research','innovation','projects','about']) {
         const top = await page.evaluate(id => {
-          const element = document.querySelector(id === 'footer' ? '.footer-placeholder' : '#' + id);
+          const element = document.querySelector(id === 'about' ? '.footer-placeholder' : '#' + id);
           return element.getBoundingClientRect().top + scrollY;
         }, id);
         await scroll(page, top);
         await page.waitForTimeout(2200);
         const state = await page.evaluate(id => {
-          const element = document.getElementById(id);
+          const element = document.getElementById(id) || document.querySelector('.footer');
           const rect = element.getBoundingClientRect();
           const selectors = ['.section-body','.innovation-main','.research-heading-title','.hero-heading','.footer-intro','.footer-meta','.footer-cta'];
           return { scroll: scrollY, overflow: document.documentElement.scrollWidth - innerWidth, section: { top:rect.top,bottom:rect.bottom }, children: selectors.flatMap(selector => [...element.querySelectorAll(selector)].map(child => {

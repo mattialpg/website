@@ -2,9 +2,6 @@ const header = document.getElementById("header");
 const footerPlaceholder = document.querySelector(".footer-placeholder");
 const footerCta = document.querySelector(".footer-cta");
 const footerCtaText = footerCta?.querySelector("span");
-const sitePlasmaBand = document.querySelector(".site-plasma-band");
-const innovationList = document.querySelector(".innovation-list");
-const innovationRows = [...document.querySelectorAll(".innovation-row")];
 
 const contactOverlay = document.querySelector("[data-contact-overlay]");
 const contactPanel = contactOverlay?.querySelector(".contact-panel");
@@ -92,7 +89,7 @@ contactForm?.addEventListener("submit", (event) => {
   );
 
   if (contactStatus) contactStatus.textContent = "Opening your email client…";
-  window.location.href = `mailto:hello@novamolecule.com?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:hello@kypselelabs.com?subject=${subject}&body=${body}`;
 });
 
 const chapterNavItems = [...document.querySelectorAll(".chapter-nav-item")];
@@ -112,10 +109,6 @@ const sectionRevealConfig = {
   approach: {
     contentSelector: ".section-body",
     itemSelector: ".approach-step"
-  },
-  about: {
-    contentSelector: ".section-body",
-    itemSelector: ".about-stat"
   }
 };
 
@@ -142,14 +135,6 @@ Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
       item.classList.add("section-reveal-item");
     });
   }
-});
-
-Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
-  const section = document.getElementById(sectionId);
-  const content = config.contentSelector
-    ? section?.querySelector(config.contentSelector)
-    : null;
-  if (!content) return;
 
   sectionRevealRecords.set(section, {
     section,
@@ -159,7 +144,7 @@ Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
   });
 });
 
-const chapterSections = ["home", "expertise", "projects", "approach", "innovation", "about"]
+const chapterSections = ["home", "expertise", "projects", "approach", "innovation"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 const dampedScrollMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -205,16 +190,6 @@ const markNavigationIntermediateSections = (targetSection) => {
   });
 };
 
-const updatePlasmaBandParallax = () => {
-  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-  const plasmaBandOffset = (0.5 - progress) * window.innerHeight * 1.5;
-  sitePlasmaBand?.style.setProperty(
-    "--plasmaBand-offsetY",
-    `${dampedScrollMedia.matches ? 0 : plasmaBandOffset}px`
-  );
-};
-
 const setActiveChapter = (activeId) => {
   document.documentElement.classList.toggle("is-hero-active", activeId === "home");
   chapterNavItems.forEach((item) => {
@@ -248,7 +223,7 @@ const updateActiveChapter = () => {
     };
   }
 
-  setActiveChapter(activeTarget === footerPlaceholder ? "footer" : activeTarget.id);
+  setActiveChapter(activeTarget === footerPlaceholder ? "about" : activeTarget.id);
 };
 
 const scrollToElement = (
@@ -360,6 +335,24 @@ let activeProjectsIndex = 0;
 let pointerStartX = null;
 let pointerStartTime = 0;
 let springFrame = null;
+let projectsDragging = false;
+let dragOriginX = 0;
+
+const readTrackTranslateX = (track) => {
+  const transform = getComputedStyle(track).transform;
+  if (!transform || transform === "none") return 0;
+  const matrix3dValues = transform.match(/matrix3d\(([^)]+)\)/);
+  if (matrix3dValues) return Number(matrix3dValues[1].split(",")[12]);
+  const matrixValues = transform.match(/matrix\(([^)]+)\)/);
+  if (matrixValues) return Number(matrixValues[1].split(",")[4]);
+  return 0;
+};
+
+const stopProjectsSpring = () => {
+  if (springFrame === null) return;
+  cancelAnimationFrame(springFrame);
+  springFrame = null;
+};
 
 const createProjectsSlide = (item, index) => {
   const slide = document.createElement("article");
@@ -437,6 +430,11 @@ const updateProjectsState = (index = activeProjectsIndex, behavior = "smooth") =
     let previousTime = performance.now();
 
     const animateSpring = (time) => {
+      if (projectsDragging) {
+        springFrame = null;
+        return;
+      }
+
       const deltaTime = Math.min(0.032, (time - previousTime) / 1000);
       previousTime = time;
       velocity += ((target - position) * 300 - velocity * 30) * deltaTime;
@@ -593,8 +591,11 @@ projectsRail?.addEventListener("pointerdown", (event) => {
   const track = projectsRail.querySelector(".projects-track");
   if (!track) return;
 
+  projectsDragging = true;
+  stopProjectsSpring();
   pointerStartX = event.clientX;
   pointerStartTime = performance.now();
+  dragOriginX = readTrackTranslateX(track);
   projectsRail.setPointerCapture(event.pointerId);
   track.style.transition = "none";
 });
@@ -602,20 +603,21 @@ projectsRail?.addEventListener("pointerdown", (event) => {
 projectsRail?.addEventListener("pointermove", (event) => {
   if (mobileLayoutMedia.matches) return;
 
-  if (pointerStartX === null) return;
+  if (!projectsDragging || pointerStartX === null) return;
 
   const track = projectsRail.querySelector(".projects-track");
   if (!track) return;
 
   const distance = event.clientX - pointerStartX;
-  track.style.transform = `translateX(calc(${-activeProjectsIndex * 100}% + ${distance}px))`;
+  track.style.transform = `translate3d(${dragOriginX + distance}px, 0, 0)`;
 });
 
 projectsRail?.addEventListener("pointerup", (event) => {
   if (mobileLayoutMedia.matches) return;
 
-  if (pointerStartX === null) return;
+  if (!projectsDragging || pointerStartX === null) return;
 
+  projectsDragging = false;
   const distance = event.clientX - pointerStartX;
   const elapsed = Math.max(1, performance.now() - pointerStartTime);
   pointerStartX = null;
@@ -635,16 +637,12 @@ projectsRail?.addEventListener("pointerup", (event) => {
 projectsRail?.addEventListener("pointercancel", () => {
   if (mobileLayoutMedia.matches) return;
 
+  projectsDragging = false;
   pointerStartX = null;
   updateProjectsState(activeProjectsIndex);
 });
 
 projectsRail?.addEventListener("scroll", updateMobileProjectsParallax, { passive: true });
-
-const clearInlineReveal = (element) => {
-  element.style.removeProperty("opacity");
-  element.style.removeProperty("transform");
-};
 
 const clearSectionTitleReveal = (element) => {
   element.style.removeProperty("opacity");
@@ -698,36 +696,6 @@ const triggerSectionContentReveal = (section) => {
   section.classList.add("is-content-visible", "is-content-scroll-triggered");
 };
 
-const updateInnovationGeometry = () => {
-  innovationRows.forEach((row, index) => {
-    const line = row.querySelector(".innovation-vline");
-    const currentNode = row.querySelector(".innovation-number");
-    const nextNode = innovationRows[index + 1]?.querySelector(".innovation-number");
-
-    if (!line || !currentNode || !nextNode) return;
-
-    const rowRect = row.getBoundingClientRect();
-    const currentRect = currentNode.getBoundingClientRect();
-    const nextRect = nextNode.getBoundingClientRect();
-
-    const x = currentRect.left + currentRect.width / 2 - rowRect.left;
-    const top = currentRect.bottom - rowRect.top;
-    const height = Math.max(0, nextRect.top - currentRect.bottom);
-
-    line.style.setProperty("--innovationVline-left", `${x}px`);
-    line.style.setProperty("--innovationVline-top", `${top}px`);
-    line.style.setProperty("--innovationVline-height", `${height}px`);
-  });
-};
-
-if (innovationList && "ResizeObserver" in window) {
-  const innovationResizeObserver = new ResizeObserver(() => {
-    requestAnimationFrame(updateInnovationGeometry);
-  });
-
-  innovationRows.forEach((row) => innovationResizeObserver.observe(row));
-}
-
 const setSectionContentScrollProgress = (section, progress) => {
   const record = sectionRevealRecords.get(section);
   if (!record) return;
@@ -735,18 +703,6 @@ const setSectionContentScrollProgress = (section, progress) => {
   section.classList.remove("is-content-visible", "is-content-scroll-triggered");
   section.classList.add("is-content-scroll-linked");
   record.content.style.opacity = String(getRevealOpacity(progress));
-};
-
-const clearSectionContentScrollProgress = (section) => {
-  const record = sectionRevealRecords.get(section);
-  if (!record) return;
-
-  section.classList.remove(
-    "is-content-visible",
-    "is-content-scroll-linked",
-    "is-content-scroll-triggered"
-  );
-  record.content.style.removeProperty("opacity");
 };
 
 const resetSectionContentState = (section, pendingNavigationReveal = false) => {
@@ -851,7 +807,11 @@ const updateSectionContentLifecycle = (onlySection = null) => {
         sectionRevealDefaults.contentEnd
       );
       if (contentProgress > 0) triggerSectionContentReveal(record.section);
-    } else if (scrollDirection === "up" && !navigationActive) {
+    } else if (
+      scrollDirection === "up" &&
+      !navigationActive &&
+      previousScrollPosition - currentScrollPosition >= 48
+    ) {
       setSectionContentScrollProgress(record.section, getSectionProgress(record.section));
     } else if (record.section.classList.contains("is-content-scroll-linked")) {
       setSectionContentScrollProgress(record.section, getSectionProgress(record.section));
@@ -913,7 +873,6 @@ const renderScrollEffects = () => {
     `${revealTop}px`
   );
 
-  updatePlasmaBandParallax();
   updateScrollLinkedReveals();
   updateActiveChapter();
 };
@@ -965,7 +924,7 @@ if (document.fonts) {
     document.fonts.ready,
     document.fonts.load(
       '800 100px "Outfit"',
-      footerCtaText?.textContent || "NOVAMOLECULES"
+      footerCtaText?.textContent || "KYPSELE LABS"
     )
   ])
     .then(fitFooterCta)
@@ -1021,7 +980,7 @@ const setupDampedScroll = () => {
 };
 
 const resolveHashTarget = (href) => {
-  if (href === "#footer") return footerPlaceholder;
+  if (href === "#about") return footerPlaceholder;
   try { return document.getElementById(decodeURIComponent(href.slice(1))); }
   catch { return null; }
 };
@@ -1034,8 +993,8 @@ const navigateToHash = (href, immediate = false, updateHistory = false) => {
   if (!target) return;
   sectionRevealRecords.forEach((record) => { record.pendingNavigationReveal = false; });
 
-  const activeId = href === "#footer"
-    ? "footer"
+  const activeId = href === "#about"
+    ? "about"
     : href.slice(1);
 
   const targetSection = target.closest(".section");
@@ -1170,7 +1129,6 @@ window.addEventListener("resize", () => {
 
   lenis?.resize?.();
   fitFooterCta();
-  updateInnovationGeometry();
 
   if (anchor) {
     restoringDesktopViewportAnchor = true;
@@ -1227,12 +1185,7 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState !== "visible") return;
-});
-
 renderProjects();
-updateInnovationGeometry();
 setupDampedScroll();
 restoreLandingScroll();
 scheduleScrollEffects();

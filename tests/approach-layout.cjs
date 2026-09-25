@@ -13,58 +13,72 @@ const { start } = require('./browser.cjs');
       await page.locator('main > .section').evaluateAll(sections => {
         const ids = sections.map(section => section.id);
         return ids.indexOf('approach') === ids.indexOf('projects') + 1 &&
-          ids.indexOf('innovation') === ids.indexOf('approach') + 1 &&
-          ids.indexOf('about') === ids.indexOf('innovation') + 1;
+          ids.indexOf('innovation') === ids.indexOf('approach') + 1;
       }),
       true
     );
     assert.equal(
       (await approach.locator('h2').innerText()).trim(),
-      'A clear path\nfrom question to impact.'
+      'From question to\nactionable insight'
     );
     assert.equal(
       (await approach.locator('.approach-subheading').innerText()).trim(),
-      'We follow a flexible, evidence-driven process tailored to each challenge, integrating expert knowledge, advanced computation and iterative validation.'
+      'Kypsele Labs works either as an independent computational R&D partner or as the computational component of multidisciplinary industrial, academic and European research programmes.'
     );
     assert.deepEqual(await approach.locator('.approach-step h3').allInnerTexts(), [
-      'Understand',
-      'Model',
-      'Validate',
-      'Translate'
+      'Define',
+      'Design',
+      'Model & analyse',
+      'Interpret'
     ]);
     assert.deepEqual(await approach.locator('.approach-step p').allInnerTexts(), [
-      'Define the scientific question and project goals.',
-      'Combine complementary methods and data sources.',
-      'Assess, refine and benchmark solutions.',
-      'Deliver actionable insights and scalable results.'
+      'Understand the scientific question and objectives.',
+      'Develop a tailored computational strategy.',
+      'Run simulations, AI and data-driven analyses.',
+      'Translate results into actionable insight.'
     ]);
     assert.deepEqual(await approach.locator('.approach-step-number').allInnerTexts(), [
       '01', '02', '03', '04'
     ]);
     assert.equal(await page.locator('.chapter-nav-item[data-chapter="approach"]').count(), 1);
     assert.equal(await approach.locator('a, button').count(), 0);
-    assert.equal(await approach.locator('.approach-art').getAttribute('src'), 'pictures/web-pillar-04.png');
-    assert.ok(await approach.locator('.approach-art').evaluate(image => image.complete && image.naturalWidth > 0));
+    assert.equal(await approach.locator('.approach-step-media').count(), 4);
+    assert.equal(await approach.locator('.approach-placeholder').count(), 4);
+    assert.equal((await approach.locator('.approach-outcomes-label').innerText()).trim(), 'WHAT THIS ENABLES');
+    assert.deepEqual(await approach.locator('.approach-outcome h3').allInnerTexts(), [
+      'Accelerate discovery',
+      'Reduce uncertainty',
+      'Design more safely'
+    ]);
+    assert.deepEqual(await approach.locator('.approach-outcome p').allInnerTexts(), [
+      'Prioritise promising directions earlier in the research process.',
+      'Support decisions with mechanistic and predictive evidence.',
+      'Integrate performance, hazard and sustainability considerations earlier in R&D.'
+    ]);
 
     const desktop = await page.evaluate(() => ({
       introDisplay: getComputedStyle(document.querySelector('.approach-intro')).display,
       stepsDisplay: getComputedStyle(document.querySelector('.approach-steps')).display,
-      artRight: document.querySelector('.approach-art').getBoundingClientRect().right,
+      stepsColumns: getComputedStyle(document.querySelector('.approach-steps')).gridTemplateColumns.split(' ').length,
+      outcomeColumns: getComputedStyle(document.querySelector('.approach-outcomes-list')).gridTemplateColumns.split(' ').length,
       viewportWidth: innerWidth
     }));
     assert.equal(desktop.introDisplay, 'grid');
     assert.equal(desktop.stepsDisplay, 'grid');
-    assert.ok(desktop.artRight <= desktop.viewportWidth + 1);
+    assert.equal(desktop.stepsColumns, 4);
+    assert.equal(desktop.outcomeColumns, 3);
 
     await page.evaluate(() => document.documentElement.classList.remove('desktop-debug-only'));
     await page.setViewportSize({ width: 390, height: 844 });
     const mobile = await page.evaluate(() => ({
       introDisplay: getComputedStyle(document.querySelector('.approach-intro')).display,
       stepsColumns: getComputedStyle(document.querySelector('.approach-steps')).gridTemplateColumns.split(' ').length,
+      outcomeColumns: getComputedStyle(document.querySelector('.approach-outcomes-list')).gridTemplateColumns.split(' ').length,
       stepOpacity: getComputedStyle(document.querySelector('.approach-step')).opacity
     }));
     assert.equal(mobile.introDisplay, 'block');
     assert.equal(mobile.stepsColumns, 1);
+    assert.equal(mobile.outcomeColumns, 1);
     assert.equal(mobile.stepOpacity, '1');
   } finally {
     await site.close();
