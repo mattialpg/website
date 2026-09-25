@@ -335,6 +335,24 @@ let activeProjectsIndex = 0;
 let pointerStartX = null;
 let pointerStartTime = 0;
 let springFrame = null;
+let projectsDragging = false;
+let dragOriginX = 0;
+
+const readTrackTranslateX = (track) => {
+  const transform = getComputedStyle(track).transform;
+  if (!transform || transform === "none") return 0;
+  const matrix3dValues = transform.match(/matrix3d\(([^)]+)\)/);
+  if (matrix3dValues) return Number(matrix3dValues[1].split(",")[12]);
+  const matrixValues = transform.match(/matrix\(([^)]+)\)/);
+  if (matrixValues) return Number(matrixValues[1].split(",")[4]);
+  return 0;
+};
+
+const stopProjectsSpring = () => {
+  if (springFrame === null) return;
+  cancelAnimationFrame(springFrame);
+  springFrame = null;
+};
 
 const createProjectsSlide = (item, index) => {
   const slide = document.createElement("article");
@@ -412,6 +430,11 @@ const updateProjectsState = (index = activeProjectsIndex, behavior = "smooth") =
     let previousTime = performance.now();
 
     const animateSpring = (time) => {
+      if (projectsDragging) {
+        springFrame = null;
+        return;
+      }
+
       const deltaTime = Math.min(0.032, (time - previousTime) / 1000);
       previousTime = time;
       velocity += ((target - position) * 300 - velocity * 30) * deltaTime;
@@ -568,8 +591,11 @@ projectsRail?.addEventListener("pointerdown", (event) => {
   const track = projectsRail.querySelector(".projects-track");
   if (!track) return;
 
+  projectsDragging = true;
+  stopProjectsSpring();
   pointerStartX = event.clientX;
   pointerStartTime = performance.now();
+  dragOriginX = readTrackTranslateX(track);
   projectsRail.setPointerCapture(event.pointerId);
   track.style.transition = "none";
 });
@@ -577,20 +603,21 @@ projectsRail?.addEventListener("pointerdown", (event) => {
 projectsRail?.addEventListener("pointermove", (event) => {
   if (mobileLayoutMedia.matches) return;
 
-  if (pointerStartX === null) return;
+  if (!projectsDragging || pointerStartX === null) return;
 
   const track = projectsRail.querySelector(".projects-track");
   if (!track) return;
 
   const distance = event.clientX - pointerStartX;
-  track.style.transform = `translateX(calc(${-activeProjectsIndex * 100}% + ${distance}px))`;
+  track.style.transform = `translate3d(${dragOriginX + distance}px, 0, 0)`;
 });
 
 projectsRail?.addEventListener("pointerup", (event) => {
   if (mobileLayoutMedia.matches) return;
 
-  if (pointerStartX === null) return;
+  if (!projectsDragging || pointerStartX === null) return;
 
+  projectsDragging = false;
   const distance = event.clientX - pointerStartX;
   const elapsed = Math.max(1, performance.now() - pointerStartTime);
   pointerStartX = null;
@@ -610,6 +637,7 @@ projectsRail?.addEventListener("pointerup", (event) => {
 projectsRail?.addEventListener("pointercancel", () => {
   if (mobileLayoutMedia.matches) return;
 
+  projectsDragging = false;
   pointerStartX = null;
   updateProjectsState(activeProjectsIndex);
 });
@@ -779,7 +807,11 @@ const updateSectionContentLifecycle = (onlySection = null) => {
         sectionRevealDefaults.contentEnd
       );
       if (contentProgress > 0) triggerSectionContentReveal(record.section);
-    } else if (scrollDirection === "up" && !navigationActive) {
+    } else if (
+      scrollDirection === "up" &&
+      !navigationActive &&
+      previousScrollPosition - currentScrollPosition >= 48
+    ) {
       setSectionContentScrollProgress(record.section, getSectionProgress(record.section));
     } else if (record.section.classList.contains("is-content-scroll-linked")) {
       setSectionContentScrollProgress(record.section, getSectionProgress(record.section));

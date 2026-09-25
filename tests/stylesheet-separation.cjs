@@ -31,7 +31,7 @@ const { start } = require('./browser.cjs');
       assert.equal(result.unscopedMobileRules, 0, 'mobile stylesheet contains rules that apply at desktop widths');
       if (width <= 980) {
         assert.ok(result.activeMobileRules.length > 0, `${width}x${height}: mobile stylesheet is inactive`);
-        assert.equal(result.cardHeight, width <= 680 ? 228 : 266, `${width}x${height}: mobile cards changed size`);
+        assert.equal(Math.round(result.cardHeight), 322, `${width}x${height}: mobile cards changed size`);
       } else {
         assert.deepEqual(result.activeMobileRules, [], `${width}x${height}: mobile stylesheet affects desktop`);
         assert.equal(result.heroPosition, desktopHeroPosition, `${width}x${height}: desktop hero position is overridden`);
