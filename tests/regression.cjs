@@ -44,12 +44,11 @@ const results = [];
       await page.locator('html').evaluate(el => el.classList.remove('desktop-debug-only'));
     });
     await test('baseline sections and hero load', async () => {
-      assert.equal(await page.locator('main > section').count(), 6);
+      assert.equal(await page.locator('main > section').count(), 5);
       assert.equal(await page.locator('#expertise').count(), 1);
       assert.equal(await page.locator('[data-chapter="expertise"]').getAttribute('href'), '#expertise');
       assert.equal(await page.locator('.projects-slide').count(), 18);
-      assert.equal(await page.locator('.research-detail').count(), 4);
-      assert.equal(await page.locator('.research-card-info').count(), 4);
+      assert.equal(await page.locator('.expertise-item').count(), 3);
       assert.ok(await opacity('.hero-content') > .99);
       assert.ok(await page.locator('.hero').evaluate(el => getComputedStyle(el).backgroundImage.includes('bg-01.png')));
     });
@@ -93,7 +92,7 @@ const results = [];
       assert.ok(await page.evaluate(() => scrollY) < fast - 1000);
     });
     await test('baseline every desktop section reveals and navigation works', async () => {
-      for (const id of ['expertise','research','innovation','projects','approach','about','home']) {
+      for (const id of ['expertise','projects','approach','innovation','about','home']) {
         await page.locator(`[data-chapter="${id}"]`).click();
         await page.waitForTimeout(3100);
         const target = await sectionTop(id);
@@ -115,15 +114,23 @@ const results = [];
       assert.ok(await page.locator('[data-projects-prev]').isDisabled());
       const rail = await bounds('[data-projects-rail]');
       await page.mouse.move(rail.x + rail.width * .8, rail.y + rail.height / 2);
-      await page.mouse.down(); await page.mouse.move(rail.x + rail.width * .2, rail.y + rail.height / 2, { steps: 8 }); await page.mouse.up();
+      await page.mouse.down(); await page.mouse.move(rail.x + rail.width * .2, rail.y + rail.height / 2, { steps: 8 });       await page.mouse.up();
       await page.waitForTimeout(900);
       assert.equal(await page.locator('.projects-slide[aria-hidden="false"]').getAttribute('id'), 'projects-slide-1');
+      await page.locator('[data-projects-next]').click();
+      const dragging = await bounds('[data-projects-rail]');
+      await page.mouse.move(dragging.x + dragging.width * 0.7, dragging.y + dragging.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(dragging.x + dragging.width * 0.45, dragging.y + dragging.height / 2, { steps: 4 });
+      const held = await page.locator('.projects-track').evaluate(el => getComputedStyle(el).transform);
+      await page.waitForTimeout(120);
+      assert.equal(await page.locator('.projects-track').evaluate(el => getComputedStyle(el).transform), held, 'spring overwrote the drag');
+      await page.mouse.up();
     });
     await test('all shared cards highlight borders on hover', async () => {
       for (const [section, selector] of [
-        ['research', '.research-detail'],
         ['expertise', '.expertise-item'],
-        ['innovation', '.innovation-main > .card']
+        ['approach', '.approach-outcome']
       ]) {
         await visit(section, 0);
         const card = page.locator(selector).first();
@@ -140,8 +147,9 @@ const results = [];
         assert.ok(highlighted, `${selector} should use the accent border`);
       }
       await page.setViewportSize({ width:768, height:900 });
-      await visit('research', 0);
-      const mobileCard = page.locator('.research-mobile-card').first();
+      await page.locator('html').evaluate(el => el.classList.remove('desktop-debug-only'));
+      await visit('expertise', 0);
+      const mobileCard = page.locator('.expertise-item').first();
       await mobileCard.hover();
       await page.waitForTimeout(200);
       const mobileHighlighted = await mobileCard.evaluate(el => {
@@ -152,111 +160,30 @@ const results = [];
         probe.remove();
         return getComputedStyle(el).borderTopColor === accent;
       });
-      assert.ok(mobileHighlighted, 'mobile research card should use the accent border');
-    });
-    await test('research action uses animated double chevron', async () => {
-      const action = page.locator('.research-card-action').first();
-      await page.mouse.move(0, 0);
-      await page.waitForTimeout(100);
-      assert.equal(await action.evaluate(el => getComputedStyle(el).width), '32px');
-      assert.equal(await action.evaluate(el => getComputedStyle(el).height), '32px');
-      assert.ok(await action.evaluate(el => {
-        const actionRect = el.getBoundingClientRect();
-        const iconRect = el.querySelector('.double-chevron').getBoundingClientRect();
-        return Math.abs((actionRect.left + actionRect.width / 2) - (iconRect.left + iconRect.width / 2)) < 1.5
-          && Math.abs((actionRect.top + actionRect.height / 2) - (iconRect.top + iconRect.height / 2)) < 1.5;
-      }));
-      assert.ok(await action.evaluate(el => {
-        const circle = el.getBoundingClientRect();
-        const paths = [...el.querySelectorAll('.chevron path')].map(path => path.getBoundingClientRect());
-        const bounds = paths.reduce((result, path) => ({
-          left: Math.min(result.left, path.left),
-          top: Math.min(result.top, path.top),
-          right: Math.max(result.right, path.right),
-          bottom: Math.max(result.bottom, path.bottom)
-        }), { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity });
-        return Math.abs((circle.left + circle.width / 2) - ((bounds.left + bounds.right) / 2) + 1) < 0.5
-          && Math.abs((circle.top + circle.height / 2) - ((bounds.top + bounds.bottom) / 2)) < 0.5
-          && bounds.right - bounds.left <= 14;
-      }));
-      assert.equal(await action.locator('.double-chevron').count(), 1);
-      assert.equal(await action.locator('.chevron').count(), 1);
-      assert.equal(await action.locator('.chevron--grey').count(), 0);
-      assert.equal(await action.locator('.chevron--white').evaluate(el => getComputedStyle(el).animationName), 'none');
-      assert.ok(await action.locator('.chevron--white').evaluate(el => {
-        const probe = document.createElement('span');
-        probe.style.color = 'var(--fgColor-muted)';
-        document.body.append(probe);
-        const expected = getComputedStyle(probe).color;
-        probe.remove();
-        return getComputedStyle(el).color === expected;
-      }));
-      await page.locator('.research-detail').first().hover();
-      await page.waitForTimeout(250);
-      assert.equal(await action.locator('.chevron--white').evaluate(el => getComputedStyle(el).animationName), 'chevron-cycle');
-      assert.equal(await action.locator('.chevron--white').evaluate(el => getComputedStyle(el).animationDuration), '2.5s');
-      assert.equal(await action.evaluate(el => getComputedStyle(el).borderTopColor), 'rgb(72, 189, 163)');
-      assert.equal(await action.locator('.chevron--white').evaluate(el => getComputedStyle(el).color), 'rgb(72, 189, 163)');
-    });
-    await test('research cards open detail pages', async () => {
-      await visit('research');
-      const card = page.locator('.research-detail').first();
-      const link = card.locator('xpath=ancestor::a[1]');
-      assert.equal(await link.getAttribute('href'), 'research-detail.html?topic=drug-discovery');
-      assert.equal(await link.getAttribute('target'), '_blank');
-      const popupPromise = page.waitForEvent('popup');
-      await card.click({ position: { x: 100, y: 100 } });
-      const detail = await popupPromise;
-      try {
-        await detail.waitForLoadState('domcontentloaded');
-        assert.equal(new URL(detail.url()).pathname, '/research-detail.html');
-        assert.equal(await detail.locator('h1').textContent(), 'Drug discovery');
-      } finally {
-        await detail.close();
-      }
-    });
-    await test('expertise links use static Mingcute arrows', async () => {
-      await visit('expertise');
-      assert.equal(await page.locator('.expertise-link').count(), 4);
-      assert.equal(await page.locator('.expertise-link .expertise-arrow').count(), 4);
-      assert.equal(await page.locator('.expertise-link .expertise-arrow path').count(), 4);
-      assert.equal(await page.getByRole('link', { name:/Explore/ }).count(), 4);
+      assert.ok(mobileHighlighted, 'mobile expertise card should use the accent border');
     });
     await test('expertise cards pair artwork with content panels', async () => {
       await visit('expertise');
       const card = page.locator('.expertise-item').first();
-      assert.equal(await page.locator('.expertise-item-content').count(), 4);
-      assert.equal(await page.locator('.expertise-media').count(), 4);
-      assert.equal(await card.locator('h3').textContent(), 'Molecular modelling');
-      assert.equal(await card.locator('p').textContent(), 'Structure, dynamics and mechanisms');
+      assert.equal(await page.locator('.expertise-item').count(), 3);
+      assert.equal(await page.locator('.expertise-item-content').count(), 3);
+      assert.equal(await page.locator('.expertise-media').count(), 3);
+      assert.equal(await card.locator('h3').textContent(), 'Molecular modelling & simulation');
+      assert.match(await card.locator('.expertise-item-copy p').textContent(), /Physics-based modelling/);
       const geometry = await card.evaluate(el => {
-        const card = el.getBoundingClientRect();
+        const box = el.getBoundingClientRect();
         const media = el.querySelector('.expertise-media');
         const frame = el.querySelector('.expertise-media-frame').getBoundingClientRect();
-        const image = media.getBoundingClientRect();
-        const subtitle = el.querySelector('.expertise-item-copy p').getBoundingClientRect();
-        const action = el.querySelector('.expertise-link');
-        const actionBox = action.getBoundingClientRect();
+        const content = el.querySelector('.expertise-item-content').getBoundingClientRect();
         return {
-          frameHeight: frame.height / card.height,
-          frameWidth: frame.width / card.width,
-          imageWidth: image.width / card.width,
           objectFit: getComputedStyle(media).objectFit,
-          objectPosition: getComputedStyle(media).objectPosition,
-          actionBelowSubtitle: actionBox.top >= subtitle.bottom,
-          actionWidth: actionBox.width,
-          actionHeight: actionBox.height,
-          actionRadius: parseFloat(getComputedStyle(action).borderRadius)
+          mediaAboveContent: frame.bottom <= content.top + 1,
+          frameInsideCard: frame.top >= box.top - 1 && frame.bottom <= content.top + 1
         };
       });
-      assert.ok(geometry.frameHeight > .98, JSON.stringify(geometry));
-      assert.ok(geometry.frameWidth > .6, JSON.stringify(geometry));
-      assert.ok(geometry.imageWidth > .6, JSON.stringify(geometry));
-      assert.equal(geometry.objectFit, 'contain', JSON.stringify(geometry));
-      assert.equal(geometry.objectPosition, '50% 50%', JSON.stringify(geometry));
-      assert.ok(geometry.actionBelowSubtitle, JSON.stringify(geometry));
-      assert.ok(Math.abs(geometry.actionWidth - geometry.actionHeight) <= 1, JSON.stringify(geometry));
-      assert.equal(geometry.actionRadius, 0, JSON.stringify(geometry));
+      assert.equal(geometry.objectFit, 'cover', JSON.stringify(geometry));
+      assert.ok(geometry.mediaAboveContent, JSON.stringify(geometry));
+      assert.ok(geometry.frameInsideCard, JSON.stringify(geometry));
     });
     await test('expertise artwork keeps full saturation on desktop and mobile', async () => {
       await visit('expertise', 0);
@@ -327,7 +254,7 @@ const results = [];
       });
       await test('scroll complete upward exit rearms downward reveal', async () => {
         await visit('expertise');
-        await visit('research');
+        await visit('projects');
         await visit('expertise');
         await scroll(page, 0);
         const top = await sectionTop('expertise');
@@ -354,7 +281,7 @@ const results = [];
       });
       await test('scroll reduced motion leaves every section readable', async () => {
         await page.emulateMedia({ reducedMotion: 'reduce' });
-        for (const id of ['expertise','research','innovation','projects']) {
+        for (const id of ['expertise','innovation','projects','approach']) {
           await visit(id, 100);
           assert.ok(await opacity('#' + id + ' .section-body') > .99, id);
         }

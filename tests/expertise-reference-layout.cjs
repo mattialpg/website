@@ -12,20 +12,20 @@ const { start, scroll } = require('./browser.cjs');
       {
         image: 'pictures/web-pillar-01.png',
         title: 'Molecular modelling & simulation',
-        description: 'Physics-based modelling to understand molecular interactions, dynamics and structure–property relationships.',
-        tags: ['Docking & MD', 'Free energy methods', 'Mechanistic insight'],
+        description: 'Physics-based modelling of molecular interactions, dynamics and mechanisms across biological and material systems.',
+        tags: ['Drug discovery', 'MD & free energy', 'Advanced materials'],
       },
       {
         image: 'pictures/web-pillar-02.png',
         title: 'AI, cheminformatics & bioinformatics',
         description: 'AI and data-driven methods for prediction, prioritisation and integration of complex chemical and biological data.',
-        tags: ['QSAR & ML', 'Omics analysis', 'Chemical-space exploration'],
+        tags: ['QSAR & property prediction', 'Biomarker discovery', 'Omics & genomics'],
       },
       {
         image: 'pictures/web-pillar-03.png',
         title: 'Predictive toxicology & safety',
-        description: 'Predictive modelling to assess human, environmental and product safety across R&D.',
-        tags: ['Toxicity prediction', 'ADME & exposure', 'Environmental risk'],
+        description: 'Predictive modelling to assess human and environmental safety and support safer chemical, product and material design.',
+        tags: ['ADMET & toxicology', 'Ecotoxicity modelling', 'Chemical safety & SSbD'],
       },
     ];
 
@@ -43,6 +43,7 @@ const { start, scroll } = require('./browser.cjs');
       await page.setViewportSize({ width, height });
       const top = await page.locator('#expertise').evaluate(section => section.getBoundingClientRect().top + scrollY);
       await scroll(page, top);
+      await page.waitForTimeout(1800);
       const geometry = await page.evaluate(() => {
         const section = document.getElementById('expertise');
         const layout = section.querySelector('.expertise-layout').getBoundingClientRect();
