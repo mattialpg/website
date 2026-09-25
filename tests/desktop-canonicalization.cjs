@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const html = fs.readFileSync('index.html', 'utf8');
+const sharedCss = fs.readFileSync('styles.css', 'utf8');
 const desktopCss = fs.existsSync('styles-desktop.css')
   ? fs.readFileSync('styles-desktop.css', 'utf8')
   : '';
@@ -31,3 +32,41 @@ assert.match(
 );
 assert.match(desktopCss, /\.section-heading\s*\{/, 'desktop section heading primitive is missing');
 assert.match(desktopCss, /\.section-lede\s*\{/, 'desktop section lede primitive is missing');
+
+const assertMarkerOrder = (css, markers, stylesheet) => {
+  let previousIndex = -1;
+  for (const marker of markers) {
+    const index = css.indexOf(marker);
+    assert.notEqual(index, -1, `${stylesheet}: missing ${marker}`);
+    assert.ok(index > previousIndex, `${stylesheet}: ${marker} is out of canonical order`);
+    previousIndex = index;
+  }
+};
+
+assertMarkerOrder(sharedCss, [
+  '/* ===== Foundations and shared primitives ===== */',
+  '/* ===== Shared page and section shell ===== */',
+  '/* ===== Shared reveal and motion ===== */',
+  '/* ===== Header and chapter navigation ===== */',
+  '/* ===== Hero ===== */',
+  '/* ===== Expertise ===== */',
+  '/* ===== Projects ===== */',
+  '/* ===== Approach ===== */',
+  '/* ===== Innovation ===== */',
+  '/* ===== About ===== */',
+  '/* ===== Footer ===== */',
+  '/* ===== Contact overlay ===== */',
+  '/* ===== Research detail page ===== */'
+], 'styles.css');
+
+assertMarkerOrder(desktopCss, [
+  '/* ===== Shared desktop primitives ===== */',
+  '/* ===== Header and chapter navigation ===== */',
+  '/* ===== Hero ===== */',
+  '/* ===== Expertise ===== */',
+  '/* ===== Projects ===== */',
+  '/* ===== Approach ===== */',
+  '/* ===== Innovation ===== */',
+  '/* ===== About ===== */',
+  '/* ===== Footer ===== */'
+], 'styles-desktop.css');
