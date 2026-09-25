@@ -508,8 +508,6 @@ html.is-navigation-scrolling .is-navigation-intermediate .section-reveal-item {
 }
 
 .expertise-layout > .section-title-wrapper .expertise-heading {
-  font-size: clamp(1.8rem, 3.2vw, 4.5rem);
-  font-weight: 400;
   text-align: left;
 }
 
@@ -1540,17 +1538,18 @@ body.is-contact-open {
     min-width: 0;
   }
 
-  .section-intro > .section-heading,
-  .section-intro > .section-lede {
+  /* Outranks the shared `.section-title-wrapper h2` rule so every section heading uses one type ramp. */
+  .section-intro > .section-heading {
     min-width: 0;
-  }
-
-  .section-heading {
     font-family: var(--heading-fontFamily);
     font-size: var(--heading-fontSize);
     font-weight: var(--heading-fontWeight);
     line-height: 0.98;
     letter-spacing: var(--heading-letterSpacing);
+  }
+
+  .section-intro > .section-lede {
+    min-width: 0;
   }
 
   .section-lede {
@@ -1644,11 +1643,6 @@ body.is-contact-open {
     grid-column: 1;
     grid-row: 2;
     margin: 0;
-    font-family: var(--heading-fontFamily);
-    font-size: var(--heading-fontSize);
-    font-weight: var(--heading-fontWeight);
-    line-height: 0.98;
-    letter-spacing: var(--heading-letterSpacing);
     text-align: left;
   }
 
@@ -1836,16 +1830,6 @@ body.is-contact-open {
     font-size: clamp(0.7rem, 2vh, 0.92rem);
     line-height: 1.25;
   }
-
-  /* .expertise-tags {
-    gap: 4px 6px;
-    margin-top: 6px;
-  }
-
-  .expertise-tag {
-    padding: 2px 6px;
-    font-size: clamp(0.58rem, 1.5vh, 0.72rem);
-  } */
 }
 
 /* Projects */
@@ -1859,14 +1843,6 @@ body.is-contact-open {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-  }
-
-  .projects-section .section-heading {
-    font-family: var(--heading-fontFamily);
-    font-size: var(--heading-fontSize);
-    font-weight: var(--heading-fontWeight);
-    line-height: 0.98;
-    letter-spacing: var(--heading-letterSpacing);
   }
 }
 
@@ -1926,18 +1902,9 @@ body.is-contact-open {
     transform: translateX(-50%);
   }
 
-  .approach-heading {
+  .approach-intro .approach-heading {
     max-width: none;
     margin: 0;
-    text-align: left;
-  }
-
-  .approach-intro .approach-heading {
-    font-family: var(--heading-fontFamily);
-    font-size: var(--heading-fontSize);
-    font-weight: var(--heading-fontWeight);
-    line-height: 0.98;
-    letter-spacing: var(--heading-letterSpacing);
     text-align: left;
   }
 
@@ -2202,14 +2169,9 @@ body.is-contact-open {
     width: 100%;
   }
 
-  .innovation-heading {
+  .innovation-intro .innovation-heading {
     max-width: 660px;
     margin: 0;
-    font-family: var(--heading-fontFamily);
-    font-size: var(--heading-fontSize);
-    font-weight: var(--heading-fontWeight);
-    line-height: 0.98;
-    letter-spacing: var(--heading-letterSpacing);
     text-align: left;
   }
 
