@@ -565,8 +565,8 @@ body {
 .expertise .expertise-item {
   position: relative;
   display: block;
-  min-height: 266px;
-  height: clamp(230px, 19vw, 266px);
+  min-height: 320px;
+  height: auto;
   padding: 0;
   overflow: hidden;
   border-radius: 10px;
@@ -609,8 +609,9 @@ body {
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  width: 57%;
-  height: 100%;
+  width: 78%;
+  min-height: 320px;
+  height: auto;
   min-width: 0;
   padding: clamp(22px, 2.1vw, 34px);
   gap: 0;
@@ -633,6 +634,31 @@ body {
   color: var(--fgColor-muted);
   font-size: clamp(0.9rem, 1.1vw, 1.02rem);
   line-height: 1.45;
+}
+
+.expertise-number {
+  display: block;
+  color: #79a9b3;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+}
+
+.expertise-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expertise-tag {
+  padding: 3px 7px;
+  border: 1px solid #57848e;
+  border-radius: 5px;
+  color: #b9d6dc;
+  font-size: 0.7rem;
+  line-height: 1.2;
 }
 
 .expertise .expertise-link {
@@ -674,13 +700,13 @@ body {
   }
 
   .expertise .expertise-item {
-    height: 228px;
-    min-height: 228px;
+    min-height: 320px;
+    height: auto;
   }
 
   .expertise .expertise-item-content {
-    width: 64%;
-    padding: 22px;
+    width: 78%;
+    padding: 20px;
   }
 
   .expertise .expertise-item h3 {
