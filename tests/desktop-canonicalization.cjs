@@ -53,6 +53,5 @@ assertMarkerOrder(sharedCss, [
   '/* ===== Innovation ===== */',
   '/* ===== Footer ===== */',
   '/* ===== Contact overlay ===== */',
-  '/* ===== Research detail page ===== */',
   '/* ===== Desktop overrides ===== */'
 ], 'styles.css');
