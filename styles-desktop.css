@@ -1,0 +1,26 @@
+@media (min-width: 981px) {
+  .section-intro {
+    min-width: 0;
+  }
+
+  .section-heading {
+    font-family: var(--heading-fontFamily);
+    font-size: var(--heading-fontSize);
+    font-weight: var(--heading-fontWeight);
+    line-height: 0.98;
+    letter-spacing: var(--heading-letterSpacing);
+  }
+
+  .section-lede {
+    color: var(--fgColor-muted);
+    font-family: var(--base-fontFamily-sans);
+    font-size: var(--subtitle-fontSize);
+    font-weight: var(--subtitle-fontWeight);
+    line-height: 1.6;
+  }
+
+  .section-intro > .section-heading,
+  .section-intro > .section-lede {
+    min-width: 0;
+  }
+}
