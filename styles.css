@@ -852,25 +852,6 @@ html.is-page-scrolling .expertise-item:hover .expertise-media {
   padding: 16px 10px 16px 20px;
 }
 
-.innovation-number {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  align-self: center;
-  justify-self: center;
-  width: 56px;
-  height: 56px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  border-radius: 50%;
-  background: var(--bgColor-default);
-  color: var(--fgColor-default);
-  font-family: "Google Sans", "Google Sans Text", "Inter", sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
 .innovation-node {
   position: relative;
   display: grid;

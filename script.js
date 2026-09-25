@@ -2,9 +2,6 @@ const header = document.getElementById("header");
 const footerPlaceholder = document.querySelector(".footer-placeholder");
 const footerCta = document.querySelector(".footer-cta");
 const footerCtaText = footerCta?.querySelector("span");
-const sitePlasmaBand = document.querySelector(".site-plasma-band");
-const innovationList = document.querySelector(".innovation-list");
-const innovationRows = [...document.querySelectorAll(".innovation-row")];
 
 const contactOverlay = document.querySelector("[data-contact-overlay]");
 const contactPanel = contactOverlay?.querySelector(".contact-panel");
@@ -138,14 +135,6 @@ Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
       item.classList.add("section-reveal-item");
     });
   }
-});
-
-Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
-  const section = document.getElementById(sectionId);
-  const content = config.contentSelector
-    ? section?.querySelector(config.contentSelector)
-    : null;
-  if (!content) return;
 
   sectionRevealRecords.set(section, {
     section,
@@ -199,16 +188,6 @@ const markNavigationIntermediateSections = (targetSection) => {
   chapterSections.slice(firstIntermediate, lastIntermediate).forEach((section) => {
     section.classList.add("is-navigation-intermediate");
   });
-};
-
-const updatePlasmaBandParallax = () => {
-  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-  const plasmaBandOffset = (0.5 - progress) * window.innerHeight * 1.5;
-  sitePlasmaBand?.style.setProperty(
-    "--plasmaBand-offsetY",
-    `${dampedScrollMedia.matches ? 0 : plasmaBandOffset}px`
-  );
 };
 
 const setActiveChapter = (activeId) => {
@@ -637,11 +616,6 @@ projectsRail?.addEventListener("pointercancel", () => {
 
 projectsRail?.addEventListener("scroll", updateMobileProjectsParallax, { passive: true });
 
-const clearInlineReveal = (element) => {
-  element.style.removeProperty("opacity");
-  element.style.removeProperty("transform");
-};
-
 const clearSectionTitleReveal = (element) => {
   element.style.removeProperty("opacity");
   element.style.removeProperty("transform");
@@ -694,36 +668,6 @@ const triggerSectionContentReveal = (section) => {
   section.classList.add("is-content-visible", "is-content-scroll-triggered");
 };
 
-const updateInnovationGeometry = () => {
-  innovationRows.forEach((row, index) => {
-    const line = row.querySelector(".innovation-vline");
-    const currentNode = row.querySelector(".innovation-number");
-    const nextNode = innovationRows[index + 1]?.querySelector(".innovation-number");
-
-    if (!line || !currentNode || !nextNode) return;
-
-    const rowRect = row.getBoundingClientRect();
-    const currentRect = currentNode.getBoundingClientRect();
-    const nextRect = nextNode.getBoundingClientRect();
-
-    const x = currentRect.left + currentRect.width / 2 - rowRect.left;
-    const top = currentRect.bottom - rowRect.top;
-    const height = Math.max(0, nextRect.top - currentRect.bottom);
-
-    line.style.setProperty("--innovationVline-left", `${x}px`);
-    line.style.setProperty("--innovationVline-top", `${top}px`);
-    line.style.setProperty("--innovationVline-height", `${height}px`);
-  });
-};
-
-if (innovationList && "ResizeObserver" in window) {
-  const innovationResizeObserver = new ResizeObserver(() => {
-    requestAnimationFrame(updateInnovationGeometry);
-  });
-
-  innovationRows.forEach((row) => innovationResizeObserver.observe(row));
-}
-
 const setSectionContentScrollProgress = (section, progress) => {
   const record = sectionRevealRecords.get(section);
   if (!record) return;
@@ -731,18 +675,6 @@ const setSectionContentScrollProgress = (section, progress) => {
   section.classList.remove("is-content-visible", "is-content-scroll-triggered");
   section.classList.add("is-content-scroll-linked");
   record.content.style.opacity = String(getRevealOpacity(progress));
-};
-
-const clearSectionContentScrollProgress = (section) => {
-  const record = sectionRevealRecords.get(section);
-  if (!record) return;
-
-  section.classList.remove(
-    "is-content-visible",
-    "is-content-scroll-linked",
-    "is-content-scroll-triggered"
-  );
-  record.content.style.removeProperty("opacity");
 };
 
 const resetSectionContentState = (section, pendingNavigationReveal = false) => {
@@ -909,7 +841,6 @@ const renderScrollEffects = () => {
     `${revealTop}px`
   );
 
-  updatePlasmaBandParallax();
   updateScrollLinkedReveals();
   updateActiveChapter();
 };
@@ -961,7 +892,7 @@ if (document.fonts) {
     document.fonts.ready,
     document.fonts.load(
       '800 100px "Outfit"',
-      footerCtaText?.textContent || "NOVAMOLECULES"
+      footerCtaText?.textContent || "KYPSELE LABS"
     )
   ])
     .then(fitFooterCta)
@@ -1166,7 +1097,6 @@ window.addEventListener("resize", () => {
 
   lenis?.resize?.();
   fitFooterCta();
-  updateInnovationGeometry();
 
   if (anchor) {
     restoringDesktopViewportAnchor = true;
@@ -1223,12 +1153,7 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState !== "visible") return;
-});
-
 renderProjects();
-updateInnovationGeometry();
 setupDampedScroll();
 restoreLandingScroll();
 scheduleScrollEffects();
