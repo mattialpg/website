@@ -17,10 +17,9 @@ const { start } = require('./browser.cjs');
           const element = section.querySelector(':scope > .section-content.container');
           return { id: section.id, right: element.getBoundingClientRect().right };
         });
-        const statsRight = document.querySelector('.about-stats').getBoundingClientRect().right;
         const navItemRight = Math.max(...[...document.querySelectorAll('.chapter-nav-item')]
           .map(item => item.getBoundingClientRect().right));
-        return { railLeft, railVisible, contents, statsRight, navItemRight };
+        return { railLeft, railVisible, contents, navItemRight };
       });
 
       assert.ok(boxes.railVisible, `${width}px: navigation rail is hidden`);
@@ -30,10 +29,6 @@ const { start } = require('./browser.cjs');
           `${width}px: ${content.id} overlaps the rail: ${JSON.stringify(boxes)}`
         );
       }
-      assert.ok(
-        boxes.statsRight <= boxes.railLeft - 16,
-        `${width}px: About stats overlap the rail: ${JSON.stringify(boxes)}`
-      );
       assert.ok(
         boxes.navItemRight <= width - 16,
         `${width}px: chapter labels extend too close to the viewport edge: ${JSON.stringify(boxes)}`

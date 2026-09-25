@@ -11,14 +11,14 @@ assert.doesNotMatch(html, /href="animated-arrow\.css"/, 'unused animated-arrow s
 assert.doesNotMatch(html, /src="plasma-dots\.js"/, 'hidden plasma runtime is still loaded');
 assert.doesNotMatch(html, /class="site-plasma-band"/, 'hidden plasma host remains in the page');
 
-for (const id of ['expertise', 'projects', 'approach', 'innovation', 'about']) {
+for (const id of ['expertise', 'projects', 'approach', 'innovation']) {
   const sectionMatch = html.match(new RegExp(`<section[^>]+id="${id}"[\\s\\S]*?<\\/section>`));
   assert.ok(sectionMatch, `missing #${id} section`);
   assert.match(sectionMatch[0], /section-intro/, `#${id} has no canonical section intro`);
   assert.match(sectionMatch[0], /section-heading/, `#${id} has no canonical section heading`);
 }
 
-for (const id of ['expertise', 'approach', 'innovation', 'about']) {
+for (const id of ['expertise', 'approach', 'innovation']) {
   const sectionMatch = html.match(new RegExp(`<section[^>]+id="${id}"[\\s\\S]*?<\\/section>`));
   assert.match(sectionMatch[0], /section-lede/, `#${id} has no canonical section lede`);
 }
@@ -51,7 +51,6 @@ assertMarkerOrder(sharedCss, [
   '/* ===== Projects ===== */',
   '/* ===== Approach ===== */',
   '/* ===== Innovation ===== */',
-  '/* ===== About ===== */',
   '/* ===== Footer ===== */',
   '/* ===== Contact overlay ===== */',
   '/* ===== Research detail page ===== */',

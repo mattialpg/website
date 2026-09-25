@@ -9,7 +9,7 @@ const { start, scroll } = require('./browser.cjs');
 
     for (const [width, height] of [[1352, 607], [1535, 592], [1352, 500]]) {
       await page.setViewportSize({ width, height });
-      for (const id of ['home', 'expertise', 'projects', 'approach', 'innovation', 'about']) {
+      for (const id of ['home', 'expertise', 'projects', 'approach', 'innovation']) {
         const top = await page.locator(`#${id}`).evaluate(section =>
           section.getBoundingClientRect().top + scrollY
         );
@@ -28,7 +28,7 @@ const { start, scroll } = require('./browser.cjs');
       }
     }
 
-    for (const id of ['expertise', 'projects', 'approach', 'innovation', 'about']) {
+    for (const id of ['expertise', 'projects', 'approach', 'innovation']) {
       await page.setViewportSize({ width: 1352, height: 900 });
       const top = await page.locator(`#${id}`).evaluate(section =>
         section.getBoundingClientRect().top + scrollY

@@ -92,7 +92,7 @@ contactForm?.addEventListener("submit", (event) => {
   );
 
   if (contactStatus) contactStatus.textContent = "Opening your email client…";
-  window.location.href = `mailto:hello@novamolecule.com?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:hello@kypselelabs.com?subject=${subject}&body=${body}`;
 });
 
 const chapterNavItems = [...document.querySelectorAll(".chapter-nav-item")];
@@ -112,10 +112,6 @@ const sectionRevealConfig = {
   approach: {
     contentSelector: ".section-body",
     itemSelector: ".approach-step"
-  },
-  about: {
-    contentSelector: ".section-body",
-    itemSelector: ".about-stat"
   }
 };
 
@@ -159,7 +155,7 @@ Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
   });
 });
 
-const chapterSections = ["home", "expertise", "projects", "approach", "innovation", "about"]
+const chapterSections = ["home", "expertise", "projects", "approach", "innovation"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 const dampedScrollMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
