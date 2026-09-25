@@ -7,7 +7,7 @@ const { start } = require('./browser.cjs');
     const { page } = site;
     await page.goto(site.url, { waitUntil: 'domcontentloaded' });
 
-    const footer = page.locator('#footer');
+    const footer = page.locator('#about');
     assert.equal(await footer.count(), 1);
     assert.equal(await footer.locator('.footer-main').count(), 1);
     assert.equal((await footer.locator('.footer-intro h2').innerText()).trim(), 'A scientist-led company');

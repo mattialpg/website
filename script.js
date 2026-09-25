@@ -244,7 +244,7 @@ const updateActiveChapter = () => {
     };
   }
 
-  setActiveChapter(activeTarget === footerPlaceholder ? "footer" : activeTarget.id);
+  setActiveChapter(activeTarget === footerPlaceholder ? "about" : activeTarget.id);
 };
 
 const scrollToElement = (
@@ -1017,7 +1017,7 @@ const setupDampedScroll = () => {
 };
 
 const resolveHashTarget = (href) => {
-  if (href === "#footer") return footerPlaceholder;
+  if (href === "#about") return footerPlaceholder;
   try { return document.getElementById(decodeURIComponent(href.slice(1))); }
   catch { return null; }
 };
@@ -1030,8 +1030,8 @@ const navigateToHash = (href, immediate = false, updateHistory = false) => {
   if (!target) return;
   sectionRevealRecords.forEach((record) => { record.pendingNavigationReveal = false; });
 
-  const activeId = href === "#footer"
-    ? "footer"
+  const activeId = href === "#about"
+    ? "about"
     : href.slice(1);
 
   const targetSection = target.closest(".section");

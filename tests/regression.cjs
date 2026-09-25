@@ -22,7 +22,7 @@ const results = [];
     finally { await page.emulateMedia({ reducedMotion:'no-preference' }); await page.setViewportSize({ width:1440,height:900 }); }
   };
   const sectionTop = id => page.evaluate(id => {
-    const el = document.querySelector(id === 'footer' ? '.footer-placeholder' : '#' + id);
+    const el = document.querySelector(id === 'about' ? '.footer-placeholder' : '#' + id);
     return el.getBoundingClientRect().top + scrollY;
   }, id);
   const visit = async (id, delay = 1900) => { await scroll(page, await sectionTop(id)); await page.waitForTimeout(delay); };
@@ -93,12 +93,12 @@ const results = [];
       assert.ok(await page.evaluate(() => scrollY) < fast - 1000);
     });
     await test('baseline every desktop section reveals and navigation works', async () => {
-      for (const id of ['expertise','research','innovation','projects','approach','footer','home']) {
+      for (const id of ['expertise','research','innovation','projects','approach','about','home']) {
         await page.locator(`[data-chapter="${id}"]`).click();
         await page.waitForTimeout(3100);
         const target = await sectionTop(id);
         assert.ok(Math.abs(await page.evaluate(() => scrollY) - target) < 3, id);
-        if (!['home','footer'].includes(id)) assert.ok(await opacity('#' + id + ' .section-body') > .99, id);
+        if (!['home','about'].includes(id)) assert.ok(await opacity('#' + id + ' .section-body') > .99, id);
       }
     });
     await test('baseline carousel buttons keyboard thumbnails and drag', async () => {
@@ -297,7 +297,7 @@ const results = [];
       assert.ok(Math.abs(centers.content - centers.shell) < 1, JSON.stringify(centers));
     });
     await test('contact overlay opens and closes accessibly', async () => {
-      await visit('footer');
+      await visit('about');
       const trigger = page.locator('.footer-contact-button');
       await trigger.click();
       await page.waitForTimeout(100);
@@ -310,7 +310,7 @@ const results = [];
       assert.equal(await overlay.isVisible(), false);
     });
     await test('baseline footer reveal and contact hit targets', async () => {
-      await visit('footer');
+      await visit('about');
       assert.ok(await page.locator('.footer').evaluate(el => getComputedStyle(el).clipPath.startsWith('inset(0px')));
       assert.ok(await page.locator('.footer-contact-button').evaluate(el => { const r=el.getBoundingClientRect(); return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)); }));
     });
@@ -423,7 +423,7 @@ const results = [];
           await visit('innovation', 2000);
           assert.ok(await opacity('.innovation-main') > .99);
           await page.screenshot({ path:path.join(output, `${width}-${height}-innovation.png`) });
-          await visit('footer', 200);
+          await visit('about', 200);
           const main = await bounds('.footer-main'), bottom = await bounds('.footer-bottom'), cta = await bounds('.footer-cta');
           assert.ok(main.y + main.height <= bottom.y + 1, 'footer main overlaps bottom bar');
           assert.ok(cta.x >= 0 && cta.x + cta.width <= width + 1, 'wordmark overflow');
