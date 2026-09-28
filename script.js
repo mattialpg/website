@@ -99,12 +99,12 @@ const sectionRevealConfig = {
     itemSelector: ".expertise-item"
   },
   innovation: {
-    contentSelector: ".section-body",
+    contentSelector: ".innovation-layout",
     itemSelector: ".innovation-row, .innovation-visual"
   },
   projects: {
     contentSelector: ".section-body",
-    itemSelector: ".projects-browser"
+    itemSelector: ".projects-carousel"
   },
   approach: {
     contentSelector: ".section-body",
@@ -123,10 +123,11 @@ const sectionRevealRecords = new Map();
 
 Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
   const section = document.getElementById(sectionId);
+  const layout = section?.querySelector(".section-layout");
   const content = config.contentSelector
     ? section?.querySelector(config.contentSelector)
     : null;
-  if (!content) return;
+  if (!layout || !content) return;
 
   content.classList.add("section-reveal-content");
 
@@ -138,6 +139,7 @@ Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
 
   sectionRevealRecords.set(section, {
     section,
+    layout,
     content,
     wasIntersecting: false,
     pendingNavigationReveal: false
@@ -148,8 +150,8 @@ const chapterSections = ["home", "expertise", "projects", "approach", "innovatio
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 const dampedScrollMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
-const mobileLayoutMedia = window.matchMedia("(max-width: 980px)");
-const desktopLayoutMedia = window.matchMedia("(min-width: 981px)");
+const mobileLayoutMedia = window.matchMedia("(max-width: 979px), (max-height: 599px)");
+const desktopLayoutMedia = window.matchMedia("(min-width: 980px) and (min-height: 600px)");
 let desktopViewportAnchor = null;
 let restoringDesktopViewportAnchor = false;
 let resizeAnchorFrame = null;
@@ -223,7 +225,15 @@ const updateActiveChapter = () => {
     };
   }
 
-  setActiveChapter(activeTarget === footerPlaceholder ? "about" : activeTarget.id);
+  const activeId = activeTarget === footerPlaceholder ? "about" : activeTarget.id;
+  setActiveChapter(activeId);
+
+  if (
+    !document.documentElement.classList.contains("is-navigation-scrolling") &&
+    window.location.hash !== `#${activeId}`
+  ) {
+    history.replaceState(null, "", `#${activeId}`);
+  }
 };
 
 const scrollToElement = (
@@ -321,7 +331,7 @@ const carouselItems = [
 
 const FULL_WIDTH_PX = 120;
 const COLLAPSED_WIDTH_PX = 35;
-const GAP_PX = 2;
+const GAP_PX = 4;
 const MARGIN_PX = 2;
 const SWIPE_THRESHOLD = 0.3;
 const VELOCITY_THRESHOLD = 500;
@@ -354,6 +364,32 @@ const stopProjectsSpring = () => {
   springFrame = null;
 };
 
+const fitProjectsThumbnails = () => {
+  if (!projectsThumbnails) return;
+
+  const track = projectsThumbnails.querySelector(".projects-thumbnail-track");
+  const thumbnails = track?.querySelectorAll("[data-projects-thumbnail]");
+  if (!track || !thumbnails?.length) return;
+
+  const availableWidth = projectsThumbnails.clientWidth;
+  const collapsedWidth = COLLAPSED_WIDTH_PX;
+  const gap = Number.parseFloat(getComputedStyle(track).columnGap) || GAP_PX;
+  const gapWidth = gap * (thumbnails.length - 1);
+  const activeWidth = Math.max(
+    0,
+    Math.min(
+      FULL_WIDTH_PX,
+      availableWidth - collapsedWidth * (thumbnails.length - 1) - gapWidth
+    )
+  );
+
+  track.style.setProperty("--projects-active-thumbnail-width", `${activeWidth}px`);
+  track.style.width = `${Math.min(
+    availableWidth,
+    collapsedWidth * (thumbnails.length - 1) + activeWidth + gapWidth
+  )}px`;
+};
+
 const createProjectsSlide = (item, index) => {
   const slide = document.createElement("article");
   slide.className = "projects-slide";
@@ -379,6 +415,16 @@ const createProjectsSlide = (item, index) => {
   const title = document.createElement("span");
   title.className = "projects-slide-title";
   title.textContent = `Title ${String(index + 1).padStart(2, "0")}`;
+
+  const keywords = document.createElement("div");
+  keywords.className = "projects-slide-keywords";
+  ["Keyword 01", "Keyword 02", "Keyword 03"].forEach((label) => {
+    const keyword = document.createElement("span");
+    keyword.className = "projects-slide-keyword";
+    keyword.textContent = label;
+    keywords.append(keyword);
+  });
+  bar.append(keywords);
 
   const imageFrame = document.createElement("div");
   imageFrame.className = "projects-slide-image";
@@ -412,7 +458,8 @@ const updateProjectsState = (index = activeProjectsIndex, behavior = "smooth") =
     return;
   }
 
-  const target = -activeProjectsIndex * projectsRail.clientWidth;
+  const slideWidth = track.querySelector('.projects-slide')?.getBoundingClientRect().width || projectsRail.clientWidth;
+  const target = -activeProjectsIndex * slideWidth;
   const resolvedBehavior = dampedScrollMedia.matches ? "none" : behavior;
 
   if (resolvedBehavior === "none") {
@@ -466,6 +513,8 @@ const updateProjectsState = (index = activeProjectsIndex, behavior = "smooth") =
     thumbnail.setAttribute("aria-selected", String(isActive));
     thumbnail.tabIndex = isActive ? 0 : -1;
   });
+
+  fitProjectsThumbnails();
 
   if (projectsThumbnails) {
     let scrollPosition = 0;
@@ -679,7 +728,10 @@ const applySectionTitleReveal = (element, progress) => {
   if (!element) return getRevealOpacity(progress);
 
   const revealOpacity = getRevealOpacity(progress);
-  element.style.opacity = String(revealOpacity);
+  const section = element.closest(".section");
+  element.style.opacity = section?.classList.contains("is-content-scroll-linked")
+    ? "1"
+    : String(revealOpacity);
   element.style.transform = "none";
   element.style.color = "var(--fgColor-default)";
   return revealOpacity;
@@ -690,6 +742,7 @@ const triggerSectionContentReveal = (section) => {
   if (!record) return;
 
   section.classList.remove("is-content-scroll-linked", "is-content-visible", "is-content-scroll-triggered");
+  record.layout.style.removeProperty("opacity");
   record.content.style.removeProperty("opacity");
   // Commit the reset before restarting every descendant animation.
   void record.content.offsetWidth;
@@ -702,7 +755,8 @@ const setSectionContentScrollProgress = (section, progress) => {
 
   section.classList.remove("is-content-visible", "is-content-scroll-triggered");
   section.classList.add("is-content-scroll-linked");
-  record.content.style.opacity = String(getRevealOpacity(progress));
+  record.layout.style.opacity = String(getRevealOpacity(progress));
+  record.content.style.removeProperty("opacity");
 };
 
 const resetSectionContentState = (section, pendingNavigationReveal = false) => {
@@ -714,6 +768,7 @@ const resetSectionContentState = (section, pendingNavigationReveal = false) => {
     "is-content-scroll-linked",
     "is-content-scroll-triggered"
   );
+  record.layout.style.removeProperty("opacity");
   record.content.style.removeProperty("opacity");
   record.content.style.removeProperty("transform");
   record.content.querySelectorAll(".section-reveal-item").forEach((item) => {
@@ -832,7 +887,7 @@ const updateSectionContentLifecycle = (onlySection = null) => {
 
 const updateScrollLinkedReveals = () => {
   if (dampedScrollMedia.matches || !desktopLayoutMedia.matches) {
-    document.querySelectorAll(".section-title-wrapper").forEach(clearSectionTitleReveal);
+    document.querySelectorAll(".section-intro").forEach(clearSectionTitleReveal);
     sectionRevealRecords.forEach((record) => {
       resetSectionContentState(record.section);
     });
@@ -851,10 +906,10 @@ const updateScrollLinkedReveals = () => {
   const navigationActive = document.documentElement.classList.contains("is-navigation-scrolling");
   updateSectionContentLifecycle(navigationActive ? navigationTargetSection : null);
   const titles = navigationActive
-    ? [...document.querySelectorAll(".section-title-wrapper")].filter(
+    ? [...document.querySelectorAll(".section-intro")].filter(
         (title) => title.closest(".section") === navigationTargetSection
       )
-    : [...document.querySelectorAll(".section-title-wrapper")];
+    : [...document.querySelectorAll(".section-intro")];
 
   titles.forEach((title) => {
     renderTimeline(title.closest(".section"), title);
@@ -922,15 +977,24 @@ if (footerCta && "ResizeObserver" in window) {
 if (document.fonts) {
   Promise.all([
     document.fonts.ready,
+    document.fonts.load('600 100px "Manrope"'),
+    document.fonts.load('400 100px "Inter"'),
     document.fonts.load(
       '800 100px "Outfit"',
       footerCtaText?.textContent || "KYPSELE LABS"
     )
   ])
-    .then(fitFooterCta)
-    .catch(fitFooterCta);
+    .then(() => {
+      fitFooterCta();
+      document.documentElement.classList.remove("fonts-pending");
+    })
+    .catch(() => {
+      fitFooterCta();
+      document.documentElement.classList.remove("fonts-pending");
+    });
 } else {
   fitFooterCta();
+  document.documentElement.classList.remove("fonts-pending");
 }
 
 const enableNativeScroll = () => {
@@ -1129,6 +1193,7 @@ window.addEventListener("resize", () => {
 
   lenis?.resize?.();
   fitFooterCta();
+  updateProjectsState(activeProjectsIndex, "none");
 
   if (anchor) {
     restoringDesktopViewportAnchor = true;
@@ -1180,9 +1245,32 @@ const cancelNavigationScroll = () => {
 window.addEventListener("wheel", cancelNavigationScroll, { passive: true, capture: true });
 window.addEventListener("touchstart", cancelNavigationScroll, { passive: true });
 window.addEventListener("keydown", (event) => {
-  if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
-    cancelNavigationScroll();
-  }
+  const navigationKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  if (!navigationKeys.includes(event.key)) return;
+
+  cancelNavigationScroll();
+
+  if (
+    !desktopLayoutMedia.matches ||
+    !["ArrowUp", "ArrowDown"].includes(event.key) ||
+    event.target instanceof Element &&
+    event.target.closest("input, textarea, select, [contenteditable=\"true\"]")
+  ) return;
+
+  const targets = [...chapterSections, footerPlaceholder].filter(Boolean);
+  const viewportCenter = window.innerHeight / 2;
+  const currentIndex = targets.findIndex((target) => {
+    const rect = target.getBoundingClientRect();
+    return rect.top <= viewportCenter && rect.bottom >= viewportCenter;
+  });
+  if (currentIndex < 0) return;
+
+  const direction = event.key === "ArrowDown" ? 1 : -1;
+  const target = targets[currentIndex + direction];
+  if (!target) return;
+
+  event.preventDefault();
+  navigateToHash(target === footerPlaceholder ? "#about" : `#${target.id}`, true);
 });
 
 renderProjects();

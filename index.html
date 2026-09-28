@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kypsele Labs | Computational R&D for Molecular and Life Sciences</title>
+  <title>Kypsele Labs | Computational R&amp;D for Molecular and Life Sciences</title>
+
+  <script>
+    document.documentElement.classList.add("fonts-pending");
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,10 +50,10 @@
           <section class="section expertise" id="expertise">
             <div class="section-content container">
               <div class="section-layout expertise-layout">
-                <div class="section-title-wrapper section-intro">
-                  <h2 class="expertise-heading section-heading title">Interdisciplinary<br>by design</h2>
-                  <p class="expertise-subheading section-lede subtitle">We combine complementary disciplines to build integrated computational strategies across molecular, biological and chemical research.</p>
-                </div>
+                <header class="section-intro">
+                  <h2 class="expertise-heading section-heading">Interdisciplinary<br>by design</h2>
+                  <p class="expertise-subheading section-lede">We combine complementary disciplines to build integrated computational strategies across molecular, biological and chemical research.</p>
+                </header>
 
                 <div class="section-body">
                   <div class="expertise-grid">
@@ -58,8 +62,8 @@
                       <div class="expertise-item-content">
                         <div class="expertise-item-copy">
                           <span class="expertise-number" aria-hidden="true">01</span>
-                          <h3>Molecular modelling &amp; simulation</h3>
-                          <p>Physics-based modelling of molecular interactions, dynamics and mechanisms across biological and material systems.</p>
+                          <h3 class="card-title">Molecular modelling &amp; simulation</h3>
+                          <p class="card-subtitle">Physics-based modelling of molecular interactions, dynamics and mechanisms across biological and material systems.</p>
                         </div>
                         <ul class="expertise-tags" aria-label="Methods"><li><button class="expertise-tag" type="button">Drug discovery</button></li><li><button class="expertise-tag" type="button">MD &amp; free energy</button></li><li><button class="expertise-tag" type="button">Advanced materials</button></li></ul>
                       </div>
@@ -70,8 +74,8 @@
                       <div class="expertise-item-content">
                         <div class="expertise-item-copy">
                           <span class="expertise-number" aria-hidden="true">02</span>
-                          <h3>AI, cheminformatics &amp; bioinformatics</h3>
-                          <p>AI and data-driven methods for prediction, prioritisation and integration of complex chemical and biological data.</p>
+                          <h3 class="card-title">Cheminformatics &amp; bioinformatics</h3>
+                          <p class="card-subtitle">AI and data-driven methods for prediction, prioritisation and integration of complex chemical and biological data.</p>
                         </div>
                         <ul class="expertise-tags" aria-label="Methods"><li><button class="expertise-tag" type="button">QSAR &amp; property prediction</button></li><li><button class="expertise-tag" type="button">Biomarker discovery</button></li><li><button class="expertise-tag" type="button">Omics &amp; genomics</button></li></ul>
                       </div>
@@ -82,8 +86,8 @@
                       <div class="expertise-item-content">
                         <div class="expertise-item-copy">
                           <span class="expertise-number" aria-hidden="true">03</span>
-                          <h3>Predictive toxicology &amp; safety</h3>
-                          <p>Predictive modelling to assess human and environmental safety and support safer chemical, product and material design.</p>
+                          <h3 class="card-title">Predictive toxicology &amp; safety</h3>
+                          <p class="card-subtitle">Predictive modelling to assess human and environmental safety and support safer chemical, product and material design.</p>
                         </div>
                         <ul class="expertise-tags" aria-label="Methods"><li><button class="expertise-tag" type="button">ADMET &amp; toxicology</button></li><li><button class="expertise-tag" type="button">Ecotoxicity modelling</button></li><li><button class="expertise-tag" type="button">Chemical safety &amp; SSbD</button></li></ul>
                       </div>
@@ -97,25 +101,23 @@
           <section class="section projects-section" id="projects">
             <div class="section-content container">
               <div class="section-layout projects-layout">
-                <div class="projects-head section-title-wrapper section-intro">
-                  <h2 class="section-title section-heading">Our projects</h2>
-                </div>
+                <header class="section-intro projects-head">
+                  <h2 class="section-heading">Our projects</h2>
+                </header>
 
                 <div class="section-body">
-                  <div class="projects-browser">
-                    <div class="projects-carousel">
-                      <div class="projects-carousel-stack">
-                        <div class="projects-slide-viewport">
-                          <div class="projects-rail" data-projects-rail tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected project images"></div>
-                          <button class="projects-carousel-control projects-carousel-prev" type="button" data-projects-prev aria-label="Previous slide">
-                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 19-7-7 7-7" /></svg>
-                          </button>
-                          <button class="projects-carousel-control projects-carousel-next" type="button" data-projects-next aria-label="Next slide">
-                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg>
-                          </button>
-                        </div>
-                        <div class="projects-thumbnails" data-projects-thumbnails role="tablist" aria-label="Projects thumbnails"></div>
+                  <div class="projects-carousel">
+                    <div class="projects-carousel-stack">
+                      <div class="projects-slide-viewport">
+                        <div class="projects-rail" data-projects-rail tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected project images"></div>
+                        <button class="projects-carousel-control projects-carousel-prev" type="button" data-projects-prev aria-label="Previous slide">
+                          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 19-7-7 7-7" /></svg>
+                        </button>
+                        <button class="projects-carousel-control projects-carousel-next" type="button" data-projects-next aria-label="Next slide">
+                          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg>
+                        </button>
                       </div>
+                      <div class="projects-thumbnails" data-projects-thumbnails role="tablist" aria-label="Projects thumbnails"></div>
                     </div>
                   </div>
                 </div>
@@ -126,74 +128,39 @@
           <section class="section approach-section" id="approach">
             <div class="section-content container">
               <div class="section-layout approach-layout">
-                <div class="section-title-wrapper section-intro approach-intro">
-                  <h2 class="approach-heading section-heading title">From question to<br />actionable insight</h2>
-                  <p class="approach-subheading section-lede subtitle">Kypsele Labs works either as an independent computational R&amp;D partner or as the computational component of multidisciplinary industrial, academic and European research programmes.</p>
-                </div>
+                <header class="section-intro approach-intro">
+                  <h2 class="approach-heading section-heading">A clear path from<br/>question to insight</h2>
+                  <p class="approach-subheading section-lede">We combine established computational methods with model and methodology development to solve complex research problems across chemistry, biology and materials science.</p>
+                </header>
 
                 <div class="section-body">
+                  <div class="approach-visual" aria-hidden="true">
+                    <img src="pictures/appr.png" alt="" />
+                  </div>
                     <ol class="approach-steps" aria-label="Our four-step process">
                     <li class="approach-step">
-                      <span class="approach-step-number" aria-hidden="true">01</span>
-                      <div class="approach-step-media" aria-hidden="true"><span class="approach-placeholder">?</span></div>
-                      <div class="approach-step-copy">
-                        <h3 class="title">Define</h3>
-                        <p class="subtitle">Understand the scientific question and objectives.</p>
-                      </div>
+                      <div class="approach-step-media"><img src="pictures/appr-01.png" alt="" /></div>
+                      <h3 class="card-title">Define</h3>
+                      <p class="card-subtitle">Clarify the scientific problem, project objectives and available evidence.</p>
                     </li>
                     <li class="approach-step">
-                      <span class="approach-step-number" aria-hidden="true">02</span>
-                      <div class="approach-step-media" aria-hidden="true"><span class="approach-placeholder">?</span></div>
-                      <div class="approach-step-copy">
-                        <h3 class="title">Design</h3>
-                        <p class="subtitle">Develop a tailored computational strategy.</p>
-                      </div>
+                      <div class="approach-step-media"><img src="pictures/appr-02.png" alt="" /></div>
+                      <h3 class="card-title">Design</h3>
+                      <p class="card-subtitle">Develop the computational strategy, integrating proven methodologies with new modelling and data-driven approaches designed around the scientific challenge.</p>
                     </li>
                     <li class="approach-step">
-                      <span class="approach-step-number" aria-hidden="true">03</span>
-                      <div class="approach-step-media" aria-hidden="true"><span class="approach-placeholder">?</span></div>
-                      <div class="approach-step-copy">
-                        <h3 class="title">Model &amp; analyse</h3>
-                        <p class="subtitle">Run simulations, AI and data-driven analyses.</p>
-                      </div>
+                      <div class="approach-step-media"><img src="pictures/appr-03.png" alt="" /></div>
+                      <h3 class="card-title">Investigate</h3>
+                      <p class="card-subtitle">Apply simulation, predictive modelling and data analysis to reveal mechanisms, patterns and relationships relevant to the problem.</p>
                     </li>
                     <li class="approach-step">
-                      <span class="approach-step-number" aria-hidden="true">04</span>
-                      <div class="approach-step-media" aria-hidden="true"><span class="approach-placeholder">?</span></div>
-                      <div class="approach-step-copy">
-                        <h3 class="title">Interpret</h3>
-                        <p class="subtitle">Translate results into actionable insight.</p>
-                      </div>
+                      <div class="approach-step-media"><img src="pictures/appr-04.png" alt="" /></div>
+                      <h3 class="card-title">Interpret</h3>
+                      <p class="card-subtitle">Transform computational results into robust scientific insight that guides experiments, design and R&amp;D decisions.</p>
                     </li>
                     </ol>
                 </div>
 
-                <div class="approach-outcomes">
-                  <p class="approach-outcomes-label">WHAT THIS ENABLES</p>
-                  <div class="approach-outcomes-list">
-                    <article class="card approach-outcome">
-                      <div class="approach-outcome-icon approach-outcome-icon--accelerate" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M13.4 2 5 13.2h5.7L9.7 22 19 9.2h-5.8L13.4 2Z" /></svg></div>
-                      <div class="approach-outcome-copy">
-                        <h3 class="title">Accelerate discovery</h3>
-                        <p class="subtitle">Prioritise promising directions earlier in the research process.</p>
-                      </div>
-                    </article>
-                    <article class="card approach-outcome">
-                      <div class="approach-outcome-icon approach-outcome-icon--uncertainty" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 19v-6h3v6H5Zm5.5 0V9h3v10h-3Zm5.5 0V5h3v14h-3Z" /></svg></div>
-                      <div class="approach-outcome-copy">
-                        <h3 class="title">Reduce uncertainty</h3>
-                        <p class="subtitle">Support decisions with mechanistic and predictive evidence.</p>
-                      </div>
-                    </article>
-                    <article class="card approach-outcome">
-                      <div class="approach-outcome-icon approach-outcome-icon--safety" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 19 6v5.4c0 4.5-2.9 7.7-7 9.6-4.1-1.9-7-5.1-7-9.6V6l7-3Z" /></svg></div>
-                      <div class="approach-outcome-copy">
-                        <h3 class="title">Design more safely</h3>
-                        <p class="subtitle">Integrate performance, hazard and sustainability considerations earlier in R&amp;D.</p>
-                      </div>
-                    </article>
-                  </div>
-                </div>
               </div>
             </div>
           </section>
@@ -201,56 +168,48 @@
           <section class="section innovation" id="innovation">
             <div class="section-content container">
               <div class="section-layout innovation-layout">
-                <div class="section-title-wrapper section-intro innovation-intro">
-                  <h2 class="innovation-heading section-heading title">Ideas that<br />make a difference.</h2>
-                  <p class="innovation-subheading section-lede subtitle">Our work contributes to healthier lives, a more sustainable future and a deeper understanding of the molecular world.</p>
+                <header class="section-intro innovation-intro">
+                  <h2 class="innovation-heading section-heading">Beyond prediction</h2>
+                  <p class="innovation-subheading section-lede">Our computational work helps reveal mechanisms, test hypotheses and guide decisions.</p>
+                </header>
+
+                <div class="innovation-list">
+                    <article class="innovation-row">
+                      <div class="innovation-main">
+                        <div class="card">
+                          <div class="innovation-node innovation-node--image" aria-hidden="true"><img src="icons/lightning-bolt.png" alt="" /></div>
+                          <h3 class="card-title">Accelerate discovery</h3>
+                          <p class="card-subtitle">Prioritise hypotheses, candidates and experiments before committing time and resources in the laboratory.</p>
+                        </div>
+                      </div>
+                      <span class="innovation-vline" aria-hidden="true"></span>
+                    </article>
+
+                    <article class="innovation-row">
+                      <div class="innovation-main">
+                        <div class="card">
+                          <div class="innovation-node innovation-node--image" aria-hidden="true"><img src="icons/stats.png" alt="" /></div>
+                          <h3 class="card-title">Reduce uncertainty</h3>
+                          <p class="card-subtitle">Anticipate molecular behaviour, biological activity and potential liabilities earlier in the research process.</p>
+                        </div>
+                      </div>
+                      <span class="innovation-vline" aria-hidden="true"></span>
+                    </article>
+
+                    <article class="innovation-row">
+                      <div class="innovation-main">
+                        <div class="card">
+                          <div class="innovation-node innovation-node--image" aria-hidden="true"><img src="icons/bulb.png" alt="" /></div>
+                          <h3 class="card-title">Reveal new knowledge</h3>
+                          <p class="card-subtitle">Uncover mechanisms, relationships and structure-property principles that are difficult to resolve experimentally.</p>
+                        </div>
+                      </div>
+                    </article>
                 </div>
 
-                <div class="section-body">
-                  <div class="innovation-list">
-                    <article class="innovation-row">
-                      <div class="innovation-main">
-                        <div class="card">
-                          <div class="innovation-node" aria-hidden="true"></div>
-                          <div class="innovation-card">
-                            <h3 class="title">Healthier lives</h3>
-                            <p>Accelerating the discovery of safer and more effective therapeutics.</p>
-                          </div>
-                        </div>
-                      </div>
-                      <span class="innovation-vline" aria-hidden="true"></span>
-                    </article>
-
-                    <article class="innovation-row">
-                      <div class="innovation-main">
-                        <div class="card">
-                          <div class="innovation-node" aria-hidden="true"></div>
-                          <div class="innovation-card">
-                            <h3 class="title">Sustainable innovation</h3>
-                            <p>Supporting environmentally responsible solutions through molecular design.</p>
-                          </div>
-                        </div>
-                      </div>
-                      <span class="innovation-vline" aria-hidden="true"></span>
-                    </article>
-
-                    <article class="innovation-row">
-                      <div class="innovation-main">
-                        <div class="card">
-                          <div class="innovation-node" aria-hidden="true"></div>
-                          <div class="innovation-card">
-                            <h3 class="title">Deeper knowledge</h3>
-                            <p>Revealing complexity across biological and chemical systems.</p>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  </div>
-
-                  <div class="innovation-visual">
-                    <img src="pictures/innov-01.png" alt="" />
-                    <p class="innovation-banner-copy title">Computational science<br />for a more resilient tomorrow.</p>
-                  </div>
+                <div class="innovation-visual">
+                  <img src="pictures/innov-01.png" alt="" />
+                  <p class="innovation-banner-copy title">Computational science that moves research forward.</p>
                 </div>
               </div>
             </div>
@@ -279,8 +238,8 @@
       <div class="footer-content">
         <div class="footer-main">
           <div class="footer-intro">
-            <h2>A scientist-led company</h2>
-            <p class="footer-description">Kypsele Labs integrates molecular modelling, AI, bioinformatics and predictive toxicology to support discovery, safety and innovation across chemistry, biology and materials research.</p>
+            <h2 class="section-heading">A scientist-led company</h2>
+            <p class="footer-description section-lede">Kypsele Labs integrates molecular modelling, AI, bioinformatics and predictive toxicology to support discovery, safety and innovation across chemistry, biology and materials research.</p>
 
             <div class="footer-chips" aria-label="Company strengths">
               <span class="footer-chip"><img src="icons/mingcute/group_line.svg" alt="" aria-hidden="true" />Scientist-led</span>
@@ -291,15 +250,15 @@
             <a class="footer-contact-button" href="mailto:hello@kypselelabs.com" data-contact-open aria-haspopup="dialog">
               <img class="footer-contact-icon" src="icons/mingcute/mail_line.svg" alt="" aria-hidden="true" />
               <span class="footer-contact-copy">
-                <strong class="footer-contact-title">Discuss a project</strong>
-                <span class="footer-contact-email">hello@kypselelabs.com</span>
+                <strong class="card-title">Discuss a project</strong>
+                <span class="card-subtitle">hello@kypselelabs.com</span>
               </span>
               <span class="footer-contact-arrow" aria-hidden="true">&rarr;</span>
             </a>
           </div>
 
           <div class="footer-visual" aria-hidden="true">
-            <img src="pictures/web-pillar-01.png" alt="" />
+            <img src="pictures/foot.png" alt="" />
           </div>
         </div>
 
@@ -316,10 +275,13 @@
               <span class="footer-meta-label"><img src="icons/mingcute/group_line.svg" alt="" aria-hidden="true" />Independent computational R&amp;D partner</span>
             </div>
             <div class="footer-meta-item footer-meta-item--link">
-              <a class="footer-meta-label" href="https://www.linkedin.com/"><img src="icons/mingcute/linkedin_line.svg" alt="" aria-hidden="true" />LinkedIn</a>
+              <a class="footer-meta-label" href="https://www.linkedin.com/" aria-label="LinkedIn"><img src="icons/linkedin.png" alt="" aria-hidden="true" /></a>
             </div>
             <div class="footer-meta-item footer-meta-item--link">
-              <a class="footer-meta-label" href="mailto:hello@kypselelabs.com"><img src="icons/mingcute/mail_line.svg" alt="" aria-hidden="true" />Email</a>
+              <a class="footer-meta-label" href="https://x.com/" aria-label="X"><img src="icons/twitter.png" alt="" aria-hidden="true" /></a>
+            </div>
+            <div class="footer-meta-item footer-meta-item--link">
+              <a class="footer-meta-label" href="https://github.com/" aria-label="GitHub"><img src="icons/github.png" alt="" aria-hidden="true" /></a>
             </div>
             <a class="footer-top-link" href="#home" aria-label="Back to top">&uarr;</a>
           </div>
