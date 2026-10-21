@@ -514,7 +514,6 @@ html.is-navigation-scrolling .is-navigation-intermediate .section-reveal-item {
 .hero > .container {
   width: calc(100% - 2 * clamp(16px, 4vw, 120px));
   max-width: none;
-  padding-block: 0;
 }
 
 .hero-content {
