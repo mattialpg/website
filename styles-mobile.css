@@ -4,10 +4,6 @@
 @media (max-width: 979px), (max-height: 599px) {
 /* ===== Mobile shared layout ===== */
 
-.section > .container {
-    padding-block: var(--section-spacing);
-  }
-
 body {
     background: var(--bgColor-default);
     text-align: center;
@@ -27,10 +23,6 @@ body {
 
 
 /* ===== Mobile hero ===== */
-
-.hero > .container {
-    padding-block: 0;
-  }
 
 .hero-content {
     min-height: 100svh;
@@ -951,7 +943,6 @@ body {
     display: block;
     width: calc(100% - 40px);
     max-width: 720px;
-    height: auto;
     min-height: 0;
     margin-inline: auto;
   }
