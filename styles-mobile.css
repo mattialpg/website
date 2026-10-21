@@ -4,10 +4,6 @@
 @media (max-width: 979px), (max-height: 599px) {
 /* ===== Mobile shared layout ===== */
 
-:root {
-    --fgColor-muted: #cedae9;
-  }
-
 .section {
     --section-padding: 0;
     height: auto;
@@ -725,45 +721,13 @@ body {
   margin: 12px 0 0;
 }
 
-.expertise-number {
-  display: block;
-  color: #79a9b3;
-  font-size: 1rem;
-  letter-spacing: 0.12em;
-}
-
 .expertise-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
+  margin-top: 14px;
 }
 
-.expertise-tag {
-  appearance: none;
-  -webkit-appearance: none;
-  padding: 3px 7px;
-  border: 1px solid #57848e;
-  border-radius: 5px;
-  background: transparent;
-  color: #b9d6dc;
-  cursor: pointer;
-  font: inherit;
+.expertise-tags .expertise-tag {
   font-size: 0.7rem;
   line-height: 1.2;
-  text-align: left;
-}
-
-.expertise-tag:hover {
-  border-color: var(--accentColor-default);
-  color: var(--fgColor-default);
-}
-
-.expertise-tag:focus-visible {
-  outline: 2px solid var(--accentColor-default);
-  outline-offset: 3px;
 }
 
 .expertise .expertise-link {
