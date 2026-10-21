@@ -4,16 +4,8 @@
 @media (max-width: 979px), (max-height: 599px) {
 /* ===== Mobile shared layout ===== */
 
-.section {
-    --section-padding: 0;
-    height: auto;
-    padding: var(--section-spacing) 0;
-  }
-
-.section-content {
-    position: relative;
-    top: auto;
-    height: auto;
+.section > .container {
+    padding-block: var(--section-spacing);
   }
 
 body {
@@ -36,8 +28,8 @@ body {
 
 /* ===== Mobile hero ===== */
 
-.hero {
-    padding: 0;
+.hero > .container {
+    padding-block: 0;
   }
 
 .hero-content {
@@ -219,7 +211,6 @@ body {
   }
 
 .research {
-    --section-height: auto;
     height: auto;
   }
 
@@ -952,12 +943,11 @@ body {
 
 @media (max-width: 979px), (max-height: 599px) {
   .approach-section {
-    --section-height: auto;
     height: auto;
     background: var(--bgColor-default);
   }
 
-  .approach-section .section-content.container {
+  .approach-section > .container {
     display: block;
     width: calc(100% - 40px);
     max-width: 720px;
