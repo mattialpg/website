@@ -123,7 +123,7 @@ const sectionRevealRecords = new Map();
 
 Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
   const section = document.getElementById(sectionId);
-  const layout = section?.querySelector(".section-layout");
+  const layout = section?.querySelector(".wrapper");
   const content = config.contentSelector
     ? section?.querySelector(config.contentSelector)
     : null;
