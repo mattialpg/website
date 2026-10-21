@@ -3,6 +3,13 @@
 :root {
   --layout-maxWidth: 1500px;
   --page-gutter: clamp(16px, 3vw, 60px);
+  --layout-gap: 40px;
+  --layout-inline-gap: 20px;
+  --section-block-padding: 60px;
+  --surface-radius: 14px;
+  --sectionContent-animationDelay: 150ms;
+  --sectionContent-animationDelayStep: 100ms;
+  --sectionContent-animationDuration: 1500ms;
 
   --bgColor-default: oklch(20% 0.01359 233.641);
   --bgColor-inset: oklch(24% 0.00909 240.653);
@@ -177,8 +184,8 @@ img {
 }
 
 .container {
-  width: min(var(--layout-maxWidth), calc(100% - 42px));
-  margin: 0 auto;
+  width: min(var(--layout-maxWidth), calc(100% - 2 * var(--page-gutter)));
+  margin-inline: auto;
 }
 
 
@@ -200,30 +207,59 @@ main {
   min-width: 0;
 }
 
+/* Section geometry is independent of content sizing and animation. */
 .section {
-  --sectionContent-animationDelay: 150ms;
-  --sectionContent-animationDelayStep: 100ms;
-  --sectionContent-animationDuration: 1500ms;
-  --section-height: auto;
-  --section-padding: 60px 0;
   position: relative;
   width: 100%;
-  height: var(--section-height);
-  min-height: 0;
-  padding: var(--section-padding);
-  overflow: visible;
+  min-width: 0;
+  overflow: hidden;
   isolation: isolate;
-  outline: 0 solid transparent;
-  outline-offset: -1px;
 }
 
-.section-content {
+/* Scoped so .container.nav keeps its own header layout. */
+.section > .container {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap);
+  padding-block: var(--section-block-padding);
 }
 
-.section-layout {
+/* Shared, content-driven composition primitives. */
+.wrapper {
+  display: flex;
+  flex-direction: column;
   width: 100%;
+  min-width: 0;
+  gap: var(--layout-gap);
+}
+
+.inner-content-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--layout-gap);
+}
+
+.horizontal-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--layout-inline-gap);
+}
+
+.space-between {
+  justify-content: space-between;
+}
+
+.surface-default {
+  background-color: var(--bgColor-default);
+}
+
+.surface-inset {
+  background-color: var(--bgColor-inset);
+  border-radius: var(--surface-radius);
 }
 
 .section-intro {
@@ -240,21 +276,6 @@ main {
   line-height: var(--title-lineHeight);
   letter-spacing: var(--title-letterSpacing);
   text-align: center;
-}
-
-.section-content.container {
-  width: min(
-    var(--layout-maxWidth),
-    calc(100% - 2 * var(--page-gutter))
-  );
-  margin-inline: auto;
-  outline: 0 solid transparent;
-  outline-offset: -1px;
-}
-
-html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
-  position: static;
-  visibility: visible;
 }
 
 html.is-navigation-scrolling .is-navigation-intermediate .section-intro,
@@ -486,14 +507,14 @@ html.is-navigation-scrolling .is-navigation-intermediate .section-reveal-item {
 /* ===== Hero ===== */
 
 .hero {
-  --section-height: 100dvh;
   background: url("pictures/bg-01.png") center / cover no-repeat;
   background-position: 20% 40%;
 }
 
-.hero > .section-content.container {
+.hero > .container {
   width: calc(100% - 2 * clamp(16px, 4vw, 120px));
   max-width: none;
+  padding-block: 0;
 }
 
 .hero-content {
@@ -1531,39 +1552,21 @@ body.is-contact-open {
 
 @media (min-width: 980px) and (min-height: 600px) {
   .section {
-    --section-padding: 0;
-    margin-bottom: clamp(80px, 12vh, 180px);
+    margin-bottom: clamp(48px, 8vh, 100px);
   }
 
-  .section-content {
-    top: 0;
-  }
-
-  .section-content.container {
-    display: flex;
-    align-items: flex-start;
-    height: 100vh;
-  }
-
-  .section-layout {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: center;
+  .wrapper {
     gap: clamp(32px, 4vh, 50px);
     --card-copy-gap: clamp(8px, 1vh, 10px);
-    width: 100%;
-    min-height: 0;
-    padding-block: clamp(46px, 3vh, 60px);
   }
 
-  .section-layout > .section-intro {
+  .wrapper > .section-intro {
     flex: 0 0 auto;
     width: 100%;
     margin-bottom: 0;
   }
 
-  .section-layout > .section-body {
+  .wrapper > .section-body {
     flex: 0 0 auto;
     width: 100%;
   }
@@ -1612,7 +1615,7 @@ body.is-contact-open {
 }
 
 @media (min-width: 1321px) and (min-height: 600px) {
-  main > .section > .section-content.container {
+  main > .section > .container {
     width: min(
       var(--layout-maxWidth),
       calc(100% - var(--page-gutter) - var(--navigationRail-width) - var(--navigationRail-gap))
@@ -1621,7 +1624,7 @@ body.is-contact-open {
     margin-right: calc(var(--navigationRail-width) + var(--navigationRail-gap));
   }
 
-  main > .hero > .section-content.container {
+  main > .hero > .container {
     width: calc(100% - clamp(16px, 4vw, 120px) - var(--navigationRail-width) - var(--navigationRail-gap));
     max-width: none;
     margin-left: clamp(16px, 4vw, 120px);
@@ -1771,10 +1774,6 @@ body.is-contact-open {
 
 /* Projects */
 @media (min-width: 980px) and (min-height: 600px) {
-  .projects-section {
-    --section-height: auto;
-  }
-
   .projects-layout {
     height: 100%;
     min-height: 0;
@@ -1803,7 +1802,7 @@ body.is-contact-open {
     background: var(--bgColor-default);
   }
 
-  .approach-section > .section-content.container {
+  .approach-section > .container {
     background-image: none;
   }
 
@@ -2064,31 +2063,12 @@ body.is-contact-open {
   }
 }
 
-/* Normal document flow: sections no longer pin their content while scrolling. */
+/* Only the hero is viewport-sized. Other sections follow their content. */
 @media (min-width: 980px) and (min-height: 600px) {
-  .section {
-    --section-height: auto;
-    --section-padding: 60px 0;
-    height: auto;
-    margin-bottom: clamp(48px, 8vh, 100px);
-  }
-
   .hero {
-    --section-height: 100dvh;
     height: 100dvh;
   }
 
-  .section-content {
-    position: relative;
-    top: auto;
-  }
-
-  .section-content.container {
-    height: auto;
-    min-height: 0;
-  }
-
-  .section-layout,
   .expertise-layout,
   .projects-layout,
   .approach-layout,
@@ -2098,10 +2078,6 @@ body.is-contact-open {
     justify-content: flex-start;
   }
 
-  .section-layout {
-    padding-block: 0;
-  }
-
   .expertise-grid {
     grid-auto-rows: auto;
     height: auto;
@@ -2109,10 +2085,6 @@ body.is-contact-open {
 
   .expertise .expertise-item {
     height: auto;
-  }
-
-  .projects-section {
-    --section-height: auto;
   }
 
   .projects-carousel {
