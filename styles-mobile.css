@@ -283,7 +283,7 @@ body {
     font-size: clamp(1.6rem, 6vw, 2.2rem);
   }
 
-/* ===== Mobile research carousel ===== */
+/* ===== Mobile projects ===== */
 
 .projects-carousel {
     width: 100%;
@@ -301,7 +301,7 @@ body {
   }
 
 .projects-rail {
-    height: 620px;
+    height: min(72svh, 620px);
     overflow-x: auto;
     overflow-y: hidden;
     border-radius: 0;
@@ -320,63 +320,51 @@ body {
   }
 
 .projects-slide {
-    flex: 0 0 min(82vw, 400px);
-    width: min(82vw, 400px);
-    min-width: min(82vw, 400px);
-    max-width: min(82vw, 400px);
-    border-radius: 6px;
+    flex: 0 0 min(78vw, 360px);
+    width: min(78vw, 360px);
+    min-width: min(78vw, 360px);
+    max-width: min(78vw, 360px);
+    background: var(--bgColor-default);
+    border-radius: 3px;
   }
 
-.projects-slide-content {
-    right: 18px;
-    bottom: 22px;
-    left: 18px;
-    gap: 10px;
+.projects-slide img {
+    width: 100%;
+    height: 100%;
+    object-position: center top;
+    transform-origin: center top;
+    will-change: transform;
+  }
+
+.projects-slide-image {
+    height: 90%;
+    flex: 0 0 90%;
+    border-radius: 3px;
   }
 
 .projects-slide-title {
-    font-size: clamp(1.05rem, 4.3vw, 1.45rem);
-    line-height: 1.18;
-  }
-
-.projects-slide-description {
-    font-size: 0.83rem;
-    line-height: 1.35;
-  }
-
-.projects-slide-journal {
-    font-size: 0.75rem;
-  }
-
-.projects-slide-pillar {
-    font-size: 0.68rem;
-  }
-
-.projects-slide-keywords {
-    gap: 5px;
-  }
-
-.projects-slide-keyword {
-    padding: 4px 6px;
-    font-size: 0.68rem;
-  }
-
-.projects-slide-placeholder::before {
-    width: 220px;
-  }
-
-.projects-slide-placeholder::after {
-    width: 140px;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    display: block;
+    margin-top: var(--base-size-medium);
+    color: var(--fgColor-default);
+    opacity: 1;
+    text-align: left;
+    transform: none;
   }
 
 .projects-carousel-control,
-.projects-thumbnails {
+  .projects-slide-bar,
+  .projects-thumbnails {
     display: none;
   }
 
 .projects-section {
-    padding-bottom: 80px;
+  padding-bottom: 80px;
   }
+
 
 /* ===== Mobile footer ===== */
 
@@ -717,8 +705,19 @@ body {
 /* ===== Small mobile projects ===== */
 
 .projects-rail {
-    height: 620px;
+    height: min(68svh, 560px);
+    min-height: 360px;
   }
+
+.projects-carousel {
+    width: 100%;
+    padding: 0;
+  }
+
+.projects-thumbnail.is-active {
+    flex-basis: 120px;
+  }
+
 
 /* ===== Small mobile footer ===== */
 
