@@ -18,7 +18,7 @@
 
 body {
     background: var(--bgColor-default);
-    text-align: center;
+    text-align: left;
   }
 
 .header {
@@ -33,6 +33,16 @@ body {
     display: none;
   }
 
+.reveal,
+.section-reveal-content,
+.section-reveal-item,
+.section.is-content-visible .section-reveal-content,
+.section.is-content-visible .section-reveal-item {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
 
 /* ===== Mobile hero ===== */
 
@@ -41,21 +51,25 @@ body {
   }
 
 .hero-content {
+    width: 100%;
     min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     padding: 0 20px 16px;
+    top: auto;
     z-index: 2;
   }
 
 .hero-title {
-    font-size: 10rem;
+    font-size: clamp(2.4rem, 11vw, 4.75rem);
     text-align: left;
   }
 
 .hero-subheading {
-    display: none;
+    display: block;
+    margin: 16px 0 0;
+    text-align: left;
   }
 
 
@@ -127,172 +141,6 @@ body {
 
 .expertise-item:hover .expertise-media {
     color: var(--fgColor-default);
-  }
-
-
-/* ===== Mobile research ===== */
-
-.research-intro {
-    margin-bottom: 42px;
-    text-align: left;
-  }
-
-.research-heading-title {
-    margin-top: 18px;
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
-    font-weight: 400;
-    line-height: 1;
-    text-align: left;
-  }
-
-.research-subheading {
-    margin-top: 18px;
-    text-align: left;
-  }
-
-.research-detail {
-    display: block;
-    min-height: 0;
-    margin-bottom: 18px;
-    border: 1px solid rgba(37, 197, 223, 0.28);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-.research-card-header {
-    display: grid;
-    grid-template-columns: 54px minmax(0, 1fr);
-    gap: 16px;
-    padding: 16px;
-    text-align: left;
-  }
-
-.research-card-info {
-    min-width: 0;
-  }
-
-.research-card-info h2 {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-  }
-
-.research-card-media {
-    max-height: 280px;
-  }
-
-.research-card-media img {
-    max-height: 280px;
-    object-fit: contain;
-  }
-
-.research-card-body {
-    display: block;
-  }
-
-.research-card-body ul {
-    display: grid;
-    gap: 5px;
-    margin: 0 22px 22px;
-    padding: 0;
-    list-style: none;
-  }
-
-.research-card-body li {
-    position: relative;
-    padding: 6px 12px 6px 25px;
-    border-radius: 99px;
-    color: var(--fgColor-muted);
-    background: rgba(37, 197, 223, 0.07);
-    font-size: 0.82rem;
-  }
-
-.research-card-body li::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 11px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accentColor-default);
-    transform: translateY(-50%);
-  }
-
-.research {
-    --section-height: auto;
-    height: auto;
-  }
-
-.research-layout-shell {
-    width: calc(100% - 20px);
-    margin-inline: 10px;
-    padding: var(--section-spacing) 12px;
-  }
-
-.research .section-intro {
-    margin-bottom: 40px;
-  }
-
-.research-desktop {
-    display: none;
-  }
-
-.research-mobile {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    gap: calc(var(--base-size-medium) * 3) 0;
-    width: auto;
-    margin: 0;
-    padding: 0;
-  }
-
-.research-mobile-card {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-.research-mobile-placeholder {
-    display: grid;
-    place-items: center;
-    min-height: 240px;
-    background-position: center;
-    background-size: cover;
-    color: transparent;
-  }
-
-.research-mobile-card:nth-child(1) .research-mobile-placeholder {
-    background-image: url("https://plus.unsplash.com/premium_photo-1745483424295-b59c4051e9b3?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0");
-  }
-
-.research-mobile-card:nth-child(2) .research-mobile-placeholder {
-    background-image: url("https://images.unsplash.com/photo-1788238023590-37defb1b9afe?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0");
-  }
-
-.research-mobile-card:nth-child(3) .research-mobile-placeholder {
-    background-image: url("https://plus.unsplash.com/premium_photo-1767646335627-201633e6637a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0");
-  }
-
-.research-mobile-card:nth-child(4) .research-mobile-placeholder {
-    background-image: url("https://plus.unsplash.com/premium_photo-1663954864472-ee5b9b4c345a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0");
-  }
-
-.research-mobile-card h2 {
-    color: var(--fgColor-default);
-    font-size: var(--base-fontSize-xlarge);
-    font-weight: 400;
-    line-height: 0.98;
-    margin-top: var(--base-size-medium);
-    margin-bottom: var(--base-size-xsmall);
-    text-align: left;
-  }
-
-.research .section-body {
-    position: relative;
-    top: auto;
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
   }
 
 
@@ -801,6 +649,12 @@ body {
 
 /* ===== Small mobile hero ===== */
 
+.header-chapters {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    overflow: visible;
+  }
+
 .hero-title {
     font-size: 2rem;
   }
@@ -895,25 +749,6 @@ body {
 
 
 @media (max-width: 700px) {
-  .research-detail-page-shell {
-    padding: 28px 0 64px;
-  }
-
-  .research-detail-page-back {
-    margin-bottom: 56px;
-  }
-
-  .research-detail-page-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    margin-top: 52px;
-  }
-
-  .research-detail-page-media,
-  .research-detail-page-media img {
-    min-height: 260px;
-  }
-
   .contact-overlay {
     padding: 12px;
   }
@@ -927,26 +762,6 @@ body {
   .contact-panel-form-card {
     margin-top: 28px;
     padding: 18px;
-  }
-}
-
-@media (max-width: 979px), (max-height: 599px) {
-  html.desktop-debug-only body {
-    visibility: hidden;
-  }
-
-  html.desktop-debug-only::after {
-    content: "Desktop preview requires at least 980px wide and 600px high.";
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    background: var(--bgColor-default);
-    color: var(--fgColor-default);
-    font: 500 1rem/1.5 var(--base-fontFamily-sans), sans-serif;
-    text-align: center;
   }
 }
 
@@ -1043,9 +858,17 @@ body {
     width: 56px;
     height: 56px;
     place-items: center;
+    overflow: hidden;
     border: 1px solid rgba(72, 189, 163, 0.42);
     border-radius: 50%;
     background: radial-gradient(circle, rgba(72, 189, 163, 0.16), rgba(8, 18, 22, 0.15) 66%, transparent 68%);
+  }
+
+  .approach-step-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
   }
 
   .approach-step > h3,

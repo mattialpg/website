@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="debug-guides desktop-debug-only">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,6 +26,15 @@
             <a href="#home" class="logo-link">
               <span class="logo">KYPSELE LABS</span>
             </a>
+
+            <nav class="header-chapters" aria-label="Page sections">
+              <a class="active" href="#home" data-chapter="home" aria-current="true">Home</a>
+              <a href="#expertise" data-chapter="expertise">Expertise</a>
+              <a href="#projects" data-chapter="projects">Projects</a>
+              <a href="#approach" data-chapter="approach">Approach</a>
+              <a href="#innovation" data-chapter="innovation">Innovation</a>
+              <a href="#about" data-chapter="about">About</a>
+            </nav>
 
             <div class="nav-main">
               <div class="nav-actions">
@@ -63,7 +72,7 @@
                         <div class="expertise-item-copy">
                           <h3 class="card-title">Molecular modelling &amp; simulation</h3>
                           <p class="card-subtitle">Physics-based modelling of molecular interactions, dynamics and mechanisms across biological and material systems.</p>
-                          <ul class="expertise-tags" aria-label="Methods"><li><button class="expertise-tag" type="button">Drug discovery</button></li><li><button class="expertise-tag" type="button">MD &amp; free energy</button></li><li><button class="expertise-tag" type="button">Advanced materials</button></li></ul>
+                          <ul class="expertise-tags" aria-label="Methods"><li><span class="expertise-tag">Drug discovery</span></li><li><span class="expertise-tag">MD &amp; free energy</span></li><li><span class="expertise-tag">Advanced materials</span></li></ul>
                         </div>
                       </div>
                     </article>
@@ -74,7 +83,7 @@
                         <div class="expertise-item-copy">
                           <h3 class="card-title">Cheminformatics &amp; bioinformatics</h3>
                           <p class="card-subtitle">AI and data-driven methods for prediction, prioritisation and integration of complex chemical and biological data.</p>
-                          <ul class="expertise-tags" aria-label="Methods"><li><button class="expertise-tag" type="button">QSAR &amp; property prediction</button></li><li><button class="expertise-tag" type="button">Biomarker discovery</button></li><li><button class="expertise-tag" type="button">Omics &amp; genomics</button></li></ul>
+                          <ul class="expertise-tags" aria-label="Methods"><li><span class="expertise-tag">QSAR &amp; property prediction</span></li><li><span class="expertise-tag">Biomarker discovery</span></li><li><span class="expertise-tag">Omics &amp; genomics</span></li></ul>
                         </div>
                       </div>
                     </article>
@@ -85,7 +94,7 @@
                         <div class="expertise-item-copy">
                           <h3 class="card-title">Predictive toxicology &amp; safety</h3>
                           <p class="card-subtitle">Predictive modelling to assess human and environmental safety and support safer chemical, product and material design.</p>
-                          <ul class="expertise-tags" aria-label="Methods"><li><button class="expertise-tag" type="button">ADMET &amp; toxicology</button></li><li><button class="expertise-tag" type="button">Ecotoxicity modelling</button></li><li><button class="expertise-tag" type="button">Chemical safety &amp; SSbD</button></li></ul>
+                          <ul class="expertise-tags" aria-label="Methods"><li><span class="expertise-tag">ADMET &amp; toxicology</span></li><li><span class="expertise-tag">Ecotoxicity modelling</span></li><li><span class="expertise-tag">Chemical safety &amp; SSbD</span></li></ul>
                         </div>
                       </div>
                     </article>
@@ -106,7 +115,7 @@
                   <div class="projects-carousel">
                     <div class="projects-carousel-stack">
                       <div class="projects-slide-viewport">
-                        <div class="projects-rail" data-projects-rail tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected project images"></div>
+                        <div class="projects-rail" data-projects-rail tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects"></div>
                         <button class="projects-carousel-control projects-carousel-prev" type="button" data-projects-prev aria-label="Previous slide">
                           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 19-7-7 7-7" /></svg>
                         </button>
@@ -136,22 +145,22 @@
                   </div>
                     <ol class="approach-steps" aria-label="Our four-step process">
                     <li class="approach-step">
-                      <div class="approach-step-media"><img src="pictures/appr-01.png" alt="" /></div>
+                      <div class="approach-step-media"><img src="pictures/appr-01.png" alt="" loading="lazy" /></div>
                       <h3 class="card-title">Define</h3>
                       <p class="card-subtitle">Clarify the scientific problem, project objectives and available evidence.</p>
                     </li>
                     <li class="approach-step">
-                      <div class="approach-step-media"><img src="pictures/appr-02.png" alt="" /></div>
+                      <div class="approach-step-media"><img src="pictures/appr-02.png" alt="" loading="lazy" /></div>
                       <h3 class="card-title">Design</h3>
                       <p class="card-subtitle">Develop the computational strategy, integrating proven methodologies with new modelling and data-driven approaches designed around the scientific challenge.</p>
                     </li>
                     <li class="approach-step">
-                      <div class="approach-step-media"><img src="pictures/appr-03.png" alt="" /></div>
+                      <div class="approach-step-media"><img src="pictures/appr-03.png" alt="" loading="lazy" /></div>
                       <h3 class="card-title">Investigate</h3>
                       <p class="card-subtitle">Apply simulation, predictive modelling and data analysis to reveal mechanisms, patterns and relationships relevant to the problem.</p>
                     </li>
                     <li class="approach-step">
-                      <div class="approach-step-media"><img src="pictures/appr-04.png" alt="" /></div>
+                      <div class="approach-step-media"><img src="pictures/appr-04.png" alt="" loading="lazy" /></div>
                       <h3 class="card-title">Interpret</h3>
                       <p class="card-subtitle">Transform computational results into robust scientific insight that guides experiments, design and R&amp;D decisions.</p>
                     </li>
@@ -270,15 +279,6 @@
             </div>
             <div class="footer-meta-item footer-meta-item--partner">
               <span class="footer-meta-label"><img src="icons/mingcute/group_line.svg" alt="" aria-hidden="true" />Independent computational R&amp;D partner</span>
-            </div>
-            <div class="footer-meta-item footer-meta-item--link">
-              <a class="footer-meta-label" href="https://www.linkedin.com/" aria-label="LinkedIn"><img src="icons/linkedin.png" alt="" aria-hidden="true" /></a>
-            </div>
-            <div class="footer-meta-item footer-meta-item--link">
-              <a class="footer-meta-label" href="https://x.com/" aria-label="X"><img src="icons/twitter.png" alt="" aria-hidden="true" /></a>
-            </div>
-            <div class="footer-meta-item footer-meta-item--link">
-              <a class="footer-meta-label" href="https://github.com/" aria-label="GitHub"><img src="icons/github.png" alt="" aria-hidden="true" /></a>
             </div>
             <a class="footer-top-link" href="#home" aria-label="Back to top">&uarr;</a>
           </div>

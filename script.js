@@ -8,12 +8,30 @@ const contactPanel = contactOverlay?.querySelector(".contact-panel");
 const contactCloseButton = contactOverlay?.querySelector(".contact-close");
 const contactForm = contactOverlay?.querySelector("[data-contact-form]");
 const contactStatus = contactOverlay?.querySelector("[data-contact-status]");
+const pageRoots = [
+  document.querySelector(".site-layout"),
+  document.querySelector(".footer")
+].filter(Boolean);
 let contactRestoreFocus = null;
 let contactCloseTimer = null;
 
+const setPageInert = (inert) => {
+  pageRoots.forEach((root) => {
+    root.inert = inert;
+  });
+};
+
+const setBackgroundScrollLocked = (locked) => {
+  if (locked) lenis?.stop();
+  else lenis?.start();
+};
+
 const getContactFocusableElements = () => [...contactPanel?.querySelectorAll(
-  "button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled])"
-) || []].filter((element) => element.offsetParent !== null);
+  "button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled])"
+) || []].filter((element) => {
+  const style = getComputedStyle(element);
+  return style.display !== "none" && style.visibility !== "hidden";
+});
 
 const closeContactOverlay = () => {
   if (!contactOverlay || contactOverlay.hidden) return;
@@ -24,8 +42,11 @@ const closeContactOverlay = () => {
   window.clearTimeout(contactCloseTimer);
   contactCloseTimer = window.setTimeout(() => {
     contactOverlay.hidden = true;
-    contactRestoreFocus?.focus();
+    setPageInert(false);
+    setBackgroundScrollLocked(false);
+    const restoreTarget = contactRestoreFocus;
     contactRestoreFocus = null;
+    restoreTarget?.focus();
   }, 220);
 };
 
@@ -33,11 +54,14 @@ const openContactOverlay = (event) => {
   if (!contactOverlay) return;
 
   event.preventDefault();
+  cancelNavigationScroll();
   window.clearTimeout(contactCloseTimer);
-  contactRestoreFocus = event.currentTarget;
+  contactRestoreFocus = event.currentTarget instanceof HTMLElement ? event.currentTarget : null;
   contactOverlay.hidden = false;
   document.documentElement.classList.add("is-contact-open");
   document.body.classList.add("is-contact-open");
+  setPageInert(true);
+  setBackgroundScrollLocked(true);
   requestAnimationFrame(() => {
     contactOverlay.classList.add("is-open");
     window.setTimeout(() => contactCloseButton?.focus(), 50);
@@ -68,31 +92,67 @@ document.addEventListener("keydown", (event) => {
 
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
+  const activeIndex = focusable.indexOf(document.activeElement);
 
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
+  if (event.shiftKey) {
+    if (activeIndex <= 0) {
+      event.preventDefault();
+      last.focus();
+    }
+  } else if (activeIndex === -1 || activeIndex === focusable.length - 1) {
     event.preventDefault();
     first.focus();
   }
 });
+
+const MAILTO_URL_LIMIT = 1800;
+
+const buildContactMailto = (name, email, message) => {
+  const subject = encodeURIComponent("Website enquiry");
+  const shortenedNote = "\n\n[Message shortened to fit an email link. The rest is still in the form.]";
+  const hrefFor = (text) => {
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${text}`);
+    return `mailto:hello@kypselelabs.com?subject=${subject}&body=${body}`;
+  };
+
+  if (hrefFor(message).length <= MAILTO_URL_LIMIT) {
+    return { href: hrefFor(message), shortened: false };
+  }
+
+  let low = 0;
+  let high = message.length;
+  while (low < high) {
+    const mid = Math.ceil((low + high) / 2);
+    if (hrefFor(`${message.slice(0, mid)}${shortenedNote}`).length <= MAILTO_URL_LIMIT) low = mid;
+    else high = mid - 1;
+  }
+
+  return {
+    href: hrefFor(`${message.slice(0, low)}${shortenedNote}`),
+    shortened: true
+  };
+};
 
 contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!contactForm.reportValidity()) return;
 
   const formData = new FormData(contactForm);
-  const subject = encodeURIComponent("Website enquiry");
-  const body = encodeURIComponent(
-    `Name: ${formData.get("name")}\nEmail: ${formData.get("email")}\n\n${formData.get("message")}`
+  const { href, shortened } = buildContactMailto(
+    String(formData.get("name") || "").trim(),
+    String(formData.get("email") || "").trim(),
+    String(formData.get("message") || "").trim()
   );
 
-  if (contactStatus) contactStatus.textContent = "Opening your email client…";
-  window.location.href = `mailto:hello@kypselelabs.com?subject=${subject}&body=${body}`;
+  if (contactStatus) {
+    contactStatus.textContent = shortened
+      ? "Your email app should open with a shortened message. If it does not, write to hello@kypselelabs.com."
+      : "Your email app should open with this message. If it does not, write to hello@kypselelabs.com.";
+  }
+  window.location.href = href;
 });
 
-const chapterNavItems = [...document.querySelectorAll(".chapter-nav-item")];
+const chapterNavItems = [...document.querySelectorAll("[data-chapter]")];
 const sectionRevealConfig = {
   expertise: {
     contentSelector: ".section-body",
@@ -197,7 +257,7 @@ const setActiveChapter = (activeId) => {
   chapterNavItems.forEach((item) => {
     const isActive = item.dataset.chapter === activeId;
     item.classList.toggle("active", isActive);
-    if (isActive) item.setAttribute("aria-current", "page");
+    if (isActive) item.setAttribute("aria-current", "true");
     else item.removeAttribute("aria-current");
   });
 };
@@ -303,30 +363,32 @@ const revealObserver = new IntersectionObserver((entries) => {
 });
 
 document.querySelectorAll(".reveal").forEach((element) => {
-  if (!element.closest(".expertise, .innovation, .projects-section, .approach-section, .research")) {
+  if (!element.closest(".expertise, .innovation, .projects-section, .approach-section")) {
     revealObserver.observe(element);
   }
 });
 
 const carouselItems = [
-  { url: "https://images.unsplash.com/photo-1761882835101-02ab45ac0726?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=690", title: "MAXX PHAM" },
-  { url: "https://images.unsplash.com/photo-1661980494567-40a5e01b699b?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=685", title: "BOXIEN BAY" },
-  { url: "https://images.unsplash.com/photo-1761882725885-d3d8bd2032d1?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=687", title: "AUSIZE MAM" },
-  { url: "https://images.unsplash.com/photo-1761775915848-467e41c1c4db?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=689", title: "RECLKTIKA" },
-  { url: "https://images.unsplash.com/photo-1761078980679-e89e25fe279b?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=687", title: "SONYPOO" },
-  { url: "https://images.unsplash.com/photo-1760389005000-bf02bf24f463?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=1123", title: "DONM FLY" },
-  { url: "https://images.unsplash.com/photo-1761165307495-56bd564d322f?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=663", title: "Snowy Mountain Highway" },
-  { url: "https://images.unsplash.com/photo-1756299792672-157811bf1005?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=1074", title: "FOGGY FOLS" },
-  { url: "https://images.unsplash.com/photo-1572851899646-a1f69c664e1e?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=1170", title: "DIM DARKO" },
-  { url: "https://images.unsplash.com/photo-1759247178379-0e8eba83a4a6?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=687", title: "BEALIVE" },
-  { url: "https://images.unsplash.com/photo-1754968230523-052635c98f99?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=736", title: "DOMEDOM ROME" },
-  { url: "https://images.unsplash.com/photo-1643037508102-46fb319979c5?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=764", title: "IKEIMON POVE" },
-  { url: "https://images.unsplash.com/photo-1555803741-1ac759ac2f53?q=80&w=880&auto=format&fit=crop", title: "Wildflower Mountain Meadow" },
-  { url: "https://images.unsplash.com/photo-1516705486637-7b01bf9b9d13?q=80&w=880&auto=format&fit=crop", title: "Mountain Valley Vista" },
-  { url: "https://images.unsplash.com/photo-1512045519129-eb9ceb788555?q=80&w=880&auto=format&fit=crop", title: "Rugged Mountain Terrain" },
-  { url: "https://images.unsplash.com/photo-1504198266287-1659872e6590?q=80&w=880&auto=format&fit=crop", title: "Mountain Wildflower Bloom" },
-  { url: "https://images.unsplash.com/photo-1611582450053-0f056a82a68e?q=80&w=735&auto=format&fit=crop", title: "Mountain River Rapids" },
-  { url: "https://images.unsplash.com/photo-1590872000386-4348c6393115?q=80&w=688&auto=format&fit=crop", title: "Lush Mountain Valley" }
+  {
+    url: "pictures/web-pillar-01.png",
+    title: "Molecular modelling",
+    keywords: ["Drug discovery", "Free energy", "Materials"]
+  },
+  {
+    url: "pictures/web-pillar-02.png",
+    title: "Bioinformatics",
+    keywords: ["QSAR", "Biomarkers", "Omics"]
+  },
+  {
+    url: "pictures/web-pillar-03.png",
+    title: "Predictive safety",
+    keywords: ["ADMET", "Ecotoxicity", "Safer design"]
+  },
+  {
+    url: "pictures/innov-01.png",
+    title: "Mechanistic insight",
+    keywords: ["Hypotheses", "Mechanisms", "Decisions"]
+  }
 ];
 
 const FULL_WIDTH_PX = 120;
@@ -347,6 +409,8 @@ let pointerStartTime = 0;
 let springFrame = null;
 let projectsDragging = false;
 let dragOriginX = 0;
+let ignoreProjectsScrollSync = false;
+let ignoreProjectsScrollTimer = null;
 
 const readTrackTranslateX = (track) => {
   const transform = getComputedStyle(track).transform;
@@ -375,19 +439,10 @@ const fitProjectsThumbnails = () => {
   const collapsedWidth = COLLAPSED_WIDTH_PX;
   const gap = Number.parseFloat(getComputedStyle(track).columnGap) || GAP_PX;
   const gapWidth = gap * (thumbnails.length - 1);
-  const activeWidth = Math.max(
-    0,
-    Math.min(
-      FULL_WIDTH_PX,
-      availableWidth - collapsedWidth * (thumbnails.length - 1) - gapWidth
-    )
-  );
+  const activeWidth = Math.min(FULL_WIDTH_PX, Math.max(96, availableWidth));
 
   track.style.setProperty("--projects-active-thumbnail-width", `${activeWidth}px`);
-  track.style.width = `${Math.min(
-    availableWidth,
-    collapsedWidth * (thumbnails.length - 1) + activeWidth + gapWidth
-  )}px`;
+  track.style.width = `${collapsedWidth * (thumbnails.length - 1) + activeWidth + gapWidth}px`;
 };
 
 const createProjectsSlide = (item, index) => {
@@ -403,9 +458,9 @@ const createProjectsSlide = (item, index) => {
   image.className = "p-img";
   image.dataset.innerParallax = "true";
   image.src = item.url;
-  image.alt = item.title;
+  image.alt = `${item.title}: ${item.keywords.join(", ")}`;
   image.draggable = false;
-  image.loading = desktopLayoutMedia.matches ? "eager" : "lazy";
+  image.loading = index === 0 ? "eager" : "lazy";
   image.decoding = "async";
 
   const bar = document.createElement("div");
@@ -414,11 +469,11 @@ const createProjectsSlide = (item, index) => {
 
   const title = document.createElement("span");
   title.className = "projects-slide-title";
-  title.textContent = `Title ${String(index + 1).padStart(2, "0")}`;
+  title.textContent = item.title;
 
   const keywords = document.createElement("div");
   keywords.className = "projects-slide-keywords";
-  ["Keyword 01", "Keyword 02", "Keyword 03"].forEach((label) => {
+  item.keywords.forEach((label) => {
     const keyword = document.createElement("span");
     keyword.className = "projects-slide-keyword";
     keyword.textContent = label;
@@ -450,59 +505,74 @@ const updateProjectsState = (index = activeProjectsIndex, behavior = "smooth") =
     springFrame = null;
   }
 
+  const resolvedBehavior = dampedScrollMedia.matches ? "none" : behavior;
+
   if (mobileLayoutMedia.matches) {
     track.style.transform = "none";
     track.querySelectorAll(".projects-slide").forEach((slide) => {
       slide.setAttribute("aria-hidden", "false");
     });
-    return;
-  }
-
-  const slideWidth = track.querySelector('.projects-slide')?.getBoundingClientRect().width || projectsRail.clientWidth;
-  const target = -activeProjectsIndex * slideWidth;
-  const resolvedBehavior = dampedScrollMedia.matches ? "none" : behavior;
-
-  if (resolvedBehavior === "none") {
-    track.style.transform = `translate3d(${target}px, 0, 0)`;
+    const slide = track.querySelectorAll(".projects-slide")[activeProjectsIndex];
+    if (slide) {
+      const left = slide.offsetLeft - (projectsRail.clientWidth - slide.clientWidth) / 2;
+      ignoreProjectsScrollSync = true;
+      window.clearTimeout(ignoreProjectsScrollTimer);
+      projectsRail.scrollTo({
+        left: Math.max(0, left),
+        behavior: resolvedBehavior === "none" ? "auto" : "smooth"
+      });
+      ignoreProjectsScrollTimer = window.setTimeout(() => {
+        ignoreProjectsScrollSync = false;
+      }, resolvedBehavior === "none" ? 60 : 450);
+    }
   } else {
-    const transform = getComputedStyle(track).transform;
-    const matrix3dValues = transform !== "none" ? transform.match(/matrix3d\(([^)]+)\)/) : null;
-    const matrixValues = transform !== "none" ? transform.match(/matrix\([^,]+,\s*[^,]+,\s*[^,]+,\s*[^,]+,\s*([^,]+),/) : null;
-    let position = target;
+    clearProjectsImageTransforms();
 
-    if (matrix3dValues) position = Number(matrix3dValues[1].split(",")[12]);
-    else if (matrixValues) position = Number(matrixValues[1]);
+    const slideWidth = track.querySelector(".projects-slide")?.getBoundingClientRect().width || projectsRail.clientWidth;
+    const target = -activeProjectsIndex * slideWidth;
 
-    let velocity = 0;
-    let previousTime = performance.now();
+    if (resolvedBehavior === "none") {
+      track.style.transform = `translate3d(${target}px, 0, 0)`;
+    } else {
+      const transform = getComputedStyle(track).transform;
+      const matrix3dValues = transform !== "none" ? transform.match(/matrix3d\(([^)]+)\)/) : null;
+      const matrixValues = transform !== "none" ? transform.match(/matrix\([^,]+,\s*[^,]+,\s*[^,]+,\s*[^,]+,\s*([^,]+),/) : null;
+      let position = target;
 
-    const animateSpring = (time) => {
-      if (projectsDragging) {
-        springFrame = null;
-        return;
-      }
+      if (matrix3dValues) position = Number(matrix3dValues[1].split(",")[12]);
+      else if (matrixValues) position = Number(matrixValues[1]);
 
-      const deltaTime = Math.min(0.032, (time - previousTime) / 1000);
-      previousTime = time;
-      velocity += ((target - position) * 300 - velocity * 30) * deltaTime;
-      position += velocity * deltaTime;
-      track.style.transform = `translate3d(${position}px, 0, 0)`;
+      let velocity = 0;
+      let previousTime = performance.now();
 
-      if (Math.abs(target - position) < 0.5 && Math.abs(velocity) < 0.5) {
-        track.style.transform = `translate3d(${target}px, 0, 0)`;
-        springFrame = null;
-        return;
-      }
+      const animateSpring = (time) => {
+        if (projectsDragging) {
+          springFrame = null;
+          return;
+        }
+
+        const deltaTime = Math.min(0.032, (time - previousTime) / 1000);
+        previousTime = time;
+        velocity += ((target - position) * 300 - velocity * 30) * deltaTime;
+        position += velocity * deltaTime;
+        track.style.transform = `translate3d(${position}px, 0, 0)`;
+
+        if (Math.abs(target - position) < 0.5 && Math.abs(velocity) < 0.5) {
+          track.style.transform = `translate3d(${target}px, 0, 0)`;
+          springFrame = null;
+          return;
+        }
+
+        springFrame = requestAnimationFrame(animateSpring);
+      };
 
       springFrame = requestAnimationFrame(animateSpring);
-    };
+    }
 
-    springFrame = requestAnimationFrame(animateSpring);
+    track.querySelectorAll(".projects-slide").forEach((slide, slideIndex) => {
+      slide.setAttribute("aria-hidden", String(slideIndex !== activeProjectsIndex));
+    });
   }
-
-  track.querySelectorAll(".projects-slide").forEach((slide, slideIndex) => {
-    slide.setAttribute("aria-hidden", String(slideIndex !== activeProjectsIndex));
-  });
 
   if (projectsPrev) projectsPrev.disabled = activeProjectsIndex === 0;
   if (projectsNext) projectsNext.disabled = activeProjectsIndex === carouselItems.length - 1;
@@ -525,7 +595,10 @@ const updateProjectsState = (index = activeProjectsIndex, behavior = "smooth") =
 
     scrollPosition += MARGIN_PX;
 
-    const centerOffset = projectsThumbnails.offsetWidth / 2 - FULL_WIDTH_PX / 2;
+    const activeThumbnailWidth = Number.parseFloat(
+      projectsThumbnails.querySelector(".projects-thumbnail-track")?.style.getPropertyValue("--projects-active-thumbnail-width")
+    ) || FULL_WIDTH_PX;
+    const centerOffset = projectsThumbnails.offsetWidth / 2 - activeThumbnailWidth / 2;
 
     projectsThumbnails.scrollTo({
       left: scrollPosition - centerOffset,
@@ -581,9 +654,9 @@ const renderProjects = () => {
       });
 
       const image = document.createElement("img");
-      image.src = item.url.replace(/w=\d+/, "w=240");
+      image.src = item.url;
       image.alt = "";
-      image.loading = "eager";
+      image.loading = index === 0 ? "eager" : "lazy";
       image.decoding = "async";
       image.addEventListener("load", () => {
         image.classList.add("is-loaded");
@@ -602,10 +675,20 @@ const renderProjects = () => {
 
 const moveProjects = (direction) => updateProjectsState(activeProjectsIndex + direction);
 
+const clearProjectsImageTransforms = () => {
+  projectsRail?.querySelectorAll(".p-img").forEach((image) => {
+    image.style.removeProperty("transform");
+  });
+};
+
 const updateMobileProjectsParallax = () => {
-  if (!projectsRail || !mobileLayoutMedia.matches) return;
+  if (!projectsRail || !mobileLayoutMedia.matches) {
+    clearProjectsImageTransforms();
+    return;
+  }
 
   const railBounds = projectsRail.getBoundingClientRect();
+  if (!railBounds.width) return;
   const railCenter = railBounds.left + railBounds.width / 2;
 
   projectsRail.querySelectorAll(".projects-slide").forEach((slide) => {
@@ -616,6 +699,38 @@ const updateMobileProjectsParallax = () => {
     const offset = (slideBounds.left + slideBounds.width / 2 - railCenter) / railBounds.width;
     const translateX = Math.max(-18, Math.min(18, -offset * 18));
     image.style.transform = `translateX(${translateX}px) scale(1.12)`;
+  });
+};
+
+const syncProjectsIndexFromScroll = () => {
+  if (!projectsRail || !mobileLayoutMedia.matches || ignoreProjectsScrollSync || projectsDragging) return;
+
+  const slides = [...projectsRail.querySelectorAll(".projects-slide")];
+  if (!slides.length) return;
+
+  const railBounds = projectsRail.getBoundingClientRect();
+  const railCenter = railBounds.left + railBounds.width / 2;
+  let closest = 0;
+  let best = Infinity;
+
+  slides.forEach((slide, index) => {
+    const rect = slide.getBoundingClientRect();
+    const distance = Math.abs(rect.left + rect.width / 2 - railCenter);
+    if (distance < best) {
+      best = distance;
+      closest = index;
+    }
+  });
+
+  if (closest === activeProjectsIndex) return;
+  activeProjectsIndex = closest;
+  if (projectsPrev) projectsPrev.disabled = activeProjectsIndex === 0;
+  if (projectsNext) projectsNext.disabled = activeProjectsIndex === carouselItems.length - 1;
+  projectsThumbnails?.querySelectorAll("[data-projects-thumbnail]").forEach((thumbnail, thumbnailIndex) => {
+    const isActive = thumbnailIndex === activeProjectsIndex;
+    thumbnail.classList.toggle("is-active", isActive);
+    thumbnail.setAttribute("aria-selected", String(isActive));
+    thumbnail.tabIndex = isActive ? 0 : -1;
   });
 };
 
@@ -645,7 +760,7 @@ projectsRail?.addEventListener("pointerdown", (event) => {
   pointerStartX = event.clientX;
   pointerStartTime = performance.now();
   dragOriginX = readTrackTranslateX(track);
-  projectsRail.setPointerCapture(event.pointerId);
+  try { projectsRail.setPointerCapture(event.pointerId); } catch { /* pointer already released */ }
   track.style.transition = "none";
 });
 
@@ -680,7 +795,7 @@ projectsRail?.addEventListener("pointerup", (event) => {
     updateProjectsState(activeProjectsIndex);
   }
 
-  projectsRail.releasePointerCapture?.(event.pointerId);
+  try { projectsRail.releasePointerCapture(event.pointerId); } catch { /* capture already released */ }
 });
 
 projectsRail?.addEventListener("pointercancel", () => {
@@ -691,7 +806,10 @@ projectsRail?.addEventListener("pointercancel", () => {
   updateProjectsState(activeProjectsIndex);
 });
 
-projectsRail?.addEventListener("scroll", updateMobileProjectsParallax, { passive: true });
+projectsRail?.addEventListener("scroll", () => {
+  updateMobileProjectsParallax();
+  syncProjectsIndexFromScroll();
+}, { passive: true });
 
 const clearSectionTitleReveal = (element) => {
   element.style.removeProperty("opacity");
@@ -889,7 +1007,18 @@ const updateScrollLinkedReveals = () => {
   if (dampedScrollMedia.matches || !desktopLayoutMedia.matches) {
     document.querySelectorAll(".section-intro").forEach(clearSectionTitleReveal);
     sectionRevealRecords.forEach((record) => {
-      resetSectionContentState(record.section);
+      const alreadyVisible = record.section.classList.contains("is-content-visible") &&
+        !record.section.classList.contains("is-content-scroll-linked") &&
+        !record.section.classList.contains("is-content-scroll-triggered");
+      if (alreadyVisible) return;
+
+      record.section.classList.remove("is-content-scroll-linked", "is-content-scroll-triggered");
+      record.section.classList.add("is-content-visible");
+      record.layout.style.removeProperty("opacity");
+      record.content.style.removeProperty("opacity");
+      record.content.style.removeProperty("transform");
+      record.wasIntersecting = true;
+      record.pendingNavigationReveal = false;
     });
     previousScrollPosition = window.scrollY;
     return;
@@ -1035,6 +1164,7 @@ const setupDampedScroll = () => {
       syncTouch: false
     });
 
+    if (document.documentElement.classList.contains("is-contact-open")) lenis.stop();
     lenis.on("scroll", scheduleScrollEffects);
   } else {
     disableNativeScroll();
@@ -1242,10 +1372,31 @@ const cancelNavigationScroll = () => {
   scheduleScrollEffects();
 };
 
-window.addEventListener("wheel", cancelNavigationScroll, { passive: true, capture: true });
+window.addEventListener("wheel", (event) => {
+  if (contactOverlay && !contactOverlay.hidden) {
+    const insidePanel = event.target instanceof Element && event.target.closest(".contact-panel");
+    if (!insidePanel) event.preventDefault();
+    return;
+  }
+  cancelNavigationScroll();
+}, { passive: false, capture: true });
 window.addEventListener("touchstart", cancelNavigationScroll, { passive: true });
 window.addEventListener("keydown", (event) => {
+  const contactOpen = contactOverlay && !contactOverlay.hidden;
   const navigationKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  if (contactOpen) {
+    const inField = event.target instanceof Element &&
+      event.target.closest("input, textarea, select, [contenteditable=\"true\"]");
+    const inControl = event.target instanceof Element &&
+      event.target.closest("button, a, summary");
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(event.key)) {
+      event.preventDefault();
+    } else if (event.key === " " && !inField && !inControl) {
+      event.preventDefault();
+    }
+    return;
+  }
+
   if (!navigationKeys.includes(event.key)) return;
 
   cancelNavigationScroll();
