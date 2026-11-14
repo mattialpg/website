@@ -786,7 +786,9 @@ html.is-page-scrolling .expertise-item:hover .expertise-media {
   line-height: 1;
   text-align: center;
   opacity: 0;
-  pointer-events: none;
+  pointer-events: auto;
+  text-decoration: none;
+  cursor: pointer;
   transform: translateY(50%);
   transition: opacity 350ms ease;
 }

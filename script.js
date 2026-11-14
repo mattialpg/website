@@ -372,6 +372,7 @@ const carouselItems = [
   {
     url: "pictures/web-pillar-01.png",
     title: "Sigma-1 Receptor MD Simulations",
+    doi: "https://doi.org/10.1021/acs.jcim.6c01322",
     keywords: [
       "Molecular dynamics",
       "Membrane proteins",
@@ -381,6 +382,7 @@ const carouselItems = [
   {
     url: "pictures/web-pillar-02.png",
     title: "AI-Guided Molecular Design",
+    doi: "https://doi.org/10.1021/acs.jcim.6c00397",
     keywords: [
       "Reinforcement learning",
       "Generative design",
@@ -390,6 +392,7 @@ const carouselItems = [
   {
     url: "pictures/web-pillar-03.png",
     title: "AMALPHI: Phospholipidosis Prediction",
+    doi: "https://doi.org/10.1021/acs.molpharmaceut.3c00964",
     keywords: [
       "Drug safety",
       "Machine learning",
@@ -399,6 +402,7 @@ const carouselItems = [
   {
     url: "pictures/web-pillar-01.png",
     title: "Sigma-1 Agonist Discovery",
+    doi: "https://doi.org/10.1021/acs.jmedchem.5c03240",
     keywords: [
       "Molecular modelling",
       "Drug discovery",
@@ -408,6 +412,7 @@ const carouselItems = [
   {
     url: "pictures/web-pillar-02.png",
     title: "GENERA: De Novo Molecular Design",
+    doi: "https://doi.org/10.1021/acs.jcim.3c00963",
     keywords: [
       "Deep learning",
       "Genetic algorithms",
@@ -417,6 +422,7 @@ const carouselItems = [
   {
     url: "pictures/web-pillar-03.png",
     title: "CATMoS: Acute Toxicity Modelling",
+    doi: "https://doi.org/10.1289/EHP8495",
     keywords: [
       "Acute toxicity",
       "Consensus models",
@@ -426,6 +432,7 @@ const carouselItems = [
   {
     url: "pictures/web-pillar-03.png",
     title: "Structure-Based hERG Cardiotoxicity",
+    doi: "https://doi.org/10.1021/acs.jcim.1c00744",
     keywords: [
       "Cardiotoxicity",
       "Structure-based modelling",
@@ -510,8 +517,11 @@ const createProjectsSlide = (item, index) => {
   bar.className = "projects-slide-bar";
   bar.setAttribute("aria-hidden", "true");
 
-  const title = document.createElement("span");
+  const title = document.createElement("a");
   title.className = "projects-slide-title";
+  title.href = item.doi;
+  title.target = "_blank";
+  title.rel = "noopener noreferrer";
   title.textContent = item.title;
 
   const keywords = document.createElement("div");
@@ -793,7 +803,7 @@ projectsRail?.addEventListener("keydown", (event) => {
 });
 
 projectsRail?.addEventListener("pointerdown", (event) => {
-  if (mobileLayoutMedia.matches) return;
+  if (mobileLayoutMedia.matches || event.target.closest(".projects-slide-title")) return;
 
   const track = projectsRail.querySelector(".projects-track");
   if (!track) return;
