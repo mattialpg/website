@@ -770,6 +770,7 @@ html.is-page-scrolling .expertise-item:hover .expertise-media {
 }
 
 .projects-carousel-control:disabled {
+  display: none;
   cursor: not-allowed;
   opacity: 0.35;
 }
@@ -2118,8 +2119,13 @@ body.is-contact-open {
   .approach-layout,
   .innovation-layout {
     height: auto;
-    min-height: 0;
-    justify-content: flex-start;
+    min-height: calc(100dvh - 120px);
+    justify-content: center;
+    align-content: center;
+  }
+
+  .section-layout > .section-body {
+    flex: 0 0 auto;
   }
 
   .section-layout {
@@ -2140,7 +2146,7 @@ body.is-contact-open {
   }
 
   .projects-carousel {
-    height: clamp(360px, 60vh, 720px);
+    height: clamp(500px, 80vh, 820px);
   }
 }
 
