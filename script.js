@@ -371,7 +371,7 @@ document.querySelectorAll(".reveal").forEach((element) => {
 const carouselItems = [
   {
     url: "pictures/web-pillar-01.png",
-    title: "Sigma-1 Receptor MD Simulations",
+    title: "MD Simulations of Human Sigma-1 Receptor Trimer Uncover Cholesterol-Dependent Stabilization and Ligand-Specific Dynamics",
     doi: "https://doi.org/10.1021/acs.jcim.6c01322",
     keywords: [
       "Molecular dynamics",
@@ -381,7 +381,7 @@ const carouselItems = [
   },
   {
     url: "pictures/web-pillar-02.png",
-    title: "AI-Guided Molecular Design",
+    title: "A Reinforcement Learning-Guided Genetic Algorithm Integrating Medicinal Chemistry-Inspired Molecular Transformations",
     doi: "https://doi.org/10.1021/acs.jcim.6c00397",
     keywords: [
       "Reinforcement learning",
@@ -391,7 +391,7 @@ const carouselItems = [
   },
   {
     url: "pictures/web-pillar-03.png",
-    title: "AMALPHI: Phospholipidosis Prediction",
+    title: "AMALPHI: A Machine Learning Platform for Predicting Drug-Induced Phospholipidosis",
     doi: "https://doi.org/10.1021/acs.molpharmaceut.3c00964",
     keywords: [
       "Drug safety",
@@ -401,7 +401,7 @@ const carouselItems = [
   },
   {
     url: "pictures/web-pillar-01.png",
-    title: "Sigma-1 Agonist Discovery",
+    title: "Development of Second-Generation Phenoxyethylpiperidines as Potent Sigma-1 Receptor Agonists with Neuroprotective Potential for Alzheimer’s Disease",
     doi: "https://doi.org/10.1021/acs.jmedchem.5c03240",
     keywords: [
       "Molecular modelling",
@@ -411,7 +411,7 @@ const carouselItems = [
   },
   {
     url: "pictures/web-pillar-02.png",
-    title: "GENERA: De Novo Molecular Design",
+    title: "GENERA: A Combined Genetic/Deep-Learning Algorithm for Multiobjective Target-Oriented De Novo Design",
     doi: "https://doi.org/10.1021/acs.jcim.3c00963",
     keywords: [
       "Deep learning",
@@ -421,7 +421,7 @@ const carouselItems = [
   },
   {
     url: "pictures/web-pillar-03.png",
-    title: "CATMoS: Acute Toxicity Modelling",
+    title: "CATMoS: Collaborative Acute Toxicity Modeling Suite",
     doi: "https://doi.org/10.1289/EHP8495",
     keywords: [
       "Acute toxicity",
@@ -431,7 +431,7 @@ const carouselItems = [
   },
   {
     url: "pictures/web-pillar-03.png",
-    title: "Structure-Based hERG Cardiotoxicity",
+    title: "Structure-Based Prediction of hERG-Related Cardiotoxicity: A Benchmark Study",
     doi: "https://doi.org/10.1021/acs.jcim.1c00744",
     keywords: [
       "Cardiotoxicity",
