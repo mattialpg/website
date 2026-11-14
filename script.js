@@ -370,74 +370,39 @@ document.querySelectorAll(".reveal").forEach((element) => {
 
 const carouselItems = [
   {
-    url: "pictures/web-pillar-01.png",
+    url: "graph-abstr/ga-01.png",
     title: "MD Simulations of Human Sigma-1 Receptor Trimer Uncover Cholesterol-Dependent Stabilization and Ligand-Specific Dynamics",
-    doi: "https://doi.org/10.1021/acs.jcim.6c01322",
-    keywords: [
-      "Molecular dynamics",
-      "Membrane proteins",
-      "Ligand interactions"
-    ]
+    doi: "https://doi.org/10.1021/acs.jcim.6c01322"
   },
   {
-    url: "pictures/web-pillar-02.png",
+    url: "graph-abstr/ga-02.png",
     title: "A Reinforcement Learning-Guided Genetic Algorithm Integrating Medicinal Chemistry-Inspired Molecular Transformations",
-    doi: "https://doi.org/10.1021/acs.jcim.6c00397",
-    keywords: [
-      "Reinforcement learning",
-      "Generative design",
-      "Medicinal chemistry"
-    ]
+    doi: "https://doi.org/10.1021/acs.jcim.6c00397"
   },
   {
-    url: "pictures/web-pillar-03.png",
+    url: "graph-abstr/ga-03.png",
     title: "AMALPHI: A Machine Learning Platform for Predicting Drug-Induced Phospholipidosis",
-    doi: "https://doi.org/10.1021/acs.molpharmaceut.3c00964",
-    keywords: [
-      "Drug safety",
-      "Machine learning",
-      "Phospholipidosis"
-    ]
+    doi: "https://doi.org/10.1021/acs.molpharmaceut.3c00964"
   },
   {
-    url: "pictures/web-pillar-01.png",
+    url: "graph-abstr/ga-04.png",
     title: "Development of Second-Generation Phenoxyethylpiperidines as Potent Sigma-1 Receptor Agonists with Neuroprotective Potential for Alzheimer’s Disease",
-    doi: "https://doi.org/10.1021/acs.jmedchem.5c03240",
-    keywords: [
-      "Molecular modelling",
-      "Drug discovery",
-      "Neuroprotection"
-    ]
+    doi: "https://doi.org/10.1021/acs.jmedchem.5c03240"
   },
   {
-    url: "pictures/web-pillar-02.png",
+    url: "graph-abstr/ga-05.png",
     title: "GENERA: A Combined Genetic/Deep-Learning Algorithm for Multiobjective Target-Oriented De Novo Design",
-    doi: "https://doi.org/10.1021/acs.jcim.3c00963",
-    keywords: [
-      "Deep learning",
-      "Genetic algorithms",
-      "Multiobjective design"
-    ]
+    doi: "https://doi.org/10.1021/acs.jcim.3c00963"
   },
   {
-    url: "pictures/web-pillar-03.png",
+    url: "graph-abstr/ga-06.png",
     title: "CATMoS: Collaborative Acute Toxicity Modeling Suite",
-    doi: "https://doi.org/10.1289/EHP8495",
-    keywords: [
-      "Acute toxicity",
-      "Consensus models",
-      "Chemical safety"
-    ]
+    doi: "https://doi.org/10.1289/EHP8495"
   },
   {
-    url: "pictures/web-pillar-03.png",
+    url: "graph-abstr/ga-07.png",
     title: "Structure-Based Prediction of hERG-Related Cardiotoxicity: A Benchmark Study",
-    doi: "https://doi.org/10.1021/acs.jcim.1c00744",
-    keywords: [
-      "Cardiotoxicity",
-      "Structure-based modelling",
-      "Drug safety"
-    ]
+    doi: "https://doi.org/10.1021/acs.jcim.1c00744"
   }
 ];
 
@@ -508,7 +473,7 @@ const createProjectsSlide = (item, index) => {
   image.className = "p-img";
   image.dataset.innerParallax = "true";
   image.src = item.url;
-  image.alt = `${item.title}: ${item.keywords.join(", ")}`;
+  image.alt = item.title;
   image.draggable = false;
   image.loading = index === 0 ? "eager" : "lazy";
   image.decoding = "async";
@@ -523,16 +488,6 @@ const createProjectsSlide = (item, index) => {
   title.target = "_blank";
   title.rel = "noopener noreferrer";
   title.textContent = item.title;
-
-  const keywords = document.createElement("div");
-  keywords.className = "projects-slide-keywords";
-  item.keywords.forEach((label) => {
-    const keyword = document.createElement("span");
-    keyword.className = "projects-slide-keyword";
-    keyword.textContent = label;
-    keywords.append(keyword);
-  });
-  bar.append(keywords);
 
   const imageFrame = document.createElement("div");
   imageFrame.className = "projects-slide-image";
