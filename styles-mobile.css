@@ -4,6 +4,18 @@
 @media (max-width: 979px), (max-height: 599px) {
 /* ===== Mobile shared layout ===== */
 
+.section {
+    --section-padding: 0;
+    height: auto;
+    padding: var(--section-spacing) 0;
+  }
+
+.section-content {
+    position: relative;
+    top: auto;
+    height: auto;
+  }
+
 body {
     background: var(--bgColor-default);
     text-align: left;
@@ -33,6 +45,10 @@ body {
 
 
 /* ===== Mobile hero ===== */
+
+.hero {
+    padding: 0;
+  }
 
 .hero-content {
     width: 100%;
@@ -752,14 +768,16 @@ body {
 
 @media (max-width: 979px), (max-height: 599px) {
   .approach-section {
+    --section-height: auto;
     height: auto;
     background: var(--bgColor-default);
   }
 
-  .approach-section > .container {
+  .approach-section .section-content.container {
     display: block;
     width: calc(100% - 40px);
     max-width: 720px;
+    height: auto;
     min-height: 0;
     margin-inline: auto;
   }
