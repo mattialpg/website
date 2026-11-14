@@ -370,24 +370,81 @@ document.querySelectorAll(".reveal").forEach((element) => {
 
 const carouselItems = [
   {
-    url: "pictures/web-pillar-01.png",
-    title: "Molecular modelling",
-    keywords: ["Drug discovery", "Free energy", "Materials"]
+    title: "MD Simulations of Human Sigma-1 Receptor Trimer Uncover Cholesterol-Dependent Stabilization and Ligand-Specific Dynamics",
+    shortTitle: "Sigma-1 receptor dynamics",
+    pillar: "Molecular Modelling & Simulation",
+    journal: "Journal of Chemical Information and Modeling",
+    year: 2026,
+    doi: "https://doi.org/10.1021/acs.jcim.6c01322",
+    description: "Atomistic simulations reveal how cholesterol and ligands influence receptor stability and dynamics.",
+    keywords: ["Molecular dynamics", "Membrane proteins", "Ligand interactions"],
+    image: null
   },
   {
-    url: "pictures/web-pillar-02.png",
-    title: "Bioinformatics",
-    keywords: ["QSAR", "Biomarkers", "Omics"]
+    title: "A Reinforcement Learning-Guided Genetic Algorithm Integrating Medicinal Chemistry-Inspired Molecular Transformations",
+    shortTitle: "AI-guided molecular design",
+    pillar: "AI, Cheminformatics & Bioinformatics",
+    journal: "Journal of Chemical Information and Modeling",
+    year: 2026,
+    doi: "https://doi.org/10.1021/acs.jcim.6c00397",
+    description: "Reinforcement learning and evolutionary search enable chemically informed molecular design.",
+    keywords: ["Reinforcement learning", "Generative design", "Medicinal chemistry"],
+    image: null
   },
   {
-    url: "pictures/web-pillar-03.png",
-    title: "Predictive safety",
-    keywords: ["ADMET", "Ecotoxicity", "Safer design"]
+    title: "AMALPHI: A Machine Learning Platform for Predicting Drug-Induced Phospholipidosis",
+    shortTitle: "AMALPHI",
+    pillar: "Predictive Toxicology & Safety",
+    journal: "Molecular Pharmaceutics",
+    year: 2024,
+    doi: "https://doi.org/10.1021/acs.molpharmaceut.3c00964",
+    description: "A machine-learning approach to identifying drug candidates associated with phospholipidosis risk.",
+    keywords: ["Drug safety", "Machine learning", "ADMET"],
+    image: null
   },
   {
-    url: "pictures/innov-01.png",
-    title: "Mechanistic insight",
-    keywords: ["Hypotheses", "Mechanisms", "Decisions"]
+    title: "Development of Second-Generation Phenoxyethylpiperidines as Potent Sigma-1 Receptor Agonists with Neuroprotective Potential for Alzheimer’s Disease",
+    shortTitle: "Sigma-1 agonist discovery",
+    pillar: "Molecular Modelling & Simulation",
+    journal: "Journal of Medicinal Chemistry",
+    year: 2026,
+    doi: "https://doi.org/10.1021/acs.jmedchem.5c03240",
+    description: "A multidisciplinary medicinal chemistry study developing neuroprotective receptor agonists.",
+    keywords: ["Drug discovery", "Structure-based design", "Neuroprotection"],
+    image: null
+  },
+  {
+    title: "GENERA: A Combined Genetic/Deep-Learning Algorithm for Multiobjective Target-Oriented De Novo Design",
+    shortTitle: "GENERA",
+    pillar: "AI, Cheminformatics & Bioinformatics",
+    journal: "Journal of Chemical Information and Modeling",
+    year: 2023,
+    doi: "https://doi.org/10.1021/acs.jcim.3c00963",
+    description: "A genetic and deep-learning strategy for target-oriented design with multiple optimisation objectives.",
+    keywords: ["Deep learning", "De novo design", "Multiobjective optimisation"],
+    image: null
+  },
+  {
+    title: "CATMoS: Collaborative Acute Toxicity Modeling Suite",
+    shortTitle: "CATMoS",
+    pillar: "Predictive Toxicology & Safety",
+    journal: "Environmental Health Perspectives",
+    year: 2021,
+    doi: "https://doi.org/10.1289/EHP8495",
+    description: "Collaborative predictive modelling supports large-scale acute chemical toxicity assessment.",
+    keywords: ["Chemical safety", "Acute toxicity", "Consensus modelling"],
+    image: null
+  },
+  {
+    title: "Structure-Based Prediction of hERG-Related Cardiotoxicity: A Benchmark Study",
+    shortTitle: "hERG cardiotoxicity",
+    pillar: "Predictive Toxicology & Safety",
+    journal: "Journal of Chemical Information and Modeling",
+    year: 2021,
+    doi: "https://doi.org/10.1021/acs.jcim.1c00744",
+    description: "A benchmark of structure-based approaches for predicting hERG-associated cardiac safety liabilities.",
+    keywords: ["Cardiotoxicity", "Structure-based modelling", "Safety"],
+    image: null
   }
 ];
 
@@ -448,47 +505,71 @@ const fitProjectsThumbnails = () => {
 const createProjectsSlide = (item, index) => {
   const slide = document.createElement("article");
   slide.className = "projects-slide";
-  slide.id = `projects-slide-${index}`;
+  slide.id = "projects-slide-" + index;
   slide.dataset.projectsIndex = index;
   slide.setAttribute("role", "group");
   slide.setAttribute("aria-roledescription", "slide");
-  slide.setAttribute("aria-label", `Slide ${index + 1} of ${carouselItems.length}: ${item.title}`);
+  slide.setAttribute("aria-label", "Publication " + (index + 1) + " of " + carouselItems.length + ": " + item.title);
 
-  const image = document.createElement("img");
-  image.className = "p-img";
-  image.dataset.innerParallax = "true";
-  image.src = item.url;
-  image.alt = `${item.title}: ${item.keywords.join(", ")}`;
-  image.draggable = false;
-  image.loading = index === 0 ? "eager" : "lazy";
-  image.decoding = "async";
+  const imageFrame = document.createElement("div");
+  imageFrame.className = "projects-slide-image";
+  if (item.image) {
+    const image = document.createElement("img");
+    image.className = "p-img";
+    image.dataset.innerParallax = "true";
+    image.src = item.image;
+    image.alt = item.imageAlt || "";
+    image.draggable = false;
+    image.loading = index === 0 ? "eager" : "lazy";
+    image.decoding = "async";
+    imageFrame.append(image);
+  } else {
+    const placeholder = document.createElement("div");
+    placeholder.className = "projects-slide-placeholder";
+    placeholder.setAttribute("aria-hidden", "true");
+    const label = document.createElement("span");
+    label.className = "projects-slide-placeholder-label";
+    label.textContent = "FIGURE PLACEHOLDER";
+    const number = document.createElement("span");
+    number.className = "projects-slide-placeholder-number";
+    number.textContent = String(index + 1).padStart(2, "0") + " / " + String(carouselItems.length).padStart(2, "0");
+    placeholder.append(label, number);
+    imageFrame.append(placeholder);
+  }
 
-  const bar = document.createElement("div");
-  bar.className = "projects-slide-bar";
-  bar.setAttribute("aria-hidden", "true");
-
-  const title = document.createElement("span");
+  const content = document.createElement("div");
+  content.className = "projects-slide-content";
+  const pillar = document.createElement("span");
+  pillar.className = "projects-slide-pillar";
+  pillar.textContent = item.pillar;
+  const title = document.createElement("h3");
   title.className = "projects-slide-title";
   title.textContent = item.title;
-
+  const description = document.createElement("p");
+  description.className = "projects-slide-description";
+  description.textContent = item.description;
+  const journal = document.createElement("p");
+  journal.className = "projects-slide-journal";
+  journal.textContent = item.journal + " · " + item.year;
   const keywords = document.createElement("div");
   keywords.className = "projects-slide-keywords";
+  keywords.setAttribute("aria-label", "Research methods");
   item.keywords.forEach((label) => {
     const keyword = document.createElement("span");
     keyword.className = "projects-slide-keyword";
     keyword.textContent = label;
     keywords.append(keyword);
   });
-  bar.append(keywords);
+  const publicationLink = document.createElement("a");
+  publicationLink.className = "projects-slide-link";
+  publicationLink.href = item.doi;
+  publicationLink.target = "_blank";
+  publicationLink.rel = "noopener noreferrer";
+  publicationLink.textContent = "Read publication";
+  publicationLink.setAttribute("aria-label", "Read publication: " + item.title);
 
-  const imageFrame = document.createElement("div");
-  imageFrame.className = "projects-slide-image";
-  imageFrame.append(image);
-
-  slide.append(imageFrame);
-  slide.append(bar);
-  slide.append(title);
-
+  content.append(pillar, title, description, journal, keywords, publicationLink);
+  slide.append(imageFrame, content);
   return slide;
 };
 
@@ -511,6 +592,7 @@ const updateProjectsState = (index = activeProjectsIndex, behavior = "smooth") =
     track.style.transform = "none";
     track.querySelectorAll(".projects-slide").forEach((slide) => {
       slide.setAttribute("aria-hidden", "false");
+      slide.inert = false;
     });
     const slide = track.querySelectorAll(".projects-slide")[activeProjectsIndex];
     if (slide) {
@@ -571,6 +653,7 @@ const updateProjectsState = (index = activeProjectsIndex, behavior = "smooth") =
 
     track.querySelectorAll(".projects-slide").forEach((slide, slideIndex) => {
       slide.setAttribute("aria-hidden", String(slideIndex !== activeProjectsIndex));
+      slide.inert = slideIndex !== activeProjectsIndex;
     });
   }
 
@@ -653,16 +736,16 @@ const renderProjects = () => {
         projectsThumbnails.querySelector(`[data-projects-thumbnail="${nextIndex}"]`)?.focus();
       });
 
-      const image = document.createElement("img");
-      image.src = item.url;
-      image.alt = "";
-      image.loading = index === 0 ? "eager" : "lazy";
-      image.decoding = "async";
-      image.addEventListener("load", () => {
-        image.classList.add("is-loaded");
-      });
-
-      thumbnail.append(image);
+      const preview = document.createElement("span");
+      preview.className = "projects-thumbnail-preview";
+      const number = document.createElement("span");
+      number.className = "projects-thumbnail-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+      const label = document.createElement("span");
+      label.className = "projects-thumbnail-label";
+      label.textContent = item.shortTitle;
+      preview.append(number, label);
+      thumbnail.append(preview);
       thumbnailTrack.append(thumbnail);
     });
 
