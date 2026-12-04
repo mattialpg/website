@@ -166,10 +166,11 @@ img {
   min-width: 0;
   width: 100%;
   max-width: 400px;
+  height:110%;
   overflow: hidden;
   border-color: transparent;
-  border-radius: 30px;
-  background: var(--bgColor-card);
+  border-radius: 20px;
+  background: #0a2540;
 }
 
 .card--expertise-item:hover {
@@ -2099,7 +2100,11 @@ body.is-contact-open {
     height: auto;
     min-height: 100dvh;
     margin-bottom: 0;
-    padding-block: clamp(24px, 4vh, 48px);
+    padding-block: 0;
+  }
+
+  main > .section + .section {
+    margin-top: clamp(48px, 8vh, 96px);
   }
 
   .hero {
@@ -2151,6 +2156,11 @@ body.is-contact-open {
 
   .expertise .expertise-item {
     height: auto;
+    min-height: 560px;
+  }
+
+  .expertise-layout {
+    gap: clamp(48px, 6vh, 80px);
   }
 
   .projects-section {
