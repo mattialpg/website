@@ -1,4 +1,3 @@
-const header = document.getElementById("header");
 const footerPlaceholder = document.querySelector(".footer-placeholder");
 const footerCta = document.querySelector(".footer-cta");
 const footerCtaText = footerCta?.querySelector("span");
@@ -172,14 +171,14 @@ const sectionRevealConfig = {
   }
 };
 
-const sectionRevealDefaults = {
-  titleStart: 0.25,
-  titleEnd: 1,
-  contentStart: 0.75,
-  contentEnd: 1
-};
-
-const sectionRevealRecords = new Map();
+const chapterReveal = new IntersectionObserver((entries, observer) => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-content-visible");
+      observer.unobserve(entry.target);
+    }
+  }
+}, { threshold: 0.06 });
 
 Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
   const section = document.getElementById(sectionId);
@@ -197,13 +196,7 @@ Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
     });
   }
 
-  sectionRevealRecords.set(section, {
-    section,
-    layout,
-    content,
-    wasIntersecting: false,
-    pendingNavigationReveal: false
-  });
+  chapterReveal.observe(section);
 });
 
 const chapterSections = ["home", "expertise", "projects", "approach", "innovation"]
@@ -224,7 +217,6 @@ let nativeScrollEnabled = false;
 let scrollFrame = null;
 let footerCtaFitFrame = null;
 let navigationRequestToken = 0;
-let navigationTargetSection = null;
 let navigationCompletionTimer = null;
 
 const clearNavigationIntermediateSections = () => {
@@ -320,7 +312,7 @@ const scrollToElement = (
     const distance = Math.abs(targetTop - window.scrollY);
     const profile = targetTop >= window.scrollY
       ? { speed: 1800, minimum: 0.25, maximum: 0.7 }
-      : { speed: 300, minimum: 0.8, maximum: 1.8 };
+      : { speed: 2400, minimum: 0.25, maximum: 0.75 };
     const navigationDuration = duration ?? Math.min(
       profile.maximum,
       Math.max(profile.minimum, distance / profile.speed)
@@ -371,45 +363,52 @@ document.querySelectorAll(".reveal").forEach((element) => {
 const carouselItems = [
   {
     url: "graph-abstr/ga-01.png",
+    journal: "J. Chem. Inf. Model. · 2026",
+    summary: "Simulations examine how cholesterol and ligand binding shape the dynamics of the sigma-1 receptor trimer.",
     title: "MD Simulations of Human Sigma-1 Receptor Trimer Uncover Cholesterol-Dependent Stabilization and Ligand-Specific Dynamics",
     doi: "https://doi.org/10.1021/acs.jcim.6c01322"
   },
   {
     url: "graph-abstr/ga-02.png",
+    journal: "J. Chem. Inf. Model. · 2026",
+    summary: "Medicinal chemistry transformations guide the search for new molecular structures.",
     title: "A Reinforcement Learning-Guided Genetic Algorithm Integrating Medicinal Chemistry-Inspired Molecular Transformations",
     doi: "https://doi.org/10.1021/acs.jcim.6c00397"
   },
   {
-    url: "graph-abstr/ga-03.png",
+    journal: "Mol. Pharm. · 2024",
+    summary: "A screening platform estimates the potential of small molecules to induce phospholipidosis.",
     title: "AMALPHI: A Machine Learning Platform for Predicting Drug-Induced Phospholipidosis",
     doi: "https://doi.org/10.1021/acs.molpharmaceut.3c00964"
   },
   {
     url: "graph-abstr/ga-04.png",
+    journal: "J. Med. Chem. · 2026",
+    summary: "A series of sigma-1 receptor agonists was investigated for neuroprotective activity.",
     title: "Development of Second-Generation Phenoxyethylpiperidines as Potent Sigma-1 Receptor Agonists with Neuroprotective Potential for Alzheimer’s Disease",
     doi: "https://doi.org/10.1021/acs.jmedchem.5c03240"
   },
   {
     url: "graph-abstr/ga-05.png",
+    journal: "J. Chem. Inf. Model. · 2023",
+    summary: "A genetic algorithm and deep learning guide molecular design across several objectives.",
     title: "GENERA: A Combined Genetic/Deep-Learning Algorithm for Multiobjective Target-Oriented De Novo Design",
     doi: "https://doi.org/10.1021/acs.jcim.3c00963"
   },
   {
-    url: "graph-abstr/ga-06.png",
+    journal: "Environ. Health Perspect. · 2021",
+    summary: "A collaborative modelling effort combines predictions of acute oral toxicity.",
     title: "CATMoS: Collaborative Acute Toxicity Modeling Suite",
     doi: "https://doi.org/10.1289/EHP8495"
   },
   {
-    url: "graph-abstr/ga-07.png",
+    journal: "J. Chem. Inf. Model. · 2021",
+    summary: "A benchmark evaluates structure-based methods for predicting hERG-related cardiac risk.",
     title: "Structure-Based Prediction of hERG-Related Cardiotoxicity: A Benchmark Study",
     doi: "https://doi.org/10.1021/acs.jcim.1c00744"
   }
 ];
 
-const FULL_WIDTH_PX = 120;
-const COLLAPSED_WIDTH_PX = 35;
-const GAP_PX = 4;
-const MARGIN_PX = 2;
 const SWIPE_THRESHOLD = 0.3;
 const VELOCITY_THRESHOLD = 500;
 
@@ -443,23 +442,6 @@ const stopProjectsSpring = () => {
   springFrame = null;
 };
 
-const fitProjectsThumbnails = () => {
-  if (!projectsThumbnails) return;
-
-  const track = projectsThumbnails.querySelector(".projects-thumbnail-track");
-  const thumbnails = track?.querySelectorAll("[data-projects-thumbnail]");
-  if (!track || !thumbnails?.length) return;
-
-  const availableWidth = projectsThumbnails.clientWidth;
-  const collapsedWidth = COLLAPSED_WIDTH_PX;
-  const gap = Number.parseFloat(getComputedStyle(track).columnGap) || GAP_PX;
-  const gapWidth = gap * (thumbnails.length - 1);
-  const activeWidth = Math.min(FULL_WIDTH_PX, Math.max(96, availableWidth));
-
-  track.style.setProperty("--projects-active-thumbnail-width", `${activeWidth}px`);
-  track.style.width = `${collapsedWidth * (thumbnails.length - 1) + activeWidth + gapWidth}px`;
-};
-
 const createProjectsSlide = (item, index) => {
   const slide = document.createElement("article");
   slide.className = "projects-slide";
@@ -469,19 +451,28 @@ const createProjectsSlide = (item, index) => {
   slide.setAttribute("aria-roledescription", "slide");
   slide.setAttribute("aria-label", `Slide ${index + 1} of ${carouselItems.length}: ${item.title}`);
 
-  const image = document.createElement("img");
-  image.className = "p-img";
-  image.dataset.innerParallax = "true";
-  image.src = item.url;
-  image.alt = item.title;
-  image.draggable = false;
-  image.loading = index === 0 ? "eager" : "lazy";
-  image.decoding = "async";
+  if (item.url) {
+    const frame = document.createElement("div");
+    frame.className = "projects-slide-image";
+    const figure = document.createElement("img");
+    figure.src = item.url;
+    figure.alt = "Graphical abstract for " + item.title;
+    figure.loading = index === 0 ? "eager" : "lazy";
+    figure.draggable = false;
+    frame.append(figure);
+    slide.append(frame);
+  } else {
+    slide.classList.add("publication-text-only");
+  }
 
-  const bar = document.createElement("div");
-  bar.className = "projects-slide-bar";
-  bar.setAttribute("aria-hidden", "true");
-
+  const caption = document.createElement("div");
+  caption.className = "publication-caption";
+  const journal = document.createElement("p");
+  journal.className = "publication-journal";
+  journal.textContent = item.journal;
+  const summary = document.createElement("p");
+  summary.className = "publication-summary";
+  summary.textContent = item.summary;
   const title = document.createElement("a");
   title.className = "projects-slide-title";
   title.href = item.doi;
@@ -489,13 +480,8 @@ const createProjectsSlide = (item, index) => {
   title.rel = "noopener noreferrer";
   title.textContent = item.title;
 
-  const imageFrame = document.createElement("div");
-  imageFrame.className = "projects-slide-image";
-  imageFrame.append(image);
-
-  slide.append(imageFrame);
-  slide.append(bar);
-  slide.append(title);
+  caption.append(journal, title, summary);
+  slide.append(caption);
 
   return slide;
 };
@@ -518,6 +504,7 @@ const updateProjectsState = (index = activeProjectsIndex, behavior = "smooth") =
   if (mobileLayoutMedia.matches) {
     track.style.transform = "none";
     track.querySelectorAll(".projects-slide").forEach((slide) => {
+      slide.inert = false;
       slide.setAttribute("aria-hidden", "false");
     });
     const slide = track.querySelectorAll(".projects-slide")[activeProjectsIndex];
@@ -534,7 +521,6 @@ const updateProjectsState = (index = activeProjectsIndex, behavior = "smooth") =
       }, resolvedBehavior === "none" ? 60 : 450);
     }
   } else {
-    clearProjectsImageTransforms();
 
     const slideWidth = track.querySelector(".projects-slide")?.getBoundingClientRect().width || projectsRail.clientWidth;
     const target = -activeProjectsIndex * slideWidth;
@@ -578,7 +564,8 @@ const updateProjectsState = (index = activeProjectsIndex, behavior = "smooth") =
     }
 
     track.querySelectorAll(".projects-slide").forEach((slide, slideIndex) => {
-      slide.setAttribute("aria-hidden", String(slideIndex !== activeProjectsIndex));
+      slide.inert = slideIndex !== activeProjectsIndex;
+      slide.setAttribute("aria-hidden", String(slide.inert));
     });
   }
 
@@ -592,27 +579,6 @@ const updateProjectsState = (index = activeProjectsIndex, behavior = "smooth") =
     thumbnail.tabIndex = isActive ? 0 : -1;
   });
 
-  fitProjectsThumbnails();
-
-  if (projectsThumbnails) {
-    let scrollPosition = 0;
-
-    for (let i = 0; i < activeProjectsIndex; i += 1) {
-      scrollPosition += COLLAPSED_WIDTH_PX + GAP_PX;
-    }
-
-    scrollPosition += MARGIN_PX;
-
-    const activeThumbnailWidth = Number.parseFloat(
-      projectsThumbnails.querySelector(".projects-thumbnail-track")?.style.getPropertyValue("--projects-active-thumbnail-width")
-    ) || FULL_WIDTH_PX;
-    const centerOffset = projectsThumbnails.offsetWidth / 2 - activeThumbnailWidth / 2;
-
-    projectsThumbnails.scrollTo({
-      left: scrollPosition - centerOffset,
-      behavior: resolvedBehavior === "none" ? "auto" : "smooth"
-    });
-  }
 };
 
 const renderProjects = () => {
@@ -661,16 +627,7 @@ const renderProjects = () => {
         projectsThumbnails.querySelector(`[data-projects-thumbnail="${nextIndex}"]`)?.focus();
       });
 
-      const image = document.createElement("img");
-      image.src = item.url;
-      image.alt = "";
-      image.loading = index === 0 ? "eager" : "lazy";
-      image.decoding = "async";
-      image.addEventListener("load", () => {
-        image.classList.add("is-loaded");
-      });
-
-      thumbnail.append(image);
+      thumbnail.textContent = String(index + 1).padStart(2, "0");
       thumbnailTrack.append(thumbnail);
     });
 
@@ -678,37 +635,10 @@ const renderProjects = () => {
   }
 
   updateProjectsState(0, "none");
-  requestAnimationFrame(updateMobileProjectsParallax);
+
 };
 
 const moveProjects = (direction) => updateProjectsState(activeProjectsIndex + direction);
-
-const clearProjectsImageTransforms = () => {
-  projectsRail?.querySelectorAll(".p-img").forEach((image) => {
-    image.style.removeProperty("transform");
-  });
-};
-
-const updateMobileProjectsParallax = () => {
-  if (!projectsRail || !mobileLayoutMedia.matches) {
-    clearProjectsImageTransforms();
-    return;
-  }
-
-  const railBounds = projectsRail.getBoundingClientRect();
-  if (!railBounds.width) return;
-  const railCenter = railBounds.left + railBounds.width / 2;
-
-  projectsRail.querySelectorAll(".projects-slide").forEach((slide) => {
-    const image = slide.querySelector(".p-img");
-    if (!image) return;
-
-    const slideBounds = slide.getBoundingClientRect();
-    const offset = (slideBounds.left + slideBounds.width / 2 - railCenter) / railBounds.width;
-    const translateX = Math.max(-18, Math.min(18, -offset * 18));
-    image.style.transform = `translateX(${translateX}px) scale(1.12)`;
-  });
-};
 
 const syncProjectsIndexFromScroll = () => {
   if (!projectsRail || !mobileLayoutMedia.matches || ignoreProjectsScrollSync || projectsDragging) return;
@@ -815,119 +745,10 @@ projectsRail?.addEventListener("pointercancel", () => {
 });
 
 projectsRail?.addEventListener("scroll", () => {
-  updateMobileProjectsParallax();
+
   syncProjectsIndexFromScroll();
 }, { passive: true });
 
-const clearSectionTitleReveal = (element) => {
-  element.style.removeProperty("opacity");
-  element.style.removeProperty("transform");
-  element.style.removeProperty("color");
-};
-
-const clampProgress = (value) => Math.max(0, Math.min(1, value));
-
-const remapProgress = (value, start, end) => clampProgress((value - start) / (end - start));
-
-const getSectionProgress = (
-  section,
-  start = sectionRevealDefaults.titleStart,
-  end = sectionRevealDefaults.titleEnd
-) => {
-  const rect = section.getBoundingClientRect();
-  const headerHeight = header?.offsetHeight || 0;
-  const revealTravel = Math.max(1, window.innerHeight - headerHeight);
-  const rawProgress = clampProgress(
-    (window.innerHeight - rect.top) / revealTravel
-  );
-
-  return remapProgress(rawProgress, start, end);
-};
-
-const getRevealOpacity = (progress) => {
-  const revealProgress = clampProgress(progress);
-  const easedProgress = revealProgress ** 2.6;
-  return 0.02 + easedProgress * 0.98;
-};
-
-const applySectionTitleReveal = (element, progress) => {
-  if (!element) return getRevealOpacity(progress);
-
-  const revealOpacity = getRevealOpacity(progress);
-  const section = element.closest(".section");
-  element.style.opacity = section?.classList.contains("is-content-scroll-linked")
-    ? "1"
-    : String(revealOpacity);
-  element.style.transform = "none";
-  element.style.color = "var(--fgColor-default)";
-  return revealOpacity;
-};
-
-const triggerSectionContentReveal = (section) => {
-  const record = sectionRevealRecords.get(section);
-  if (!record) return;
-
-  section.classList.remove("is-content-scroll-linked", "is-content-visible", "is-content-scroll-triggered");
-  record.layout.style.removeProperty("opacity");
-  record.content.style.removeProperty("opacity");
-  // Commit the reset before restarting every descendant animation.
-  void record.content.offsetWidth;
-  section.classList.add("is-content-visible", "is-content-scroll-triggered");
-};
-
-const setSectionContentScrollProgress = (section, progress) => {
-  const record = sectionRevealRecords.get(section);
-  if (!record) return;
-
-  section.classList.remove("is-content-visible", "is-content-scroll-triggered");
-  section.classList.add("is-content-scroll-linked");
-  record.layout.style.opacity = String(getRevealOpacity(progress));
-  record.content.style.removeProperty("opacity");
-};
-
-const resetSectionContentState = (section, pendingNavigationReveal = false) => {
-  const record = sectionRevealRecords.get(section);
-  if (!record) return;
-
-  section.classList.remove(
-    "is-content-visible",
-    "is-content-scroll-linked",
-    "is-content-scroll-triggered"
-  );
-  record.layout.style.removeProperty("opacity");
-  record.content.style.removeProperty("opacity");
-  record.content.style.removeProperty("transform");
-  record.content.querySelectorAll(".section-reveal-item").forEach((item) => {
-    item.style.removeProperty("opacity");
-    item.style.removeProperty("transform");
-  });
-  record.wasIntersecting = false;
-  record.pendingNavigationReveal = pendingNavigationReveal;
-};
-
-const requestSectionContentReplay = (section) => {
-  const record = sectionRevealRecords.get(section);
-  if (!record) return;
-
-  resetSectionContentState(section, true);
-  const rect = section.getBoundingClientRect();
-  const headerHeight = header?.offsetHeight || 0;
-  const isVisible = rect.bottom > headerHeight && rect.top < window.innerHeight;
-  if (isVisible) {
-    const progress = getSectionProgress(
-      section,
-      sectionRevealDefaults.contentStart,
-      sectionRevealDefaults.contentEnd
-    );
-    if (progress > 0) {
-      record.pendingNavigationReveal = false;
-      triggerSectionContentReveal(section);
-    }
-  }
-};
-
-let previousScrollPosition = window.scrollY;
-let scrollDirection = "down";
 let expertiseHoverScrollTimer = null;
 
 window.addEventListener("scroll", () => {
@@ -937,122 +758,6 @@ window.addEventListener("scroll", () => {
     document.documentElement.classList.remove("is-page-scrolling");
   }, 150);
 }, { passive: true });
-
-const updateSectionContentLifecycle = (onlySection = null) => {
-  const currentScrollPosition = window.scrollY;
-  if (currentScrollPosition > previousScrollPosition + 0.5) scrollDirection = "down";
-  if (currentScrollPosition < previousScrollPosition - 0.5) scrollDirection = "up";
-
-  const viewportTop = header?.offsetHeight || 0;
-  const viewportBottom = window.innerHeight;
-  const navigationActive = document.documentElement.classList.contains(
-    "is-navigation-scrolling"
-  );
-
-  const records = onlySection
-    ? [sectionRevealRecords.get(onlySection)].filter(Boolean)
-    : [...sectionRevealRecords.values()];
-
-  records.forEach((record) => {
-    const rect = record.section.getBoundingClientRect();
-    const isIntersecting = rect.bottom > viewportTop && rect.top < viewportBottom;
-    const enteredAfterExit = isIntersecting && !record.wasIntersecting;
-
-    if (
-      !isIntersecting &&
-      record.wasIntersecting
-    ) {
-      resetSectionContentState(record.section);
-    }
-
-    if (!isIntersecting) {
-      record.wasIntersecting = false;
-      return;
-    }
-
-    if (record.pendingNavigationReveal) {
-      const contentProgress = getSectionProgress(
-        record.section,
-        sectionRevealDefaults.contentStart,
-        sectionRevealDefaults.contentEnd
-      );
-      if (contentProgress > 0) {
-        record.pendingNavigationReveal = false;
-        triggerSectionContentReveal(record.section);
-      }
-    } else if (enteredAfterExit && scrollDirection === "down") {
-      resetSectionContentState(record.section);
-      const contentProgress = getSectionProgress(
-        record.section,
-        sectionRevealDefaults.contentStart,
-        sectionRevealDefaults.contentEnd
-      );
-      if (contentProgress > 0) triggerSectionContentReveal(record.section);
-    } else if (
-      scrollDirection === "up" &&
-      !navigationActive &&
-      previousScrollPosition - currentScrollPosition >= 48
-    ) {
-      setSectionContentScrollProgress(record.section, getSectionProgress(record.section));
-    } else if (record.section.classList.contains("is-content-scroll-linked")) {
-      setSectionContentScrollProgress(record.section, getSectionProgress(record.section));
-    } else if (!record.section.classList.contains("is-content-visible")) {
-      const contentProgress = getSectionProgress(
-        record.section,
-        sectionRevealDefaults.contentStart,
-        sectionRevealDefaults.contentEnd
-      );
-      if (contentProgress > 0) triggerSectionContentReveal(record.section);
-    }
-
-    record.wasIntersecting = true;
-  });
-
-  previousScrollPosition = currentScrollPosition;
-};
-
-const updateScrollLinkedReveals = () => {
-  if (dampedScrollMedia.matches || !desktopLayoutMedia.matches) {
-    document.querySelectorAll(".section-intro").forEach(clearSectionTitleReveal);
-    sectionRevealRecords.forEach((record) => {
-      const alreadyVisible = record.section.classList.contains("is-content-visible") &&
-        !record.section.classList.contains("is-content-scroll-linked") &&
-        !record.section.classList.contains("is-content-scroll-triggered");
-      if (alreadyVisible) return;
-
-      record.section.classList.remove("is-content-scroll-linked", "is-content-scroll-triggered");
-      record.section.classList.add("is-content-visible");
-      record.layout.style.removeProperty("opacity");
-      record.content.style.removeProperty("opacity");
-      record.content.style.removeProperty("transform");
-      record.wasIntersecting = true;
-      record.pendingNavigationReveal = false;
-    });
-    previousScrollPosition = window.scrollY;
-    return;
-  }
-
-  const renderTimeline = (section, title) => {
-    if (!section) return;
-
-    const titleProgress = getSectionProgress(section);
-
-    applySectionTitleReveal(title, titleProgress);
-  };
-
-  const navigationActive = document.documentElement.classList.contains("is-navigation-scrolling");
-  updateSectionContentLifecycle(navigationActive ? navigationTargetSection : null);
-  const titles = navigationActive
-    ? [...document.querySelectorAll(".section-intro")].filter(
-        (title) => title.closest(".section") === navigationTargetSection
-      )
-    : [...document.querySelectorAll(".section-intro")];
-
-  titles.forEach((title) => {
-    renderTimeline(title.closest(".section"), title);
-  });
-
-};
 
 const renderScrollEffects = () => {
   scrollFrame = null;
@@ -1065,7 +770,6 @@ const renderScrollEffects = () => {
     `${revealTop}px`
   );
 
-  updateScrollLinkedReveals();
   updateActiveChapter();
 };
 
@@ -1111,28 +815,8 @@ if (footerCta && "ResizeObserver" in window) {
   new ResizeObserver(fitFooterCta).observe(footerCta);
 }
 
-if (document.fonts) {
-  Promise.all([
-    document.fonts.ready,
-    document.fonts.load('600 100px "Manrope"'),
-    document.fonts.load('400 100px "Inter"'),
-    document.fonts.load(
-      '800 100px "Outfit"',
-      footerCtaText?.textContent || "KYPSELE LABS"
-    )
-  ])
-    .then(() => {
-      fitFooterCta();
-      document.documentElement.classList.remove("fonts-pending");
-    })
-    .catch(() => {
-      fitFooterCta();
-      document.documentElement.classList.remove("fonts-pending");
-    });
-} else {
-  fitFooterCta();
-  document.documentElement.classList.remove("fonts-pending");
-}
+fitFooterCta();
+document.fonts?.ready.then(fitFooterCta);
 
 const enableNativeScroll = () => {
   if (nativeScrollEnabled) return;
@@ -1193,23 +877,12 @@ const navigateToHash = (href, immediate = false, updateHistory = false) => {
 
   const target = resolveHashTarget(href);
   if (!target) return;
-  sectionRevealRecords.forEach((record) => { record.pendingNavigationReveal = false; });
 
   const activeId = href === "#about"
     ? "about"
     : href.slice(1);
 
   const targetSection = target.closest(".section");
-  const viewportCenter = window.innerHeight / 2;
-  const sourceSection = chapterSections.find((section) => {
-    const rect = section.getBoundingClientRect();
-    return rect.top <= viewportCenter && rect.bottom >= viewportCenter;
-  });
-  const isHeroToExpertise = sourceSection?.id === "home" && activeId === "expertise";
-  if (targetSection && sectionRevealRecords.has(targetSection)) {
-    requestSectionContentReplay(targetSection);
-  }
-
   setActiveChapter(activeId);
 
   if (navigationCompletionTimer !== null) {
@@ -1225,30 +898,24 @@ const navigateToHash = (href, immediate = false, updateHistory = false) => {
     }
     document.documentElement.classList.remove("is-navigation-scrolling");
     clearNavigationIntermediateSections();
-    navigationTargetSection = null;
     scheduleScrollEffects();
   };
 
-  navigationTargetSection = targetSection && sectionRevealRecords.has(targetSection)
-    ? targetSection
-    : null;
   markNavigationIntermediateSections(targetSection);
 
   if (!immediate) {
     document.documentElement.classList.add("is-navigation-scrolling");
-    // The hero transition lasts longer than ordinary chapter navigation.
-    navigationCompletionTimer = window.setTimeout(navigationComplete, isHeroToExpertise ? 3100 : 2200);
+    navigationCompletionTimer = window.setTimeout(navigationComplete, 1200);
   } else {
     document.documentElement.classList.remove("is-navigation-scrolling");
     clearNavigationIntermediateSections();
-    navigationTargetSection = null;
   }
 
   scrollToElement(
     target,
     0,
     immediate,
-    isHeroToExpertise ? 2.7 : null,
+    null,
     immediate ? null : navigationComplete
   );
 
@@ -1372,8 +1039,6 @@ const cancelNavigationScroll = () => {
   ++navigationRequestToken;
   window.clearTimeout(navigationCompletionTimer);
   navigationCompletionTimer = null;
-  navigationTargetSection = null;
-  sectionRevealRecords.forEach((record) => { record.pendingNavigationReveal = false; });
   clearNavigationIntermediateSections();
   document.documentElement.classList.remove("is-navigation-scrolling");
   lenis?.scrollTo(window.scrollY, { immediate: true });
@@ -1436,3 +1101,4 @@ renderProjects();
 setupDampedScroll();
 restoreLandingScroll();
 scheduleScrollEffects();
+
