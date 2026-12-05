@@ -158,17 +158,13 @@ const sectionRevealConfig = {
     contentSelector: ".section-body",
     itemSelector: ".expertise-item"
   },
-  innovation: {
-    contentSelector: ".innovation-layout",
-    itemSelector: ".innovation-row, .innovation-visual"
-  },
   projects: {
     contentSelector: ".section-body",
     itemSelector: ".projects-carousel"
   },
   approach: {
-    contentSelector: ".section-body",
-    itemSelector: ".approach-step"
+    contentSelector: ".impact-list",
+    itemSelector: ".impact-row"
   }
 };
 
@@ -206,7 +202,7 @@ Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
   });
 });
 
-const chapterSections = ["home", "expertise", "projects", "approach", "innovation"]
+const chapterSections = ["home", "expertise", "projects", "approach"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 const dampedScrollMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -363,7 +359,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 });
 
 document.querySelectorAll(".reveal").forEach((element) => {
-  if (!element.closest(".expertise, .innovation, .projects-section, .approach-section")) {
+  if (!element.closest(".expertise, .projects-section, .approach-section")) {
     revealObserver.observe(element);
   }
 });
@@ -1436,3 +1432,10 @@ renderProjects();
 setupDampedScroll();
 restoreLandingScroll();
 scheduleScrollEffects();
+
+/* Prefer the dedicated Approach artwork when it has been added to pictures/. */
+document.querySelectorAll("[data-impact-src]").forEach((img) => {
+  const artwork = new Image();
+  artwork.addEventListener("load", () => { img.src = artwork.src; }, { once: true });
+  artwork.src = img.dataset.impactSrc;
+});

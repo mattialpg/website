@@ -32,7 +32,6 @@
               <a href="#expertise" data-chapter="expertise">Expertise</a>
               <a href="#projects" data-chapter="projects">Research</a>
               <a href="#approach" data-chapter="approach">Approach</a>
-              <a href="#innovation" data-chapter="innovation">Innovation</a>
               <a href="#about" data-chapter="about">Contact</a>
             </nav>
 
@@ -131,91 +130,58 @@
             </div>
           </section>
 
-          <section class="section approach-section" id="approach">
+          <section class="section approach-section impact-section" id="approach" aria-labelledby="approach-heading">
             <div class="section-content container">
-              <div class="section-layout approach-layout">
-                <header class="section-intro approach-intro">
-                  <h2 class="approach-heading section-heading">A clear path from<br/>question to insight</h2>
-                  <p class="approach-subheading section-lede">We combine established computational methods with model and methodology development to solve complex research problems across chemistry, biology and materials science.</p>
-                </header>
+              <div class="section-layout impact-layout">
+                <h2 id="approach-heading" class="impact-visually-hidden">Beyond prediction</h2>
+                <div class="impact-list">
+                  <article class="impact-row" aria-labelledby="impact-accelerate-discovery">
+                    <div class="impact-copy">
+                      <p class="impact-eyebrow" aria-hidden="true"><span>01</span> / Accelerate discovery</p>
+                      <h3 id="impact-accelerate-discovery" class="impact-title">Accelerate discovery</h3>
+                      <p class="impact-description">Focus effort on the most promising opportunities by combining simulation, modelling and data analysis to prioritise what to test next.</p>
+                      <ul class="impact-points">
+                        <li>Prioritise candidates and hypotheses</li>
+                        <li>Design more informative experiments</li>
+                        <li>Allocate time and resources more effectively</li>
+                      </ul>
+                    </div>
+                    <div class="impact-media" aria-hidden="true">
+                      <img src="pictures/web-pillar-01.png" data-impact-src="pictures/accelerate-discovery.png" alt="" loading="lazy" decoding="async" />
+                    </div>
+                  </article>
 
-                <div class="section-body">
-                  <div class="approach-visual" aria-hidden="true">
-                    <img src="pictures/appr.png" alt="" />
-                  </div>
-                    <ol class="approach-steps" aria-label="Our four-step process">
-                    <li class="approach-step">
-                      <div class="approach-step-media"><img src="pictures/appr-01.png" alt="" loading="lazy" /></div>
-                      <h3 class="card-title">Define</h3>
-                      <p class="card-subtitle">Clarify the scientific problem, project objectives and available evidence.</p>
-                    </li>
-                    <li class="approach-step">
-                      <div class="approach-step-media"><img src="pictures/appr-02.png" alt="" loading="lazy" /></div>
-                      <h3 class="card-title">Design</h3>
-                      <p class="card-subtitle">Develop the computational strategy, integrating proven methodologies with new modelling and data-driven approaches designed around the scientific challenge.</p>
-                    </li>
-                    <li class="approach-step">
-                      <div class="approach-step-media"><img src="pictures/appr-03.png" alt="" loading="lazy" /></div>
-                      <h3 class="card-title">Investigate</h3>
-                      <p class="card-subtitle">Apply simulation, predictive modelling and data analysis to reveal mechanisms, patterns and relationships relevant to the problem.</p>
-                    </li>
-                    <li class="approach-step">
-                      <div class="approach-step-media"><img src="pictures/appr-04.png" alt="" loading="lazy" /></div>
-                      <h3 class="card-title">Interpret</h3>
-                      <p class="card-subtitle">Transform computational results into robust scientific insight that guides experiments, design and R&amp;D decisions.</p>
-                    </li>
-                    </ol>
-                </div>
+                  <article class="impact-row impact-row--reverse" aria-labelledby="impact-reduce-uncertainty">
+                    <div class="impact-copy">
+                      <p class="impact-eyebrow" aria-hidden="true"><span>02</span> / Reduce uncertainty</p>
+                      <h3 id="impact-reduce-uncertainty" class="impact-title">Reduce uncertainty</h3>
+                      <p class="impact-description">Anticipate molecular behaviour and potential liabilities with predictive modelling and mechanistic insight, so decisions are based on a clearer understanding of risk and likelihood.</p>
+                      <ul class="impact-points">
+                        <li>Predict biological activity and key properties</li>
+                        <li>Identify and mitigate potential liabilities early</li>
+                        <li>Quantify risk and confidence to guide next steps</li>
+                      </ul>
+                    </div>
+                    <div class="impact-media" aria-hidden="true">
+                      <img src="pictures/reduce-uncertainty-fallback.svg" data-impact-src="pictures/reduce-uncertainty.png" alt="" loading="lazy" decoding="async" />
+                    </div>
+                  </article>
 
-              </div>
-            </div>
-          </section>
-
-          <section class="section innovation" id="innovation">
-            <div class="section-content container">
-              <div class="section-layout innovation-layout">
-                <header class="section-intro innovation-intro">
-                  <h2 class="innovation-heading section-heading">Beyond prediction</h2>
-                  <p class="innovation-subheading section-lede">Our computational work helps reveal mechanisms, test hypotheses and guide decisions.</p>
-                </header>
-
-                <div class="innovation-list">
-                    <article class="innovation-row">
-                      <div class="innovation-main">
-                        <div class="card">
-                          <div class="innovation-node innovation-node--image" aria-hidden="true"><img src="icons/lightning-bolt.png" alt="" /></div>
-                          <h3 class="card-title">Accelerate discovery</h3>
-                          <p class="card-subtitle">Prioritise hypotheses, candidates and experiments before committing time and resources in the laboratory.</p>
-                        </div>
-                      </div>
-                      <span class="innovation-vline" aria-hidden="true"></span>
-                    </article>
-
-                    <article class="innovation-row">
-                      <div class="innovation-main">
-                        <div class="card">
-                          <div class="innovation-node innovation-node--image" aria-hidden="true"><img src="icons/stats.png" alt="" /></div>
-                          <h3 class="card-title">Reduce uncertainty</h3>
-                          <p class="card-subtitle">Anticipate molecular behaviour, biological activity and potential liabilities earlier in the research process.</p>
-                        </div>
-                      </div>
-                      <span class="innovation-vline" aria-hidden="true"></span>
-                    </article>
-
-                    <article class="innovation-row">
-                      <div class="innovation-main">
-                        <div class="card">
-                          <div class="innovation-node innovation-node--image" aria-hidden="true"><img src="icons/bulb.png" alt="" /></div>
-                          <h3 class="card-title">Reveal new knowledge</h3>
-                          <p class="card-subtitle">Uncover mechanisms, relationships and structure-property principles that are difficult to resolve experimentally.</p>
-                        </div>
-                      </div>
-                    </article>
-                </div>
-
-                <div class="innovation-visual">
-                  <img src="pictures/innov-01.png" alt="" />
-                  <p class="innovation-banner-copy title">Computational science that moves research forward.</p>
+                  <article class="impact-row" aria-labelledby="impact-reveal-new-knowledge">
+                    <div class="impact-copy">
+                      <p class="impact-eyebrow" aria-hidden="true"><span>03</span> / Reveal new knowledge</p>
+                      <h3 id="impact-reveal-new-knowledge" class="impact-title">Reveal new knowledge</h3>
+                      <p class="impact-description">Go beyond outcomes to uncover the mechanisms, relationships and structure-property principles that drive behaviour, enabling deeper insight and more informed R&amp;D.</p>
+                      <ul class="impact-points">
+                        <li>Elucidate mechanisms and causal drivers</li>
+                        <li>Discover new structure-property relationships</li>
+                        <li>Generate transferable principles for future design</li>
+                      </ul>
+                    </div>
+                    <div class="impact-media" aria-hidden="true">
+                      <img src="pictures/web-pillar-02.png" data-impact-src="pictures/reveal-new-knowledge.png" alt="" loading="lazy" decoding="async" />
+                    </div>
+                  </article>
                 </div>
               </div>
             </div>
@@ -233,7 +199,6 @@
         <a class="chapter-nav-item" href="#expertise" data-chapter="expertise">Expertise</a>
         <a class="chapter-nav-item" href="#projects" data-chapter="projects">Research</a>
         <a class="chapter-nav-item" href="#approach" data-chapter="approach">Approach</a>
-        <a class="chapter-nav-item" href="#innovation" data-chapter="innovation">Innovation</a>
         <a class="chapter-nav-item" href="#about" data-chapter="about">Contact</a>
       </nav>
     </aside>
