@@ -2242,46 +2242,40 @@ body.is-contact-open {
 
   #approach .impact-list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(min-content, 1fr));
+    min-height: 100dvh;
   }
 
-  #approach .impact-row,
-  #approach .impact-row--reverse {
-    display: flex;
-    flex-direction: column;
+  #approach .impact-row {
     min-height: 0;
-  }
-
-  #approach .impact-row + .impact-row {
-    border-top: 0;
-    border-left: 1px solid var(--impact-divider);
-  }
-
-  #approach .impact-media {
-    order: -1;
-    flex: none;
-    height: clamp(120px, 22dvh, 230px);
-  }
-
-  #approach .impact-media::after,
-  #approach .impact-row--reverse .impact-media::after {
-    background: linear-gradient(0deg, var(--impact-bg), transparent 42%);
   }
 
   #approach .impact-copy,
   #approach .impact-row--reverse .impact-copy {
-    flex: 1;
-    justify-content: flex-start;
-    padding: clamp(18px, 2vw, 32px);
+    padding-block: clamp(10px, 1.8vh, 22px);
+  }
+
+  #approach .impact-eyebrow {
+    margin-bottom: clamp(3px, 0.5vh, 7px);
   }
 
   #approach .impact-title {
-    font-size: clamp(1.45rem, 2vw, 2.4rem);
+    font-size: clamp(1.45rem, 2.4vw, 2.4rem);
   }
 
   #approach .impact-description,
   #approach .impact-points {
-    font-size: clamp(0.82rem, 1vw, 1rem);
+    font-size: clamp(0.82rem, 1vw, 1.05rem);
+    line-height: 1.28;
+  }
+
+  #approach .impact-description {
+    margin-top: clamp(3px, 0.5vh, 7px);
+  }
+
+  #approach .impact-points {
+    gap: 0;
+    margin-top: clamp(4px, 0.7vh, 9px);
   }
 }
 
