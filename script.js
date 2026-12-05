@@ -202,7 +202,7 @@ Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
   });
 });
 
-const chapterSections = ["home", "expertise", "projects", "approach"]
+const chapterSections = ["home", "expertise", "projects", "approach", "innovation"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 const dampedScrollMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
