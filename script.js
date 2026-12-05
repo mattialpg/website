@@ -864,7 +864,7 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 
 const updateScrollLinkedReveals = () => {
-  if (dampedScrollMedia.matches) {
+  if (dampedScrollMedia.matches || mobileLayoutMedia.matches) {
     document.querySelectorAll(".section-intro").forEach(clearSectionTitleReveal);
     sectionRevealRecords.forEach((record) => {
       record.content.style.opacity = "1";

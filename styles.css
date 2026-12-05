@@ -11,7 +11,7 @@
   --bgColor-button: oklch(26.323% 0.02319 230.438);
   --borderColor-default: rgba(255, 255, 255, 0.11);
   --borderColor-muted: rgba(255, 255, 255, 0.11);
-  --accentColor-default: oklch(70% 0.05 236.8);
+  --accentColor-default: oklch(70% 0.06 236);
   --accentIcon-filter: brightness(0) saturate(100%) invert(82%) sepia(20%) saturate(1014%) hue-rotate(170deg) brightness(104%) contrast(90%);
   --fgColor-default: #ffffff;
   --fgColor-muted: oklch(80% 0.002 270);
@@ -426,8 +426,13 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
 
 .hero {
   --section-height: 100dvh;
-  background: url("pictures/bg-01.png") center / cover no-repeat;
-  background-position: 20% 40%;
+  background-image:
+    linear-gradient(rgba(8, 42, 88, 0.22), rgba(8, 42, 88, 0.22)),
+    url("pictures/Smoke.png");
+  background-blend-mode: multiply, normal;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 20% 100%;
 }
 
 .hero > .section-content.container {
