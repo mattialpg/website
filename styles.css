@@ -672,19 +672,9 @@ html.is-navigation-scrolling .is-navigation-intermediate .section-reveal-item {
   justify-content: center;
   width: 100%;
   height: calc(100% - var(--projects-title-bar-height));
-  background:
-    radial-gradient(
-      ellipse 70% 65% at 0% 0%,
-      rgba(28, 92, 145, 0.48),
-      transparent 75%
-    ),
-    radial-gradient(
-      ellipse 70% 55% at 90% 110%,
-      rgba(22, 70, 122, 0.38),
-      transparent 80%
-    ),
-    linear-gradient(120deg, #091b2d, #041322 55%, #071a2d);
+  background: var(--bgColor-deepBlue);
   overflow: hidden;
+  border: 1px solid #0a2540;
   border-radius: 8px 8px 0 0;
 }
 
@@ -896,8 +886,9 @@ html.is-navigation-scrolling .is-navigation-intermediate .section-reveal-item {
 .innovation-list {
   --innovation-list-side-margin: clamp(16px, 2vw, 30px);
   position: relative;
-  width: calc(90% - var(--innovation-list-side-margin) - var(--innovation-list-side-margin));
-  margin-inline: var(--innovation-list-side-margin);
+  width: calc(90% - var(--innovation-list-side-margin));
+  margin-left: 0;
+  margin-right: var(--innovation-list-side-margin);
 }
 
 .innovation-list::before {
@@ -919,8 +910,13 @@ html.is-navigation-scrolling .is-navigation-intermediate .section-reveal-item {
   --innovation-heading-gap: 14px;
   position: relative;
   z-index: 1;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
   padding: 16px clamp(20px, 2.5vw, 36px);
-  background: rgba(8, 12, 18, 0.55);
+  border: 1px solid var(--borderColor-default);
+  border-radius: 20px;
+  background: var(--bgColor-deepBlue);
   box-shadow: none;
 }
 
@@ -932,47 +928,46 @@ html.is-navigation-scrolling .is-navigation-intermediate .section-reveal-item {
   gap: 0;
 }
 
-.innovation-card-heading {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--innovation-heading-gap);
+.innovation-card-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.82;
 }
 
-.innovation-card-heading-copy {
-  display: flex;
-  flex-direction: column;
+.innovation-card-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
   min-width: 0;
 }
 
-.innovation-card-heading .innovation-node {
-  flex: 0 0 auto;
-  margin: 0;
-}
-
-.innovation-card-heading-copy > .innovation-card-title {
+.innovation-card-title {
   margin: 0;
   color: var(--fgColor-default);
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-family: var(--title-fontFamily);
+  font-size: clamp(1.45rem, 2vw, 2rem);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.05;
 }
 
-.innovation-card-heading-copy > .innovation-card-subtitle {
-  max-width: 330px;
+.innovation-card-subtitle {
+  max-width: 360px;
   margin: 4px 0 0;
   color: var(--fgColor-muted);
-  font-size: clamp(0.82rem, 1vw, 0.95rem);
-  line-height: 1.35;
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  line-height: 1.25;
 }
 
 .innovation-card-divider {
   display: block;
-  flex: 0 0 2px;
   width: 34px;
-  height: 2px;
-  margin: 12px 0;
-  background: #e9b65a;
+  height: 1px;
+  margin: 14px 0 10px;
+  background: #ffbf3f;
 }
 
 .innovation-card-points {
@@ -981,8 +976,8 @@ html.is-navigation-scrolling .is-navigation-intermediate .section-reveal-item {
   margin: 0;
   padding: 0;
   color: var(--fgColor-default);
-  font-size: clamp(0.82rem, 1vw, 0.95rem);
-  line-height: 1.3;
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  line-height: 1.45;
   list-style: none;
 }
 
@@ -998,7 +993,7 @@ html.is-navigation-scrolling .is-navigation-intermediate .section-reveal-item {
   width: 0.4em;
   height: 0.4em;
   border-radius: 50%;
-  background: #e9b65a;
+  background: #ffbf3f;
   content: "";
 }
 
@@ -1895,18 +1890,18 @@ body.is-contact-open {
   .innovation-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto minmax(420px, 58vh);
     height: 100%;
     min-height: 0;
     justify-content: stretch;
-    row-gap: clamp(60px, 8vh, 100px);
+    row-gap: clamp(20px, 3vh, 32px);
   }
 
   .innovation-intro {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    row-gap: 12px;
+    row-gap: 8px;
     width: 100%;
     min-height: 0;
     margin-left: 0;
@@ -1930,27 +1925,94 @@ body.is-contact-open {
   }
 
   .innovation-list {
+    --innovation-list-side-margin: 30px;
     grid-row: 2;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: clamp(24px, 3vw, 48px);
-    width: calc(100% - var(--innovation-list-side-margin) - var(--innovation-list-side-margin));
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: calc(100% - var(--innovation-list-side-margin));
+    margin-left: 0;
+    margin-right: var(--innovation-list-side-margin);
     margin-top: 25px;
   }
 
   .innovation-row {
     position: relative;
     min-width: 0;
-    min-height: clamp(220px, 28vh, 300px);
+    min-height: 0;
     padding: 0;
   }
 
+  .innovation-row--academia {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .innovation-row--industry {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .innovation-row--consortia {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
   .innovation-row > .card {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+    position: relative;
     width: 100%;
     height: 100%;
+    padding: clamp(18px, 2.2vw, 32px);
+  }
+
+  .innovation-row--academia > .card {
+    align-items: flex-start;
+    padding: clamp(28px, 3.4vw, 54px);
+  }
+
+  .innovation-row--academia .innovation-card-copy {
+    max-width: 58%;
+    align-self: flex-start;
+  }
+
+  .innovation-row--academia .innovation-card-art {
+    object-position: center;
+  }
+
+  .innovation-row--consortia .innovation-card-art {
+    object-position: 72% center;
+  }
+
+  .innovation-row--industry > .card::after,
+  .innovation-row--academia > .card::after,
+  .innovation-row--consortia > .card::after {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(90deg, rgba(5, 14, 22, 0.94), rgba(5, 14, 22, 0.58) 56%, rgba(5, 14, 22, 0.12));
+    content: "";
+    pointer-events: none;
+  }
+
+  .innovation-row--industry .innovation-card-copy,
+  .innovation-row--consortia .innovation-card-copy {
+    max-width: 72%;
+  }
+
+  .innovation-row--industry .innovation-card-title,
+  .innovation-row--consortia .innovation-card-title {
+    font-size: clamp(1.25rem, 1.65vw, 1.8rem);
+  }
+
+  .innovation-row--industry .innovation-card-subtitle,
+  .innovation-row--consortia .innovation-card-subtitle {
+    font-size: clamp(0.78rem, 0.9vw, 0.92rem);
+  }
+
+  .innovation-row--industry .innovation-card-points,
+  .innovation-row--consortia .innovation-card-points {
+    font-size: clamp(0.76rem, 0.88vw, 0.9rem);
   }
 
   .innovation-node {

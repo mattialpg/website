@@ -198,7 +198,9 @@ body {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    width: calc(100% - var(--innovation-list-side-margin) - var(--innovation-list-side-margin));
+    width: calc(100% - var(--innovation-list-side-margin));
+    margin-left: 0;
+    margin-right: var(--innovation-list-side-margin);
     margin-top: 0;
   }
 
@@ -208,7 +210,56 @@ body {
 
 .innovation-row > .card {
     --innovation-icon-size: 48px;
+    min-height: 270px;
     height: auto;
+  }
+
+.innovation-row--academia > .card {
+    min-height: 390px;
+  }
+
+.innovation-row--academia .innovation-card-copy {
+    max-width: min(78%, 360px);
+    align-self: center;
+  }
+
+.innovation-row--industry .innovation-card-copy,
+.innovation-row--consortia .innovation-card-copy {
+    max-width: 76%;
+  }
+
+.innovation-row--academia > .card::after,
+.innovation-row--industry > .card::after,
+.innovation-row--consortia > .card::after {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(90deg, rgba(5, 14, 22, 0.94), rgba(5, 14, 22, 0.62) 62%, rgba(5, 14, 22, 0.16));
+    content: "";
+    pointer-events: none;
+  }
+
+.innovation-row--academia > .card {
+    padding: 30px clamp(22px, 6vw, 36px);
+  }
+
+.innovation-row--industry > .card,
+.innovation-row--consortia > .card {
+    padding: 22px clamp(18px, 5vw, 28px);
+  }
+
+.innovation-card-title {
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+  }
+
+.innovation-row--industry .innovation-card-title,
+.innovation-row--consortia .innovation-card-title {
+    font-size: clamp(1.1rem, 3.7vw, 1.35rem);
+  }
+
+.innovation-card-subtitle,
+.innovation-card-points {
+    font-size: 0.9rem;
   }
 
 .innovation-node {
