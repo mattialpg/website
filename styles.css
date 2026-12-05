@@ -2236,7 +2236,52 @@ body.is-contact-open {
 
 @media (min-width: 980px) and (min-height: 600px) {
   #approach.impact-section {
-    padding-block: clamp(16px, 3vh, 40px);
+    min-height: 100dvh;
+    padding-block: 0;
+  }
+
+  #approach .impact-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #approach .impact-row,
+  #approach .impact-row--reverse {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #approach .impact-row + .impact-row {
+    border-top: 0;
+    border-left: 1px solid var(--impact-divider);
+  }
+
+  #approach .impact-media {
+    order: -1;
+    flex: none;
+    height: clamp(120px, 22dvh, 230px);
+  }
+
+  #approach .impact-media::after,
+  #approach .impact-row--reverse .impact-media::after {
+    background: linear-gradient(0deg, var(--impact-bg), transparent 42%);
+  }
+
+  #approach .impact-copy,
+  #approach .impact-row--reverse .impact-copy {
+    flex: 1;
+    justify-content: flex-start;
+    padding: clamp(18px, 2vw, 32px);
+  }
+
+  #approach .impact-title {
+    font-size: clamp(1.45rem, 2vw, 2.4rem);
+  }
+
+  #approach .impact-description,
+  #approach .impact-points {
+    font-size: clamp(0.82rem, 1vw, 1rem);
   }
 }
 
