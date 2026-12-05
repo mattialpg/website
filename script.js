@@ -154,6 +154,9 @@ contactForm?.addEventListener("submit", (event) => {
 
 const chapterNavItems = [...document.querySelectorAll("[data-chapter]")];
 const sectionRevealConfig = {
+  home: {
+    contentSelector: ".hero-content"
+  },
   expertise: {
     contentSelector: ".section-body",
     itemSelector: ".expertise-item"
@@ -165,25 +168,26 @@ const sectionRevealConfig = {
   approach: {
     contentSelector: ".impact-list",
     itemSelector: ".impact-row"
+  },
+  innovation: {
+    contentSelector: ".innovation-list",
+    itemSelector: ".innovation-row"
   }
 };
 
 const sectionRevealDefaults = {
   titleStart: 0.25,
-  titleEnd: 1,
-  contentStart: 0.75,
-  contentEnd: 1
+  titleEnd: 1
 };
 
 const sectionRevealRecords = new Map();
 
 Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
   const section = document.getElementById(sectionId);
-  const layout = section?.querySelector(".section-layout");
   const content = config.contentSelector
     ? section?.querySelector(config.contentSelector)
     : null;
-  if (!layout || !content) return;
+  if (!content) return;
 
   content.classList.add("section-reveal-content");
 
@@ -195,10 +199,7 @@ Object.entries(sectionRevealConfig).forEach(([sectionId, config]) => {
 
   sectionRevealRecords.set(section, {
     section,
-    layout,
-    content,
-    wasIntersecting: false,
-    pendingNavigationReveal: false
+    content
   });
 });
 
@@ -314,12 +315,9 @@ const scrollToElement = (
   if (lenis) {
     lenis.resize?.();
     const distance = Math.abs(targetTop - window.scrollY);
-    const profile = targetTop >= window.scrollY
-      ? { speed: 1800, minimum: 0.25, maximum: 0.7 }
-      : { speed: 300, minimum: 0.8, maximum: 1.8 };
     const navigationDuration = duration ?? Math.min(
-      profile.maximum,
-      Math.max(profile.minimum, distance / profile.speed)
+      0.7,
+      Math.max(0.25, distance / 1800)
     );
     lenis.scrollTo(targetTop, {
       immediate,
@@ -833,97 +831,28 @@ const getSectionProgress = (
   const rect = section.getBoundingClientRect();
   const headerHeight = header?.offsetHeight || 0;
   const revealTravel = Math.max(1, window.innerHeight - headerHeight);
-  const rawProgress = clampProgress(
-    (window.innerHeight - rect.top) / revealTravel
-  );
+  const entryProgress = (window.innerHeight - rect.top) / revealTravel;
+  const exitProgress = (rect.bottom - headerHeight) / revealTravel;
+  const rawProgress = clampProgress(Math.min(entryProgress, exitProgress));
 
   return remapProgress(rawProgress, start, end);
 };
 
 const getRevealOpacity = (progress) => {
   const revealProgress = clampProgress(progress);
-  const easedProgress = revealProgress ** 2.6;
-  return 0.02 + easedProgress * 0.98;
+  return revealProgress ** 2.6;
 };
 
 const applySectionTitleReveal = (element, progress) => {
   if (!element) return getRevealOpacity(progress);
 
   const revealOpacity = getRevealOpacity(progress);
-  const section = element.closest(".section");
-  element.style.opacity = section?.classList.contains("is-content-scroll-linked")
-    ? "1"
-    : String(revealOpacity);
+  element.style.opacity = String(revealOpacity);
   element.style.transform = "none";
   element.style.color = "var(--fgColor-default)";
   return revealOpacity;
 };
 
-const triggerSectionContentReveal = (section) => {
-  const record = sectionRevealRecords.get(section);
-  if (!record) return;
-
-  section.classList.remove("is-content-scroll-linked", "is-content-visible", "is-content-scroll-triggered");
-  record.layout.style.removeProperty("opacity");
-  record.content.style.removeProperty("opacity");
-  // Commit the reset before restarting every descendant animation.
-  void record.content.offsetWidth;
-  section.classList.add("is-content-visible", "is-content-scroll-triggered");
-};
-
-const setSectionContentScrollProgress = (section, progress) => {
-  const record = sectionRevealRecords.get(section);
-  if (!record) return;
-
-  section.classList.remove("is-content-visible", "is-content-scroll-triggered");
-  section.classList.add("is-content-scroll-linked");
-  record.layout.style.opacity = String(getRevealOpacity(progress));
-  record.content.style.removeProperty("opacity");
-};
-
-const resetSectionContentState = (section, pendingNavigationReveal = false) => {
-  const record = sectionRevealRecords.get(section);
-  if (!record) return;
-
-  section.classList.remove(
-    "is-content-visible",
-    "is-content-scroll-linked",
-    "is-content-scroll-triggered"
-  );
-  record.layout.style.removeProperty("opacity");
-  record.content.style.removeProperty("opacity");
-  record.content.style.removeProperty("transform");
-  record.content.querySelectorAll(".section-reveal-item").forEach((item) => {
-    item.style.removeProperty("opacity");
-    item.style.removeProperty("transform");
-  });
-  record.wasIntersecting = false;
-  record.pendingNavigationReveal = pendingNavigationReveal;
-};
-
-const requestSectionContentReplay = (section) => {
-  const record = sectionRevealRecords.get(section);
-  if (!record) return;
-
-  resetSectionContentState(section, true);
-  const rect = section.getBoundingClientRect();
-  const headerHeight = header?.offsetHeight || 0;
-  const isVisible = rect.bottom > headerHeight && rect.top < window.innerHeight;
-  if (isVisible) {
-    const progress = getSectionProgress(
-      section,
-      sectionRevealDefaults.contentStart,
-      sectionRevealDefaults.contentEnd
-    );
-    if (progress > 0) {
-      record.pendingNavigationReveal = false;
-      triggerSectionContentReveal(section);
-    }
-  }
-};
-
-let previousScrollPosition = window.scrollY;
-let scrollDirection = "down";
 let expertiseHoverScrollTimer = null;
 
 window.addEventListener("scroll", () => {
@@ -934,118 +863,42 @@ window.addEventListener("scroll", () => {
   }, 150);
 }, { passive: true });
 
-const updateSectionContentLifecycle = (onlySection = null) => {
-  const currentScrollPosition = window.scrollY;
-  if (currentScrollPosition > previousScrollPosition + 0.5) scrollDirection = "down";
-  if (currentScrollPosition < previousScrollPosition - 0.5) scrollDirection = "up";
-
-  const viewportTop = header?.offsetHeight || 0;
-  const viewportBottom = window.innerHeight;
-  const navigationActive = document.documentElement.classList.contains(
-    "is-navigation-scrolling"
-  );
-
-  const records = onlySection
-    ? [sectionRevealRecords.get(onlySection)].filter(Boolean)
-    : [...sectionRevealRecords.values()];
-
-  records.forEach((record) => {
-    const rect = record.section.getBoundingClientRect();
-    const isIntersecting = rect.bottom > viewportTop && rect.top < viewportBottom;
-    const enteredAfterExit = isIntersecting && !record.wasIntersecting;
-
-    if (
-      !isIntersecting &&
-      record.wasIntersecting
-    ) {
-      resetSectionContentState(record.section);
-    }
-
-    if (!isIntersecting) {
-      record.wasIntersecting = false;
-      return;
-    }
-
-    if (record.pendingNavigationReveal) {
-      const contentProgress = getSectionProgress(
-        record.section,
-        sectionRevealDefaults.contentStart,
-        sectionRevealDefaults.contentEnd
-      );
-      if (contentProgress > 0) {
-        record.pendingNavigationReveal = false;
-        triggerSectionContentReveal(record.section);
-      }
-    } else if (enteredAfterExit && scrollDirection === "down") {
-      resetSectionContentState(record.section);
-      const contentProgress = getSectionProgress(
-        record.section,
-        sectionRevealDefaults.contentStart,
-        sectionRevealDefaults.contentEnd
-      );
-      if (contentProgress > 0) triggerSectionContentReveal(record.section);
-    } else if (
-      scrollDirection === "up" &&
-      !navigationActive &&
-      previousScrollPosition - currentScrollPosition >= 48
-    ) {
-      setSectionContentScrollProgress(record.section, getSectionProgress(record.section));
-    } else if (record.section.classList.contains("is-content-scroll-linked")) {
-      setSectionContentScrollProgress(record.section, getSectionProgress(record.section));
-    } else if (!record.section.classList.contains("is-content-visible")) {
-      const contentProgress = getSectionProgress(
-        record.section,
-        sectionRevealDefaults.contentStart,
-        sectionRevealDefaults.contentEnd
-      );
-      if (contentProgress > 0) triggerSectionContentReveal(record.section);
-    }
-
-    record.wasIntersecting = true;
-  });
-
-  previousScrollPosition = currentScrollPosition;
-};
-
 const updateScrollLinkedReveals = () => {
-  if (dampedScrollMedia.matches || !desktopLayoutMedia.matches) {
+  if (dampedScrollMedia.matches) {
     document.querySelectorAll(".section-intro").forEach(clearSectionTitleReveal);
     sectionRevealRecords.forEach((record) => {
-      const alreadyVisible = record.section.classList.contains("is-content-visible") &&
-        !record.section.classList.contains("is-content-scroll-linked") &&
-        !record.section.classList.contains("is-content-scroll-triggered");
-      if (alreadyVisible) return;
-
-      record.section.classList.remove("is-content-scroll-linked", "is-content-scroll-triggered");
-      record.section.classList.add("is-content-visible");
-      record.layout.style.removeProperty("opacity");
-      record.content.style.removeProperty("opacity");
-      record.content.style.removeProperty("transform");
-      record.wasIntersecting = true;
-      record.pendingNavigationReveal = false;
+      record.content.style.opacity = "1";
+      record.content.style.transform = "none";
+      record.content.querySelectorAll(".section-reveal-item").forEach((item) => {
+        item.style.opacity = "1";
+        item.style.transform = "none";
+      });
     });
-    previousScrollPosition = window.scrollY;
     return;
   }
 
   const renderTimeline = (section, title) => {
     if (!section) return;
 
-    const titleProgress = getSectionProgress(section);
-
-    applySectionTitleReveal(title, titleProgress);
+    const progress = getSectionProgress(section);
+    const opacity = getRevealOpacity(progress);
+    applySectionTitleReveal(title, progress);
+    const record = sectionRevealRecords.get(section);
+    if (!record) return;
+    record.content.style.opacity = String(opacity);
+    record.content.style.transform = "none";
+    record.content.querySelectorAll(".section-reveal-item").forEach((item) => {
+      item.style.opacity = "1";
+      item.style.transform = "none";
+    });
   };
 
-  const navigationActive = document.documentElement.classList.contains("is-navigation-scrolling");
-  updateSectionContentLifecycle(navigationActive ? navigationTargetSection : null);
-  const titles = navigationActive
-    ? [...document.querySelectorAll(".section-intro")].filter(
-        (title) => title.closest(".section") === navigationTargetSection
-      )
-    : [...document.querySelectorAll(".section-intro")];
-
-  titles.forEach((title) => {
-    renderTimeline(title.closest(".section"), title);
+  const sections = new Set([
+    ...[...document.querySelectorAll(".section-intro")].map((title) => title.closest(".section")),
+    ...sectionRevealRecords.keys()
+  ]);
+  sections.forEach((section) => {
+    renderTimeline(section, section.querySelector(".section-intro"));
   });
 
 };
@@ -1189,23 +1042,12 @@ const navigateToHash = (href, immediate = false, updateHistory = false) => {
 
   const target = resolveHashTarget(href);
   if (!target) return;
-  sectionRevealRecords.forEach((record) => { record.pendingNavigationReveal = false; });
 
   const activeId = href === "#about"
     ? "about"
     : href.slice(1);
 
   const targetSection = target.closest(".section");
-  const viewportCenter = window.innerHeight / 2;
-  const sourceSection = chapterSections.find((section) => {
-    const rect = section.getBoundingClientRect();
-    return rect.top <= viewportCenter && rect.bottom >= viewportCenter;
-  });
-  const isHeroToExpertise = sourceSection?.id === "home" && activeId === "expertise";
-  if (targetSection && sectionRevealRecords.has(targetSection)) {
-    requestSectionContentReplay(targetSection);
-  }
-
   setActiveChapter(activeId);
 
   if (navigationCompletionTimer !== null) {
@@ -1232,8 +1074,7 @@ const navigateToHash = (href, immediate = false, updateHistory = false) => {
 
   if (!immediate) {
     document.documentElement.classList.add("is-navigation-scrolling");
-    // The hero transition lasts longer than ordinary chapter navigation.
-    navigationCompletionTimer = window.setTimeout(navigationComplete, isHeroToExpertise ? 3100 : 2200);
+    navigationCompletionTimer = window.setTimeout(navigationComplete, 2200);
   } else {
     document.documentElement.classList.remove("is-navigation-scrolling");
     clearNavigationIntermediateSections();
@@ -1244,7 +1085,7 @@ const navigateToHash = (href, immediate = false, updateHistory = false) => {
     target,
     0,
     immediate,
-    isHeroToExpertise ? 2.7 : null,
+    null,
     immediate ? null : navigationComplete
   );
 
@@ -1369,7 +1210,6 @@ const cancelNavigationScroll = () => {
   window.clearTimeout(navigationCompletionTimer);
   navigationCompletionTimer = null;
   navigationTargetSection = null;
-  sectionRevealRecords.forEach((record) => { record.pendingNavigationReveal = false; });
   clearNavigationIntermediateSections();
   document.documentElement.classList.remove("is-navigation-scrolling");
   lenis?.scrollTo(window.scrollY, { immediate: true });
