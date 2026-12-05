@@ -1,0 +1,23 @@
+LIGHTING, EXPOSURE AND SHADOWS
+
+Use the attached original portfolio image as the exposure and lighting reference for every subject.
+Match the relative brightness of four visible elements: exposed upper surfaces, front-facing folds, sheltered recesses and out-of-focus material behind the subject.
+Preserve these relationships when the subject or camera angle changes.
+
+Illuminate the scene with a broad, soft source above and to camera right.
+Let its light cover the upper-facing planes of the main structure and continue across exposed material behind it.
+On a raised fold, the pale silver-grey highlight should occupy a patch of surface, grading smoothly through blue-grey into slate as the fold turns away.
+Reserve small bright glints for a few moist convexities. Keep silhouette highlights intermittent.
+
+Provide enough diffuse fill from the camera side for the front-facing molecular surface to retain its slate-grey colour and readable relief.
+Group the shadows according to the large folds of the structure. Within each fold, keep the shading between neighbouring molecular lobes subtle.
+Let deep shadows develop beneath substantial overhangs and at the deepest points of occlusion. At a pocket entrance, retain visible sidewalls and a gradual transition into depth.
+Confine near-black values to the most sheltered recesses.
+
+Set background brightness according to what occupies the space. Open aqueous space is deep petroleum navy.
+Out-of-focus molecular surfaces and membrane lipids still catch the broad overhead light and remain visibly silver-grey, with softer edges and lower contrast as they recede.
+Where a membrane crosses the frame, carry this soft illumination across both sides of the subject. Keep any upper-right shaft of light faint and diffuse.
+
+Render amber as a translucent material with a bright local highlight and a short, soft reflection on the immediately adjacent surface.
+The brightest cool surfaces should retain texture, the broad midtones should remain legible and the deepest shadows should occupy only a small fraction of the molecular surface.
+Keep exposure consistent across the rest of the scene.

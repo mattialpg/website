@@ -4,7 +4,7 @@
   --layout-maxWidth: 1500px;
   --page-gutter: clamp(16px, 3vw, 60px);
 
-  --bgColor-default: oklch(20% 0.01359 233.641);
+  --bgColor-default: oklch(21% 0.009 233);
   --bgColor-inset: oklch(24% 0.00909 240.653);
   --bgColor-card: oklch(30% 0.025 230);
   --bgColor-button: oklch(26.323% 0.02319 230.438);
@@ -586,21 +586,6 @@ html.is-navigation-scrolling .is-navigation-intermediate .section-reveal-item {
   mask-repeat: no-repeat;
   mask-size: 100% 100%;
 }
-
-.expertise-media {
-  transition: transform 700ms ease;
-  will-change: transform;
-}
-
-.expertise-item:hover .expertise-media {
-  transform: scale(1.05);
-}
-
-html.is-page-scrolling .expertise-item:hover .expertise-media {
-  transform: none;
-  transition: none;
-}
-
 
 /* ===== Projects ===== */
 
@@ -1760,7 +1745,7 @@ body.is-contact-open {
     width: 100%;
     height: auto;
     min-width: 0;
-    padding: 13px 24px 30px;
+    padding: 13px 24px 20px;
   }
 
   .expertise .expertise-item-copy {
@@ -1933,14 +1918,14 @@ body.is-contact-open {
     height: 100%;
     min-height: 0;
     justify-content: stretch;
-    row-gap: clamp(32px, 4vh, 60px);
+    row-gap: clamp(60px, 8vh, 100px);
   }
 
   .innovation-intro {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    row-gap: 0;
+    row-gap: 12px;
     width: 100%;
     min-height: 0;
     margin-left: 30px;
@@ -2009,7 +1994,7 @@ body.is-contact-open {
     aspect-ratio: 1;
     margin: 0;
     place-items: center;
-    border: 1.8px solid var(--accentColor-default);
+    border: 1.8px solid #0a2540;
     border-radius: 50%;
     background: transparent;
   }
@@ -2046,7 +2031,7 @@ body.is-contact-open {
     display: flex;
     align-items: center;
     min-height: 246px;
-    margin-top: 0;
+    margin-top: 24px;
     padding: 0;
     overflow: hidden;
     border: 1px solid var(--borderColor-default);

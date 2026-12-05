@@ -221,7 +221,7 @@ body {
     height: 72px;
     margin: 0 0 16px;
     place-items: center;
-    border: 1px solid var(--fgColor-default);
+    border: 1px solid #0a2540;
     border-radius: 50%;
     background: transparent;
   }
