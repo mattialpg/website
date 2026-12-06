@@ -171,7 +171,7 @@ const sectionRevealConfig = {
     itemSelector: ".impact-row"
   },
   innovation: {
-    contentSelector: ".innovation-list",
+    contentSelector: ".partner-grid",
     itemSelector: ".innovation-row"
   }
 };

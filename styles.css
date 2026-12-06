@@ -472,7 +472,8 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
 
 /* ===== Expertise ===== */
 
-.expertise-layout > .section-intro {
+.expertise-layout > .section-intro,
+.innovation-layout > .section-intro {
   min-width: 0;
   width: auto;
   margin: 0;
@@ -492,9 +493,11 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
   max-width: 100%;
   overflow-wrap: normal;
   text-align: left;
+  margin-right: 120px;
 }
 
-.expertise-subheading.section-lede {
+.expertise-subheading.section-lede,
+.innovation-subheading.section-lede {
   line-height: 140%;
 }
 
@@ -824,20 +827,15 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
   align-items: center;
 }
 
-.innovation-layout > .section-intro {
-  flex: 0 0 40%;
-  width: auto;
-}
-
-.innovation-list {
-  --innovation-list-side-margin: clamp(16px, 2vw, 30px);
+.partner-grid {
+  --partner-grid-side-margin: clamp(16px, 2vw, 30px);
   position: relative;
-  width: calc(90% - var(--innovation-list-side-margin));
+  width: calc(90% - var(--partner-grid-side-margin));
   margin-left: 0;
-  margin-right: var(--innovation-list-side-margin);
+  margin-right: var(--partner-grid-side-margin);
 }
 
-.innovation-list::before {
+.partner-grid::before {
   display: none;
 }
 
@@ -896,10 +894,6 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
   color: var(--fgColor-muted);
   font-size: 1rem;
   line-height: 1.25;
-}
-
-.innovation-subheading.section-lede {
-  margin-top: 8px;
 }
 
 .innovation-card-divider {
@@ -1586,16 +1580,18 @@ main .impact-points {
   main > .section > .section-content.container {
     width: min(
       var(--layout-maxWidth),
-      calc(100% - var(--page-gutter) - var(--navigationRail-width) - var(--navigationRail-gap))
+      calc(100% - 2 * var(--page-gutter))
     );
-    margin-left: auto;
-    margin-right: calc(var(--navigationRail-width) + var(--navigationRail-gap));
+    margin-inline: auto;
   }
 
   main > .hero > .section-content.container {
-    width: calc(100% - clamp(16px, 4vw, 120px) - var(--navigationRail-width) - var(--navigationRail-gap));
+    width: min(
+      var(--layout-maxWidth),
+      calc(100% - 2 * var(--page-gutter))
+    );
     max-width: none;
-    margin-left: clamp(16px, 4vw, 120px);
+    margin-inline: auto;
   }
 }
 
@@ -1626,7 +1622,8 @@ main .impact-points {
   }
 
   .expertise-layout > .section-intro,
-  .approach-layout > .section-intro {
+  .approach-layout > .section-intro,
+  .innovation-layout > .section-intro {
     display: grid;
     grid-template-columns: minmax(0, 0.5fr) minmax(0, 0.5fr);
     align-items: end;
@@ -1635,7 +1632,8 @@ main .impact-points {
   }
 
   .expertise-layout > .section-intro .expertise-heading,
-  .approach-layout > .section-intro .approach-heading {
+  .approach-layout > .section-intro .approach-heading,
+  .innovation-layout > .section-intro .innovation-heading {
     grid-column: 1;
     grid-row: 2;
     margin-left: 30px;
@@ -1643,7 +1641,8 @@ main .impact-points {
   }
 
   .expertise-layout > .section-intro .expertise-subheading,
-  .approach-layout > .section-intro .approach-subheading {
+  .approach-layout > .section-intro .approach-subheading,
+  .innovation-layout > .section-intro .innovation-subheading {
     display: flex;
     align-items: center;
     grid-column: 2;
@@ -1889,19 +1888,15 @@ main .impact-points {
   }
 
   .innovation-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    row-gap: 8px;
     width: 100%;
     min-height: 0;
-    margin-left: 0;
     text-align: left;
   }
 
   .innovation-layout > .section-intro {
     grid-row: 1;
     width: 100%;
+    margin-bottom: 0;
   }
 
   .innovation-intro .innovation-heading {
@@ -1915,17 +1910,16 @@ main .impact-points {
     text-align: left;
   }
 
-  .innovation-list {
-    --innovation-list-side-margin: 30px;
+  .partner-grid {
+    --partner-grid-side-margin: 30px;
     grid-row: 2;
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     grid-template-rows: repeat(2, minmax(min-content, 1fr));
     gap: clamp(4px, 1vh, 10px);
-    width: calc(100% - var(--innovation-list-side-margin));
+    width: calc(100% - var(--partner-grid-side-margin));
     margin-left: 0;
-    margin-right: var(--innovation-list-side-margin);
-    margin-top: 25px;
+    margin-right: var(--partner-grid-side-margin);
   }
 
   .innovation-row {
@@ -2422,6 +2416,10 @@ main .impact-points {
   }
 
   #approach .impact-media::after {
+    background: linear-gradient(180deg, var(--impact-bg), transparent 25%);
+  }
+
+  #approach .impact-row:last-child .impact-media::after {
     background: linear-gradient(180deg, var(--impact-bg), transparent 25%);
   }
 }

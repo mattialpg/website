@@ -137,10 +137,6 @@ main > .hero {
     display: block;
   }
 
-.innovation-layout > .section-intro {
-    width: 100%;
-  }
-
 .section-reveal-content {
     opacity: 1;
     transform: none;
@@ -163,27 +159,22 @@ main > .hero {
 
 .innovation-heading {
     max-width: none;
-    margin: 0;
     text-align: left;
   }
 
 .innovation-subheading {
-    margin: 8px 0 0;
+    margin: 20px 0 0;
     text-align: left;
   }
 
 .innovation-layout > .section-intro {
-    margin-bottom: 0;
+    margin-bottom: 48px;
   }
 
-.innovation-layout > .innovation-list {
-    margin-top: 36px;
-  }
-
-.innovation-list {
+.partner-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 10px;
     width: 100%;
     margin-inline: 0;
     margin-top: 0;
@@ -439,8 +430,13 @@ main > .hero {
 }
 
 @media (min-width: 681px) and (max-width: 979px) {
+  .expertise-layout > .section-intro .expertise-heading {
+    width: 100%;
+    max-width: none;
+  }
+
   .expertise-layout > .section-intro .expertise-subheading {
-    max-width: 350px;
+    max-width: none;
     margin: 20px 0 0;
   }
 
@@ -462,7 +458,8 @@ main > .hero {
 .expertise .expertise-item {
   --card-gradient-midpoint: 62%;
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   min-height: 320px;
   height: auto;
   max-width: none;
@@ -508,6 +505,7 @@ main > .hero {
   position: relative;
   z-index: 2;
   display: grid;
+  flex: 1;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto 1fr;
   align-content: start;
@@ -534,11 +532,11 @@ main > .hero {
 
 .expertise .expertise-item p {
   font-size: var(--cardSubtitle-fontSize);
-  margin: 12px 0 0;
+  margin: 12px 0 20px;
 }
 
 .expertise-tags {
-  align-self: center;
+  align-self: end;
   margin-top: 0;
   gap: 4px;
 }
@@ -594,6 +592,10 @@ main > .hero {
     margin-bottom: 28px;
   }
 
+  .innovation-layout > .section-intro {
+    margin-bottom: 28px;
+  }
+
   .expertise-layout > .section-intro .expertise-subheading {
     max-width: 34rem;
   }
@@ -603,8 +605,8 @@ main > .hero {
     gap: 14px;
   }
 
-  .innovation-list {
-    gap: 14px;
+  .partner-grid {
+    gap: 10px;
   }
 
   .expertise .expertise-item-content {
@@ -662,7 +664,7 @@ main > .hero {
   }
 
 .innovation-layout > .section-intro,
-.innovation-layout > .innovation-list {
+.innovation-layout > .partner-grid {
     text-align: left;
   }
 
@@ -754,7 +756,7 @@ main > .hero {
   }
 
   .expertise-grid > .expertise-item,
-  .innovation-list > .innovation-row {
+  .partner-grid > .innovation-row {
     width: 100%;
     max-width: none;
   }
