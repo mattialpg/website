@@ -75,7 +75,7 @@ body {
 /* ===== Mobile hero ===== */
 
 main > .hero {
-    --hero-bottom-spacing: 20dvh;
+    --hero-bottom-spacing: 20svh;
     padding-block-end: var(--hero-bottom-spacing);
     background-attachment: scroll;
     background-position: 20% 100%;
@@ -128,7 +128,7 @@ main > .hero {
   }
 
 .expertise-subheading.section-lede {
-    font-size: var(--mobileSubtitle-fontSize);
+    font-size: var(--sectionSubheading-fontSize);
   }
 
 /* ===== Mobile innovation ===== */
@@ -168,7 +168,7 @@ main > .hero {
   }
 
 .innovation-subheading {
-    margin: 20px 0 0;
+    margin: 8px 0 0;
     text-align: left;
   }
 
@@ -193,21 +193,21 @@ main > .hero {
     padding: 0;
   }
 
-.innovation-row > .card {
+.innovation-row {
     --card-gradient-midpoint: 62%;
     min-height: 270px;
     height: auto;
     padding: 22px clamp(18px, 5vw, 28px);
   }
 
-.innovation-row > .card .innovation-card-copy {
+.innovation-row .innovation-card-copy {
     max-width: 76%;
     align-self: flex-start;
   }
 
-.innovation-row--academia > .card::after,
-.innovation-row--industry > .card::after,
-.innovation-row--consortia > .card::after {
+.innovation-row--academia::after,
+.innovation-row--industry::after,
+.innovation-row--consortia::after {
     position: absolute;
     inset: 0;
     z-index: 0;
@@ -232,11 +232,11 @@ main > .hero {
     font-size: var(--body-fontSize);
   }
 
-.innovation-row > .card h3 {
+.innovation-row h3 {
     margin: 0 0 8px;
   }
 
-.innovation-row > .card p {
+.innovation-row p {
     max-width: 34rem;
   }
 
@@ -262,7 +262,8 @@ main > .hero {
 .projects-rail {
     height: auto;
     min-height: 0;
-    padding-block-end: 12px;
+    margin-top: 36px;
+    margin-bottom: 12px;
     overflow-x: auto;
     overflow-y: visible;
     border-radius: 0;
@@ -282,10 +283,10 @@ main > .hero {
   }
 
 .projects-slide {
-    flex: 0 0 min(78vw, 360px);
-    width: min(78vw, 360px);
-    min-width: min(78vw, 360px);
-    max-width: min(78vw, 360px);
+    flex: 0 0 calc((100vw - 2 * var(--page-gutter) - 16px) * 0.8);
+    width: calc((100vw - 2 * var(--page-gutter) - 16px) * 0.8);
+    min-width: calc((100vw - 2 * var(--page-gutter) - 16px) * 0.8);
+    max-width: calc((100vw - 2 * var(--page-gutter) - 16px) * 0.8);
     display: flex;
     flex-direction: column;
     height: auto;
@@ -302,16 +303,17 @@ main > .hero {
     max-height: 100%;
     object-position: center;
     object-fit: contain;
+    margin: 0;
   }
 
 .projects-slide-image {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    height: clamp(160px, 48vw, 210px);
-    flex: 0 0 clamp(160px, 48vw, 210px);
-    padding-inline: 12px;
+    width: auto;
+    height: clamp(230px, 26vw, 320px);
+    flex: 0 0 clamp(230px, 26vw, 320px);
+    margin: 12px;
     border: 0;
     border-radius: 0;
   }
@@ -328,12 +330,11 @@ main > .hero {
     left: auto;
     display: grid;
     place-items: center stretch;
-    width: 100%;
+    width: auto;
     height: auto;
-    min-height: 108px;
+    min-height: 96px;
     flex: none;
-    margin-top: 0;
-    padding-inline: 12px;
+    margin: 0 20px;
     line-height: 1.3;
     color: var(--fgColor-default);
     opacity: 1;
@@ -464,6 +465,7 @@ main > .hero {
   display: block;
   min-height: 320px;
   height: auto;
+  max-width: none;
   padding: 0;
   overflow: hidden;
   border-radius: var(--mobile-card-radius);
@@ -505,10 +507,10 @@ main > .hero {
 .expertise .expertise-item-content {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
   width: 78%;
   min-height: 320px;
   height: auto;
@@ -518,7 +520,7 @@ main > .hero {
 }
 
 .expertise .expertise-item-copy {
-  width: 100%;
+  display: contents;
 }
 
 .expertise .expertise-item h3 {
@@ -536,7 +538,8 @@ main > .hero {
 }
 
 .expertise-tags {
-  margin-top: 14px;
+  align-self: center;
+  margin-top: 0;
   gap: 4px;
 }
 
@@ -751,7 +754,7 @@ main > .hero {
   }
 
   .expertise-grid > .expertise-item,
-  .innovation-list > .innovation-row > .card {
+  .innovation-list > .innovation-row {
     width: 100%;
     max-width: none;
   }
