@@ -626,6 +626,7 @@ body {
 
 .expertise-tags {
   margin-top: 14px;
+  gap: 4px;
 }
 
 .expertise-tags .expertise-tag {
@@ -978,4 +979,34 @@ body {
     margin: 0;
   }
 
+}
+
+/* ----- Mobile type scale ----- */
+@media (max-width: 979px) {
+  .hero-subheading,
+  .subtitle,
+  .section-lede,
+  .card-subtitle,
+  .innovation-card-subtitle,
+  .contact-panel-description {
+    font-size: 1.1rem;
+  }
+
+  p:not(.hero-subheading):not(.subtitle):not(.section-lede):not(.card-subtitle):not(.innovation-card-subtitle):not(.contact-panel-description),
+  li,
+  .expertise-tag,
+  .footer-company-address,
+  .footer-bottom-panel > a,
+  .footer-legal,
+  .contact-panel-eyebrow,
+  .contact-panel-email,
+  .contact-field label,
+  .contact-field input,
+  .contact-field textarea,
+  .contact-submit,
+  .contact-form-status,
+  .chapter-nav-item,
+  .header-chapters a {
+    font-size: 1rem;
+  }
 }
