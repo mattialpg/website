@@ -39,8 +39,21 @@ body {
   }
 
 .header {
+    position: fixed;
+    inset-inline: 0;
     background: var(--bgColor-default);
+    transform: translate3d(0, 0, 0);
   }
+
+.header.is-scroll-hidden:not(:has(:focus-visible)) {
+    transform: translate3d(0, -100%, 0);
+  }
+
+@media (prefers-reduced-motion: no-preference) {
+  .header {
+    transition: transform 220ms ease;
+  }
+}
 
 .site-plasma-band {
     display: none;
@@ -249,6 +262,7 @@ main > .hero {
 .projects-rail {
     height: auto;
     min-height: 0;
+    padding-block-end: 12px;
     overflow-x: auto;
     overflow-y: visible;
     border-radius: 0;
@@ -446,7 +460,6 @@ main > .hero {
 
 .expertise .expertise-item {
   --card-gradient-midpoint: 62%;
-  --gradient-marker-content: "";
   position: relative;
   display: block;
   min-height: 320px;
@@ -651,11 +664,6 @@ main > .hero {
   }
 
 /* ===== Small mobile projects ===== */
-
-.projects-rail {
-    height: min(68svh, 560px);
-    min-height: 360px;
-  }
 
 .projects-carousel {
     width: 100%;

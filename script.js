@@ -910,6 +910,27 @@ const updateScrollLinkedReveals = () => {
 
 };
 
+let mobileHeaderScrollAnchor = 0;
+
+const updateMobileHeader = () => {
+  if (!header) return;
+
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const scrollY = Math.max(0, Math.min(window.scrollY, maxScroll));
+
+  if (!mobileLayoutMedia.matches || scrollY <= 0) {
+    mobileHeaderScrollAnchor = scrollY;
+    header.classList.remove("is-scroll-hidden");
+    return;
+  }
+
+  const change = scrollY - mobileHeaderScrollAnchor;
+  if (Math.abs(change) < 12) return;
+
+  header.classList.toggle("is-scroll-hidden", change > 0);
+  mobileHeaderScrollAnchor = scrollY;
+};
+
 const renderScrollEffects = () => {
   scrollFrame = null;
 
@@ -921,6 +942,7 @@ const renderScrollEffects = () => {
     `${revealTop}px`
   );
 
+  updateMobileHeader();
   updateScrollLinkedReveals();
   updateActiveChapter();
 };

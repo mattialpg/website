@@ -852,7 +852,6 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
   --innovation-icon-size: clamp(36px, 3vw, 48px);
   --innovation-heading-gap: 14px;
   --card-gradient-midpoint: 46%;
-  --gradient-marker-content: "";
   position: relative;
   z-index: 1;
   display: flex;
@@ -871,21 +870,6 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
 
 .innovation-row > .card {
   gap: 0;
-}
-
-/* Temporary markers for the gradient stops. */
-.innovation-row > .card::before,
-.expertise .expertise-item::before {
-  --gradient-marker-color: #ffce47;
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background:
-    linear-gradient(var(--gradient-marker-color), var(--gradient-marker-color)) left / 2px 100% no-repeat,
-    linear-gradient(var(--gradient-marker-color), var(--gradient-marker-color)) var(--card-gradient-midpoint) / 2px 100% no-repeat,
-    linear-gradient(var(--gradient-marker-color), var(--gradient-marker-color)) right / 2px 100% no-repeat;
-  content: var(--gradient-marker-content, none);
-  pointer-events: none;
 }
 
 .innovation-card-art {
