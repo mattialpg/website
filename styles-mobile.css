@@ -84,6 +84,7 @@ body {
 .hero-subheading {
     display: block;
     margin: 16px 0 0;
+    font-size: 1.1rem;
     text-align: left;
   }
 
@@ -112,6 +113,10 @@ body {
     margin: 20px 0 0;
   }
 
+.expertise-subheading.section-lede {
+    font-size: 1.1rem;
+  }
+
 .expertise-layout > .section-body {
     height: auto;
   }
@@ -126,6 +131,7 @@ body {
 
 .expertise-item p {
     margin-top: 0;
+    font-size: 1.1rem;
   }
 
 .expertise-item {
@@ -262,8 +268,8 @@ body {
   }
 
 .innovation-card-subtitle {
-    margin-top: 12px;
-    font-size: 18px;
+    margin-top: 8px;
+    font-size: 1.1rem;
     line-height: 1.4;
   }
 
