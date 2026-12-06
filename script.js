@@ -672,7 +672,6 @@ const renderProjects = () => {
   }
 
   updateProjectsState(0, "none");
-  requestAnimationFrame(updateMobileProjectsParallax);
 };
 
 const moveProjects = (direction) => updateProjectsState(activeProjectsIndex + direction);
@@ -680,27 +679,6 @@ const moveProjects = (direction) => updateProjectsState(activeProjectsIndex + di
 const clearProjectsImageTransforms = () => {
   projectsRail?.querySelectorAll(".p-img").forEach((image) => {
     image.style.removeProperty("transform");
-  });
-};
-
-const updateMobileProjectsParallax = () => {
-  if (!projectsRail || !mobileLayoutMedia.matches) {
-    clearProjectsImageTransforms();
-    return;
-  }
-
-  const railBounds = projectsRail.getBoundingClientRect();
-  if (!railBounds.width) return;
-  const railCenter = railBounds.left + railBounds.width / 2;
-
-  projectsRail.querySelectorAll(".projects-slide").forEach((slide) => {
-    const image = slide.querySelector(".p-img");
-    if (!image) return;
-
-    const slideBounds = slide.getBoundingClientRect();
-    const offset = (slideBounds.left + slideBounds.width / 2 - railCenter) / railBounds.width;
-    const translateX = Math.max(-18, Math.min(18, -offset * 18));
-    image.style.transform = `translateX(${translateX}px) scale(1.12)`;
   });
 };
 
@@ -809,7 +787,6 @@ projectsRail?.addEventListener("pointercancel", () => {
 });
 
 projectsRail?.addEventListener("scroll", () => {
-  updateMobileProjectsParallax();
   syncProjectsIndexFromScroll();
 }, { passive: true });
 

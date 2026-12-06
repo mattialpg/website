@@ -623,8 +623,6 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
   object-fit: cover;
   pointer-events: none;
   user-select: none;
-  transition: transform 700ms ease;
-  will-change: transform;
 }
 
 .projects-slide img {
