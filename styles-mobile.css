@@ -1,17 +1,20 @@
 /* ===== Mobile layout and section styles ===== */
 
-/* ----- Mobile layout and section styles ----- */
 @media (max-width: 979px), (max-height: 599px) {
 /* ===== Mobile shared layout ===== */
 
 :root {
     --page-gutter: 20px;
+    --section-spacing: 40px;
+    --mobile-card-radius: 10px;
+    --mobileSubtitle-fontSize: 1.1rem;
+    --cardTitle-fontSize: 1.375rem;
+    --cardSubtitle-fontSize: 1.1rem;
   }
 
-.section {
-    --section-padding: 0;
+main > .section {
     height: auto;
-    padding: var(--section-spacing) 0;
+    padding-block: var(--section-spacing);
   }
 
 .section-content {
@@ -58,8 +61,9 @@ body {
 
 /* ===== Mobile hero ===== */
 
-.hero {
-    padding: 0;
+main > .hero {
+    --hero-bottom-spacing: 20dvh;
+    padding-block-end: var(--hero-bottom-spacing);
     background-attachment: scroll;
     background-position: 20% 100%;
     background-size: cover;
@@ -67,11 +71,11 @@ body {
 
 .hero-content {
     width: 100%;
-    min-height: 100svh;
+    min-height: calc(100svh - var(--section-spacing) - var(--hero-bottom-spacing));
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 0 0 16px;
+    padding: 0;
     top: auto;
     z-index: 2;
   }
@@ -84,7 +88,7 @@ body {
 .hero-subheading {
     display: block;
     margin: 16px 0 0;
-    font-size: 1.1rem;
+    font-size: var(--mobileSubtitle-fontSize);
     text-align: left;
   }
 
@@ -99,14 +103,11 @@ body {
     max-width: 100%;
     white-space: normal;
     overflow-wrap: normal;
+    text-align: left;
   }
 
 .expertise-layout > .section-intro {
     margin-bottom: 48px;
-  }
-
-.expertise-layout > .section-intro .expertise-heading {
-    text-align: left;
   }
 
 .expertise-layout > .section-intro .expertise-subheading {
@@ -114,60 +115,8 @@ body {
   }
 
 .expertise-subheading.section-lede {
-    font-size: 1.1rem;
+    font-size: var(--mobileSubtitle-fontSize);
   }
-
-.expertise-layout > .section-body {
-    height: auto;
-  }
-
-.expertise-media-frame,
-  .expertise-item h3,
-  .expertise-item p {
-    margin-inline: auto;
-    margin-top: 14px;
-    margin-bottom: 14px;
-  }
-
-.expertise-item p {
-    margin-top: 0;
-    font-size: 1.1rem;
-  }
-
-.expertise-item {
-    min-width: 0;
-    overflow: hidden;
-  }
-
-.expertise-item h3 {
-    max-width: 100%;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-.expertise-item h3 {
-    min-height: auto;
-  }
-
-.expertise-media-frame {
-    width: 80px;
-    min-width: 80px;
-    max-width: 80px;
-    height: 52px;
-    min-height: 52px;
-    max-height: 52px;
-    flex-basis: 80px;
-  }
-
-.expertise-media {
-    width: 100%;
-    height: 100%;
-  }
-
-.expertise-item:hover .expertise-media {
-    color: var(--fgColor-default);
-  }
-
 
 /* ===== Mobile innovation ===== */
 
@@ -175,8 +124,7 @@ body {
     display: block;
   }
 
-.innovation-layout > .section-intro,
-  .innovation-layout > .innovation-visual {
+.innovation-layout > .section-intro {
     width: 100%;
   }
 
@@ -233,9 +181,9 @@ body {
   }
 
 .innovation-row > .card {
-    --innovation-icon-size: 48px;
     min-height: 270px;
-    height: 270px;
+    height: auto;
+    padding: 22px clamp(18px, 5vw, 28px);
   }
 
 .innovation-row > .card .innovation-card-copy {
@@ -254,48 +202,20 @@ body {
     pointer-events: none;
   }
 
-.innovation-row > .card {
-    padding: 22px clamp(18px, 5vw, 28px);
-  }
-
-.innovation-card-title {
-    font-size: 22px;
-  }
-
+.innovation-card-title,
 .innovation-row--industry .innovation-card-title,
 .innovation-row--consortia .innovation-card-title {
-    font-size: 22px;
+    font-size: var(--cardTitle-fontSize);
   }
 
 .innovation-card-subtitle {
     margin-top: 8px;
-    font-size: 1.1rem;
+    font-size: var(--cardSubtitle-fontSize);
     line-height: 1.4;
   }
 
 .innovation-card-points {
-    font-size: 1rem;
-  }
-
-.innovation-node {
-    display: grid;
-    width: 48px;
-    height: 48px;
-    margin: 0 0 16px;
-    place-items: center;
-    border: 1px solid #0a2540;
-    border-radius: 50%;
-    background: transparent;
-  }
-
-.innovation-node::before {
-    display: none;
-  }
-
-.innovation-node::after {
-    color: var(--fgColor-muted);
-    content: "Icon";
-    font-size: 0.72rem;
+    font-size: var(--body-fontSize);
   }
 
 .innovation-row > .card h3 {
@@ -304,35 +224,6 @@ body {
 
 .innovation-row > .card p {
     max-width: 34rem;
-  }
-
-.innovation-visual {
-    position: relative;
-    top: auto;
-    right: auto;
-    display: flex;
-    align-items: flex-start;
-    width: 100%;
-    min-height: 260px;
-    margin: 28px 0 0;
-    padding: 24px;
-    overflow: hidden;
-  }
-
-.innovation-visual img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 40%;
-    pointer-events: none;
-  }
-
-  .innovation-banner-copy {
-    width: 100%;
-    max-width: none;
-    font-size: clamp(1.6rem, 6vw, 2.2rem);
   }
 
 /* ===== Mobile projects ===== */
@@ -384,9 +275,9 @@ body {
     flex-direction: column;
     height: auto;
     overflow: hidden;
-    border: 1px solid #0a2540;
+    border: 1px solid var(--cardBorderColor-default);
     background: var(--bgColor-deepBlue);
-    border-radius: 6px;
+    border-radius: var(--mobile-card-radius);
   }
 
 .projects-slide img {
@@ -420,17 +311,20 @@ body {
     right: auto;
     bottom: auto;
     left: auto;
-    display: flex;
-    align-items: center;
+    display: grid;
+    place-items: center stretch;
     width: 100%;
-    height: 108px;
-    flex: 0 0 108px;
+    height: auto;
+    min-height: 108px;
+    flex: none;
     margin-top: 0;
     padding-inline: 12px;
     line-height: 1.3;
     color: var(--fgColor-default);
     opacity: 1;
-    text-align: left;
+    text-align: justify;
+    hyphens: auto;
+    overflow-wrap: break-word;
     transform: none;
   }
 
@@ -439,11 +333,6 @@ body {
   .projects-thumbnails {
     display: none;
   }
-
-.projects-section {
-  padding-bottom: 80px;
-  }
-
 
 /* ===== Mobile footer ===== */
 
@@ -469,6 +358,7 @@ body {
 .footer-content {
     --footer-inline-gutter: var(--page-gutter);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     height: auto;
     min-height: 100dvh;
@@ -497,11 +387,8 @@ body {
   }
 
 .footer-bottom {
-    padding: 10px 0 0;
-  }
-
-.footer-bottom-panels {
-    min-height: 112px;
+    container-type: inline-size;
+    padding-block-start: 10px;
   }
 
 .footer-bottom-panel h2 {
@@ -509,20 +396,30 @@ body {
     font-size: clamp(1.7rem, 4vw, 2.2rem);
   }
 
-.footer-bottom-panel {
-    padding: 8px;
-    padding-block: inherit;
-  }
-
 .footer-legal {
-    margin-top: 6px;
+    container-type: inline-size;
+    margin-top: 0;
     padding-block: 10px;
-    font-size: 0.8rem;
+    font-size: min(1rem, calc((100cqi - 2 * var(--footer-inline-gutter)) * 0.036));
   }
 
 .footer-legal-links {
+    width: 100%;
+    justify-content: flex-start;
     gap: 0;
+    flex-wrap: nowrap;
+    white-space: nowrap;
   }
+
+  .footer-legal-links span {
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  .footer-legal-links span + span::before {
+    margin-inline: min(12px, 3cqi);
+  }
+
 }
 
 @media (min-width: 681px) and (max-width: 979px) {
@@ -553,7 +450,7 @@ body {
   height: auto;
   padding: 0;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: var(--mobile-card-radius);
   background: #080b12;
 }
 
@@ -589,15 +486,9 @@ body {
   object-position: center;
 }
 
-.expertise .expertise-media--applications {
-  object-fit: cover;
-  object-position: 62% center;
-  mix-blend-mode: screen;
-}
-
 .expertise .expertise-item-content {
   position: relative;
-    z-index: 2;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -615,12 +506,16 @@ body {
 }
 
 .expertise .expertise-item h3 {
+  max-width: 100%;
+  min-width: 0;
   min-height: 0;
   margin: 0;
+  font-size: var(--cardTitle-fontSize);
   overflow-wrap: normal;
 }
 
 .expertise .expertise-item p {
+  font-size: var(--cardSubtitle-fontSize);
   margin: 12px 0 0;
 }
 
@@ -630,27 +525,10 @@ body {
 }
 
 .expertise-tags .expertise-tag {
-  font-size: 1rem;
+  font-size: var(--body-fontSize);
   line-height: 1.2;
 }
 
-.expertise .expertise-link {
-  display: grid;
-  place-items: center;
-  justify-self: auto;
-  width: 28px;
-  height: 28px;
-  flex: 0 0 28px;
-  margin: auto 0 0;
-  padding: 0;
-  color: var(--fgColor-default);
-}
-
-.expertise .expertise-arrow {
-  width: 22px;
-  height: 22px;
-  transform: rotate(-45deg);
-}
 }
 
 @media (max-width: 680px) {
@@ -658,27 +536,35 @@ body {
     --page-gutter: 22px;
   }
 
-  .footer-bottom-panels {
+  .footer-bottom {
     grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
   }
 
-  .footer-bottom-panel {
-    min-height: 96px;
-    padding: 8px;
-    padding-block: inherit;
+  .footer-bottom > .footer-company-panel {
+    align-items: center;
+    text-align: center;
   }
 
-  .footer-social-panel {
-    transform: none;
+  .footer-company-address {
+    text-align: inherit;
+  }
+
+  .footer-bottom-panel h2 {
+    margin-bottom: 8px;
+  }
+
+  .footer-contact-panel h2 {
+    margin-bottom: 6px;
+  }
+
+  .footer-social-panel h2 {
+    margin-top: 12px;
   }
 
   .footer-legal {
     align-items: flex-start;
     flex-direction: column;
-    gap: 12px;
-    margin-top: 6px;
-    padding-block: 10px;
+    gap: 6px;
   }
 
   .footer-legal p {
@@ -691,7 +577,6 @@ body {
 
   .expertise-layout > .section-intro .expertise-subheading {
     max-width: 34rem;
-    margin: 20px 0 0;
   }
 
   .expertise-grid {
@@ -703,25 +588,14 @@ body {
     gap: 14px;
   }
 
-  .expertise .expertise-item {
-    min-height: 320px;
-    height: auto;
-  }
-
   .expertise .expertise-item-content {
-    width: 78%;
     padding: 20px;
   }
 
   .expertise .expertise-media-frame {
     width: 68%;
   }
-}
 
-
-
-/* ----- Small mobile layout ----- */
-@media (max-width: 680px) {
 /* ===== Small mobile shared layout ===== */
 
 .nav {
@@ -750,17 +624,7 @@ body {
     font-size: 2rem;
   }
 
-.hero-subheading {
-    font-size: 1.1rem;
-  }
-
 /* ===== Small mobile expertise ===== */
-
-.expertise-grid {
-    grid-template-columns: 1fr;
-    width: 100%;
-    margin: 0 0 0 0;
-  }
 
 .expertise-item {
     opacity: 1;
@@ -779,18 +643,8 @@ body {
   }
 
 .innovation-layout > .section-intro,
-  .innovation-layout > .innovation-list,
-  .innovation-layout > .innovation-visual {
+.innovation-layout > .innovation-list {
     text-align: left;
-  }
-
-.innovation-node--image::after {
-    content: none;
-    display: none;
-  }
-
-.innovation-node--image::before {
-    display: none;
   }
 
 /* ===== Small mobile projects ===== */
@@ -821,18 +675,6 @@ body {
 }
 
 
-/* ----- Extra-small mobile innovation ----- */
-@media (max-width: 360px) {
-/* ===== Extra-small mobile innovation ===== */
-
-.innovation-node {
-    width: 58px;
-    height: 58px;
-  }
-}
-
-
-
 @media (max-width: 700px) {
   .contact-overlay {
     padding: 12px;
@@ -857,10 +699,9 @@ body {
     background: var(--bgColor-default);
   }
 
-  .approach-section .section-content.container {
+  #approach > .section-content.container {
     display: block;
-    width: calc(100% - 2 * var(--page-gutter));
-    max-width: 720px;
+    width: 100%;
     height: auto;
     min-height: 0;
     margin-inline: auto;
@@ -871,114 +712,6 @@ body {
     padding-inline: var(--page-gutter);
   }
 
-  .approach-layout {
-    position: relative;
-    display: block;
-    min-height: 0;
-    padding-block: 42px;
-    overflow: hidden;
-    isolation: isolate;
-    text-align: left;
-  }
-
-  .approach-section .section-reveal-content,
-  .approach-section .section-reveal-item {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-
-  .approach-intro {
-    display: block;
-    width: 100%;
-    margin: 0;
-    text-align: left;
-  }
-
-  .approach-layout > .approach-intro .approach-heading {
-    max-width: 100%;
-    text-align: left;
-  }
-
-  .approach-subheading {
-    max-width: 440px;
-    margin: 18px 0 0;
-    text-align: left;
-  }
-
-  .approach-layout > .section-body {
-    width: 100%;
-    margin-top: 30px;
-  }
-
-  .approach-steps {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    width: 100%;
-    margin: 0;
-    padding: 0 0 0 4px;
-    list-style: none;
-  }
-
-  .approach-steps::before {
-    position: absolute;
-    top: 28px;
-    bottom: 28px;
-    left: 31px;
-    width: 1px;
-    background: linear-gradient(to bottom, transparent, rgba(150, 184, 218, 0.65) 8%, rgba(150, 184, 218, 0.65) 92%, transparent);
-    content: "";
-  }
-
-  .approach-step {
-    position: relative;
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    align-items: start;
-    gap: 20px;
-    min-height: 56px;
-  }
-
-  .approach-step-media {
-    display: grid;
-    grid-column: 1;
-    grid-row: 1;
-    width: 56px;
-    height: 56px;
-    place-items: center;
-    overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--accentColor-default) 42%, transparent);
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--accentColor-default) 16%, transparent), rgba(8, 18, 22, 0.15) 66%, transparent 68%);
-  }
-
-  .approach-step-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-  }
-
-  .approach-step > h3,
-  .approach-step > p {
-    grid-column: 2;
-    max-width: 420px;
-  }
-
-  .approach-step > h3 {
-    padding-top: 6px;
-  }
-
-  .approach-step > h3 {
-    margin: 0 0 2px;
-  }
-
-  .approach-step > p {
-    margin: 0;
-  }
-
 }
 
 /* ----- Mobile type scale ----- */
@@ -986,18 +719,15 @@ body {
   .hero-subheading,
   .subtitle,
   .section-lede,
-  .card-subtitle,
-  .innovation-card-subtitle,
   .contact-panel-description {
-    font-size: 1.1rem;
+    font-size: var(--mobileSubtitle-fontSize);
   }
 
-  p:not(.hero-subheading):not(.subtitle):not(.section-lede):not(.card-subtitle):not(.innovation-card-subtitle):not(.contact-panel-description),
+  p:not(.hero-subheading):not(.subtitle):not(.section-lede):not(.card-subtitle):not(.innovation-card-subtitle):not(.contact-panel-description):not(.footer-legal p),
   li,
   .expertise-tag,
   .footer-company-address,
   .footer-bottom-panel > a,
-  .footer-legal,
   .contact-panel-eyebrow,
   .contact-panel-email,
   .contact-field label,
@@ -1005,8 +735,13 @@ body {
   .contact-field textarea,
   .contact-submit,
   .contact-form-status,
-  .chapter-nav-item,
-  .header-chapters a {
-    font-size: 1rem;
+  .chapter-nav-item {
+    font-size: var(--body-fontSize);
+  }
+
+  .expertise-grid > .expertise-item,
+  .innovation-list > .innovation-row > .card {
+    width: 100%;
+    max-width: none;
   }
 }

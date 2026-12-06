@@ -1,4 +1,5 @@
 const header = document.getElementById("header");
+const footer = document.getElementById("about");
 const footerPlaceholder = document.querySelector(".footer-placeholder");
 const footerCta = document.querySelector(".footer-cta");
 const footerCtaText = footerCta?.querySelector("span");
@@ -209,12 +210,39 @@ const chapterSections = ["home", "expertise", "projects", "approach", "innovatio
 const dampedScrollMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobileLayoutMedia = window.matchMedia("(max-width: 979px), (max-height: 599px)");
 const desktopLayoutMedia = window.matchMedia("(min-width: 980px) and (min-height: 600px)");
+const getFooterTarget = () => mobileLayoutMedia.matches ? footer : footerPlaceholder;
 let desktopViewportAnchor = null;
 let restoringDesktopViewportAnchor = false;
 let resizeAnchorFrame = null;
 let wasDesktopLayout = desktopLayoutMedia.matches;
 
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+const scrollPositionStorageKey = "kypseleLabsScrollY";
+const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+let reloadScrollPosition = null;
+try {
+  if (navigationType === "reload") {
+    const storedScrollPosition = sessionStorage.getItem(scrollPositionStorageKey);
+    if (storedScrollPosition !== null) {
+      const parsedScrollPosition = Number(storedScrollPosition);
+      if (Number.isFinite(parsedScrollPosition)) {
+        reloadScrollPosition = Math.max(0, parsedScrollPosition);
+      }
+      sessionStorage.removeItem(scrollPositionStorageKey);
+    }
+  }
+} catch {
+  // Keep hash navigation available when session storage is unavailable.
+}
+
+window.addEventListener("pagehide", () => {
+  try {
+    sessionStorage.setItem(scrollPositionStorageKey, String(window.scrollY));
+  } catch {
+    // Scroll restoration falls back to the URL hash when storage is unavailable.
+  }
+});
 
 let lenis = null;
 let nativeScrollEnabled = false;
@@ -261,7 +289,8 @@ const setActiveChapter = (activeId) => {
 
 const updateActiveChapter = () => {
   const viewportCenter = window.innerHeight / 2;
-  const targets = [...chapterSections, footerPlaceholder].filter(Boolean);
+  const footerTarget = getFooterTarget();
+  const targets = [...chapterSections, footerTarget].filter(Boolean);
   const activeTarget = targets.find((target) => {
     const rect = target.getBoundingClientRect();
     return rect.top <= viewportCenter && rect.bottom >= viewportCenter;
@@ -282,7 +311,7 @@ const updateActiveChapter = () => {
     };
   }
 
-  const activeId = activeTarget === footerPlaceholder ? "about" : activeTarget.id;
+  const activeId = activeTarget === footerTarget ? "about" : activeTarget.id;
   setActiveChapter(activeId);
 
   if (
@@ -374,7 +403,6 @@ const carouselItems = [
     doi: "https://doi.org/10.1021/acs.jcim.6c00397"
   },
   {
-    url: "graph-abstr/ga-03.png",
     title: "AMALPHI: A Machine Learning Platform for Predicting Drug-Induced Phospholipidosis",
     doi: "https://doi.org/10.1021/acs.molpharmaceut.3c00964"
   },
@@ -389,12 +417,10 @@ const carouselItems = [
     doi: "https://doi.org/10.1021/acs.jcim.3c00963"
   },
   {
-    url: "graph-abstr/ga-06.png",
     title: "CATMoS: Collaborative Acute Toxicity Modeling Suite",
     doi: "https://doi.org/10.1289/EHP8495"
   },
   {
-    url: "graph-abstr/ga-07.png",
     title: "Structure-Based Prediction of hERG-Related Cardiotoxicity: A Benchmark Study",
     doi: "https://doi.org/10.1021/acs.jcim.1c00744"
   }
@@ -454,6 +480,17 @@ const fitProjectsThumbnails = () => {
   track.style.width = `${collapsedWidth * (thumbnails.length - 1) + activeWidth + gapWidth}px`;
 };
 
+const createProjectImage = (item, index) => {
+  if (!item.url) return null;
+
+  const image = document.createElement("img");
+  image.src = item.url;
+  image.alt = "";
+  image.loading = index === 0 ? "eager" : "lazy";
+  image.decoding = "async";
+  return image;
+};
+
 const createProjectsSlide = (item, index) => {
   const slide = document.createElement("article");
   slide.className = "projects-slide";
@@ -462,15 +499,6 @@ const createProjectsSlide = (item, index) => {
   slide.setAttribute("role", "group");
   slide.setAttribute("aria-roledescription", "slide");
   slide.setAttribute("aria-label", `Slide ${index + 1} of ${carouselItems.length}: ${item.title}`);
-
-  const image = document.createElement("img");
-  image.className = "p-img";
-  image.dataset.innerParallax = "true";
-  image.src = item.url;
-  image.alt = item.title;
-  image.draggable = false;
-  image.loading = index === 0 ? "eager" : "lazy";
-  image.decoding = "async";
 
   const bar = document.createElement("div");
   bar.className = "projects-slide-bar";
@@ -485,7 +513,14 @@ const createProjectsSlide = (item, index) => {
 
   const imageFrame = document.createElement("div");
   imageFrame.className = "projects-slide-image";
-  imageFrame.append(image);
+  const image = createProjectImage(item, index);
+  if (image) {
+    image.className = "p-img";
+    image.dataset.innerParallax = "true";
+    image.alt = item.title;
+    image.draggable = false;
+    imageFrame.append(image);
+  }
 
   slide.append(imageFrame);
   slide.append(bar);
@@ -655,16 +690,11 @@ const renderProjects = () => {
         projectsThumbnails.querySelector(`[data-projects-thumbnail="${nextIndex}"]`)?.focus();
       });
 
-      const image = document.createElement("img");
-      image.src = item.url;
-      image.alt = "";
-      image.loading = index === 0 ? "eager" : "lazy";
-      image.decoding = "async";
-      image.addEventListener("load", () => {
-        image.classList.add("is-loaded");
-      });
-
-      thumbnail.append(image);
+      const image = createProjectImage(item, index);
+      if (image) {
+        image.addEventListener("load", () => image.classList.add("is-loaded"));
+        thumbnail.append(image);
+      }
       thumbnailTrack.append(thumbnail);
     });
 
@@ -886,7 +916,7 @@ const renderScrollEffects = () => {
   const placeholderTop = footerPlaceholder?.getBoundingClientRect().top ?? window.innerHeight;
   const revealTop = Math.max(0, Math.min(window.innerHeight, placeholderTop));
 
-  document.querySelector(".footer")?.style.setProperty(
+  footer?.style.setProperty(
     "--footer-revealTop",
     `${revealTop}px`
   );
@@ -1008,7 +1038,7 @@ const setupDampedScroll = () => {
 };
 
 const resolveHashTarget = (href) => {
-  if (href === "#about") return footerPlaceholder;
+  if (href === "#about") return getFooterTarget();
   try { return document.getElementById(decodeURIComponent(href.slice(1))); }
   catch { return null; }
 };
@@ -1098,7 +1128,24 @@ window.addEventListener("popstate", () => {
   });
 });
 
+let landingScrollRestored = false;
 const restoreLandingScroll = () => {
+  if (landingScrollRestored) return;
+  landingScrollRestored = true;
+
+  if (reloadScrollPosition !== null) {
+    requestAnimationFrame(() => {
+      if (lenis) {
+        lenis.resize?.();
+        lenis.scrollTo(reloadScrollPosition, { immediate: true });
+      } else {
+        window.scrollTo({ top: reloadScrollPosition, behavior: "auto" });
+      }
+      scheduleScrollEffects();
+    });
+    return;
+  }
+
   navigateToHash(window.location.hash || "#home", true);
 };
 

@@ -11,6 +11,7 @@
   --bgColor-button: oklch(26.323% 0.02319 230.438);
   --borderColor-default: rgba(255, 255, 255, 0.11);
   --borderColor-muted: rgba(255, 255, 255, 0.11);
+  --cardBorderColor-default: #0a2540;
   --accentColor-default: oklch(70% 0.06 236);
   --accentIcon-filter: brightness(0) saturate(100%) invert(82%) sepia(20%) saturate(1014%) hue-rotate(170deg) brightness(104%) contrast(90%);
   --fgColor-default: #ffffff;
@@ -27,6 +28,8 @@
   --navigationRail-inset: 24px;
   
   --base-fontFamily-sans: "Inter";
+  --body-fontSize: 1rem;
+  --chapterLink-fontSize: 0.9rem;
 
   --title-fontFamily: "Manrope";
   --title-fontSize: clamp(2.1rem, 4.8vw, 4rem);
@@ -170,13 +173,13 @@ img {
   max-width: 400px;
   height:110%;
   overflow: hidden;
-  border-color: #0a2540;
+  border-color: var(--cardBorderColor-default);
   border-radius: 20px;
   background: var(--bgColor-deepBlue);
 }
 
 .card--expertise-item:hover {
-  border-color: #0a2540;
+  border-color: var(--cardBorderColor-default);
 }
 
 .container {
@@ -611,7 +614,7 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
   height: calc(100% - var(--projects-title-bar-height));
   background: var(--bgColor-deepBlue);
   overflow: hidden;
-  border: 1px solid #0a2540;
+  border: 1px solid var(--cardBorderColor-default);
   border-radius: 8px 8px 0 0;
 }
 
@@ -719,7 +722,7 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
   height: var(--projects-title-bar-height);
   place-items: center;
   color: black;
-  font-size: 1rem;
+  font-size: var(--body-fontSize);
   font-weight: 700;
   line-height: 1;
   text-align: center;
@@ -841,8 +844,8 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
   padding: 0 0 28px;
 }
 
-.innovation-row:last-child {
-  padding-bottom: clamp(32px, 5vw, 78px);
+.innovation-row--consortia {
+  padding: 0;
 }
 
 .innovation-row > .card {
@@ -854,14 +857,14 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
   min-width: 0;
   overflow: hidden;
   padding: 16px clamp(20px, 2.5vw, 36px);
-  border: 1px solid var(--borderColor-default);
+  border: 1px solid var(--cardBorderColor-default);
   border-radius: 20px;
   background: var(--bgColor-deepBlue);
   box-shadow: none;
 }
 
 .innovation-row > .card:hover {
-  border-color: var(--borderColor-default);
+  border-color: var(--cardBorderColor-default);
 }
 
 .innovation-row > .card {
@@ -1061,17 +1064,13 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
 
 .footer-bottom {
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
   width: calc(100% + var(--footer-inline-gutter) + var(--footer-inline-gutter));
   margin-left: calc(0px - var(--footer-inline-gutter));
   background: var(--accentColor-default);
   color: #000;
-}
-
-.footer-bottom-panels {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  min-height: clamp(108px, 14vh, 130px);
-  padding-block: 6px;
 }
 
 .footer-bottom-panel {
@@ -1080,27 +1079,12 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
   align-items: center;
   justify-content: flex-start;
   min-width: 0;
-  padding: 8px;
-  padding-block: inherit;
+  padding: 0;
   text-align: center;
-}
-
-.footer-bottom-panels > .footer-company-panel {
-  padding-left: clamp(20px, 3vw, 48px);
-}
-
-.footer-contact-panel {
-  background: transparent;
-}
-
-.footer-social-panel {
-  background: transparent;
-  transform: translateX(clamp(10px, 1.5vw, 24px));
 }
 
 .footer-company-panel {
   align-items: flex-start;
-  padding-left: clamp(20px, 3vw, 48px);
   text-align: left;
 }
 
@@ -1133,21 +1117,15 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
   font-weight: 900;
 }
 
-.footer-social-panel h2 {
-  color: #000;
-}
-
 .footer-contact-panel > a,
 .footer-contact-panel > a:visited {
+  max-width: 100%;
   color: #000;
   font-size: clamp(0.95rem, 1vw, 1.1rem);
   font-weight: 600;
+  overflow-wrap: anywhere;
   text-decoration: underline;
   text-underline-offset: 2px;
-  transition: opacity 180ms ease;
-}
-
-.footer-contact-panel h2 a {
   transition: opacity 180ms ease;
 }
 
@@ -1187,11 +1165,12 @@ html.is-navigation-scrolling .is-navigation-intermediate > .section-content {
 
 .footer-legal {
   display: flex;
+  grid-column: 1 / -1;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   margin-top: 0;
-  padding: 10px clamp(12px, 1.5vw, 24px);
+  padding: 10px var(--footer-inline-gutter);
   border-top: 1px solid #000;
   color: #000;
   font-size: 0.875rem;
@@ -1454,6 +1433,16 @@ body.is-contact-open {
   text-align: center;
 }
 
+/* Central section copy and subtitles */
+main .section-lede,
+main .card-subtitle,
+main .expertise-tag,
+main .innovation-card-subtitle,
+main .innovation-card-points,
+main .impact-description,
+main .impact-points {
+  color: #d7e0e6;
+}
 
 /* ===== Desktop overrides ===== */
 
@@ -1487,7 +1476,7 @@ body.is-contact-open {
   .header-chapters a {
     flex: 0 0 auto;
     color: var(--navItem-fgColor-hover);
-    font-size: 0.78rem;
+    font-size: var(--chapterLink-fontSize);
     font-weight: 600;
     letter-spacing: 0.04em;
     line-height: 1.2;
@@ -1927,10 +1916,6 @@ body.is-contact-open {
     padding: 0;
   }
 
-  .innovation-list > .innovation-row:last-child {
-    padding-bottom: 0;
-  }
-
   .innovation-row--academia {
     grid-column: 1;
     grid-row: 1 / span 2;
@@ -2005,7 +1990,7 @@ body.is-contact-open {
     aspect-ratio: 1;
     margin: 0 0 16px;
     place-items: center;
-    border: 1.8px solid #0a2540;
+    border: 1.8px solid var(--cardBorderColor-default);
     border-radius: 50%;
     background: transparent;
   }
